@@ -21,7 +21,7 @@ button{font-family:inherit;cursor:pointer}
 .icon-btn:hover{border-color:var(--teal);color:var(--teal)}
 .dot-on{width:8px;height:8px;border-radius:50%;background:var(--teal);display:inline-block}
 #menu-btn{display:none}
-.app{display:grid;grid-template-columns:264px minmax(0,1fr);gap:24px;max-width:1500px;margin:0 auto;padding:20px 24px 60px;align-items:start}
+.app{display:grid;grid-template-columns:252px minmax(0,1fr);gap:24px;max-width:1680px;margin:0 auto;padding:18px 24px 60px;align-items:start}
 /* 目录 */
 .nav{position:sticky;top:72px;max-height:calc(100vh - 92px);overflow:auto;padding-right:4px;font-size:13.5px}
 .search{width:100%;height:36px;border:1px solid var(--rule-2);border-radius:10px;background:var(--card);color:var(--ink);padding:0 12px;font-size:13px;margin-bottom:10px;outline:none}
@@ -107,7 +107,25 @@ table.kt th,table.kt td{border:1px solid var(--rule);padding:5px 10px;text-align
 .model-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;background:var(--paper2);border-radius:10px;font-size:12.5px;margin-bottom:10px}
 .err{margin-top:8px;font-size:13px;color:var(--danger);white-space:pre-wrap}.okmsg{margin-top:8px;font-size:13px;color:var(--teal)}
 .selftest{font:12.5px/1.7 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap}
-.set-wrap{max-width:960px;display:flex;flex-direction:column;gap:16px}
+.set-wrap{max-width:1240px;display:flex;flex-direction:column;gap:16px}
+.set-shell{max-width:1240px;display:grid;grid-template-columns:190px minmax(0,1fr);gap:18px;align-items:start}
+.set-nav{display:flex;flex-direction:column;gap:4px;background:var(--card);border:1px solid var(--rule);border-radius:var(--r);padding:8px;position:sticky;top:72px}
+.set-nav-btn{border:none;background:none;text-align:left;padding:9px 12px;border-radius:10px;font-size:13.5px;color:var(--ink-soft);font-weight:600;display:flex;align-items:center;gap:8px}
+.set-nav-btn:hover{background:var(--paper2);color:var(--ink)}
+.set-nav-btn.on{background:var(--teal-tint);color:var(--teal)}
+.stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
+.stat-box{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:11px 13px}
+.stat-box small{display:block;font-size:11.5px;color:var(--ink-soft);margin-bottom:3px}
+.stat-box b{font-family:var(--serif);font-size:1.2rem;color:var(--ink)}
+.prog{height:8px;background:var(--paper2);border-radius:999px;overflow:hidden;margin:8px 0}
+.prog>i{display:block;height:100%;background:var(--teal);border-radius:999px;transition:width .25s}
+.prog.warn>i{background:var(--ochre)}.prog.over>i{background:var(--danger)}
+.set-tbl{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+.set-tbl th,.set-tbl td{padding:8px 10px;border-bottom:1px solid var(--rule);text-align:left}
+.set-tbl th{font-size:12px;color:var(--ink-soft);font-weight:600;background:var(--paper2)}
+.hub-grid{display:grid;grid-template-columns:minmax(0,1.55fr) 360px;gap:20px;align-items:start}
+.hub-side{position:sticky;top:72px}
+.icon-btn.on{background:var(--teal-tint);border-color:var(--teal);color:var(--teal);font-weight:600}
 .set-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .set-tabs{display:inline-flex;background:var(--paper2);padding:3px;border-radius:999px;border:1px solid var(--rule)}
 .set-tab{border:none;background:none;color:var(--ink-soft);padding:5px 16px;border-radius:999px;font-size:13px;font-weight:600}
@@ -131,6 +149,18 @@ table.kt th,table.kt td{border:1px solid var(--rule);padding:5px 10px;text-align
 .m-chip.added{background:var(--teal-tint);color:var(--teal);font-weight:600}
 .m-chip-test{border:none;border-left:1px solid var(--rule-2);background:var(--card);padding:4px 8px;font-size:11.5px;color:var(--ink-soft)}
 .m-chip-test.ok{color:var(--teal);font-weight:700}.m-chip-test.fail{color:var(--danger);font-weight:700}
+/* 运行日志抽屉 */
+.log-drawer{position:fixed;right:12px;bottom:12px;z-index:95;width:min(580px,94vw);max-height:64vh;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--rule);border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,.18);overflow:hidden}
+.log-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-bottom:1px solid var(--rule);font-size:13px}
+.log-tools{display:flex;gap:6px}
+.log-list{overflow:auto;padding:6px 10px;font-size:12.3px;font-family:ui-monospace,Consolas,monospace}
+.log-line{padding:4px 2px;border-bottom:1px dashed var(--rule-2);cursor:pointer}
+.log-t{color:var(--ink-faint);margin-right:6px}
+.log-lv{font-weight:700;margin-right:6px}.log-lv.err{color:var(--danger)}.log-lv.ok{color:var(--teal)}.log-lv.info{color:var(--ink-soft)}
+.log-tag{color:var(--ink-soft);margin-right:6px}
+.log-detail{display:none;margin:4px 0 2px;padding:6px 8px;background:var(--paper2);border-radius:6px;white-space:pre-wrap;word-break:break-all;color:var(--ink-soft);font-size:11.5px}
+.log-line.open .log-detail{display:block}
+.log-empty{color:var(--ink-faint);padding:14px 4px}
 /* 章节脉络条与全宽知识精讲 */
 .ch-top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
 .ch-top h1.title{margin:2px 0 0}
@@ -169,8 +199,54 @@ table.kt th,table.kt td{border:1px solid var(--rule);padding:5px 10px;text-align
 .atlas-demos{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
 .atlas-d{border:1px solid var(--rule-2);background:var(--paper);color:var(--ink-soft);border-radius:999px;padding:2px 10px;font-size:12px}
 .atlas-d:hover{border-color:var(--teal);color:var(--teal);background:var(--teal-tint)}
-@media (max-width:1180px){.bench{grid-template-columns:minmax(0,1fr)}.side{position:static;max-height:none}.pane{max-height:none}}
-@media (max-width:900px){.app{grid-template-columns:minmax(0,1fr);padding:14px}.set-grid,.kb-grid{grid-template-columns:1fr}
+.pill.warn{background:var(--ochre-tint);color:var(--ochre)}
+.exam-sec{margin-top:20px}
+.exam-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-top:10px}
+.exam-card{background:var(--card);border:1px solid var(--rule);border-left:3px solid var(--teal);border-radius:var(--r);padding:12px 16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
+.exam-card.rel{border-left-color:var(--ochre)}
+.exam-card.on{border-color:var(--teal);background:var(--teal-tint)}
+.exam-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px}
+.exam-title{font-family:var(--serif);font-weight:700;font-size:15px;color:var(--ink)}
+.exam-txt{font-size:13px;color:var(--ink-soft);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.exam-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:4px}
+.rel-pills{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.kg-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.kg-layout{display:grid;grid-template-columns:minmax(0,1.65fr) 360px;gap:16px;align-items:start}
+.kg-canvas-wrap{overflow:hidden;padding:0}
+.rel-pill{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;padding:2px 8px;border-radius:999px;background:var(--teal-tint);color:var(--teal);font-weight:600}
+.rel-pill button{border:none;background:none;color:inherit;font-size:13px;line-height:1;padding:0 2px}
+/* 试卷原卷双栏伴读 */
+.paper-split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(350px,1fr);gap:18px;align-items:start}
+.paper-pane{background:var(--card);border:1px solid var(--rule);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.paper-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--rule);background:var(--paper2);font-size:13px}
+.paper-img-box{max-height:calc(100vh - 180px);overflow:auto;background:var(--paper);padding:10px;text-align:center}
+.paper-img-box img{max-width:100%;height:auto;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.08);transition:max-width .2s}
+.paper-img-box.zoom img{max-width:none;width:160%}
+.pq-card{border:1px solid var(--rule);border-left:3px solid var(--teal);border-radius:12px;padding:12px 14px;background:var(--paper);margin-bottom:10px;display:grid;gap:8px}
+.pq-card.nodemo{border-left-color:var(--rule-2)}
+.search-res{margin-top:12px;display:grid;gap:8px}
+.sr-item{border:1px solid var(--rule);border-radius:10px;padding:10px 14px;background:var(--paper);display:flex;justify-content:space-between;align-items:center;gap:10px}
+/* AI 助教抽屉 (全局问大模型) */
+.ai-drawer{position:fixed;right:0;top:52px;bottom:0;width:min(430px,100vw);z-index:90;background:var(--card);border-left:1px solid var(--rule);box-shadow:-8px 0 30px rgba(0,0,0,.14);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .22s ease}
+.ai-drawer.open{transform:none}
+.ai-hd{padding:12px 16px;border-bottom:1px solid var(--rule);background:var(--paper2);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ai-hd b{font-family:var(--serif);font-size:15px}
+.ai-ctx{padding:8px 16px;font-size:12px;color:var(--teal);background:var(--teal-tint);border-bottom:1px solid var(--rule);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.ai-msgs{flex:1;overflow:auto;padding:14px 16px;display:flex;flex-direction:column;gap:10px;font-size:13.5px}
+.ai-msg{padding:10px 13px;border-radius:12px;line-height:1.65;word-break:break-word;max-width:94%}
+.ai-msg.u{align-self:flex-end;background:var(--teal);color:#fff;border-bottom-right-radius:4px}
+[data-theme=dark] .ai-msg.u{color:#06201c}
+.ai-msg.a{align-self:flex-start;background:var(--paper2);color:var(--ink);border-bottom-left-radius:4px}
+.ai-msg.a code{background:var(--card);padding:1px 5px;border-radius:4px;font-size:12.5px}
+.ai-quick{padding:8px 14px 4px;display:flex;flex-wrap:wrap;gap:5px;border-top:1px solid var(--rule)}
+.ai-qbtn{border:1px solid var(--rule-2);background:var(--paper);color:var(--ink-soft);border-radius:999px;padding:3px 10px;font-size:11.5px}
+.ai-qbtn:hover{border-color:var(--teal);color:var(--teal);background:var(--teal-tint)}
+.ai-foot{padding:10px 14px 14px;display:flex;gap:8px;align-items:flex-end}
+.ai-in{flex:1;min-height:40px;max-height:110px;border:1px solid var(--rule-2);border-radius:10px;background:var(--paper);color:var(--ink);padding:8px 10px;font:inherit;font-size:13px;resize:vertical;outline:none}
+.ai-in:focus{border-color:var(--teal)}
+.ex-ask-bar{display:flex;justify-content:flex-end;padding-top:4px}
+@media (max-width:1180px){.bench,.paper-split,.hub-grid,.kg-layout{grid-template-columns:minmax(0,1fr)}.side,.hub-side{position:static;max-height:none}.pane{max-height:none}}
+@media (max-width:900px){.app{grid-template-columns:minmax(0,1fr);padding:14px}.set-grid,.kb-grid,.set-shell{grid-template-columns:1fr}.set-nav{position:static;flex-direction:row;flex-wrap:wrap}.stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   #menu-btn{display:inline-block}.nav{position:fixed;z-index:80;left:0;top:52px;bottom:0;width:290px;max-height:none;background:var(--paper);padding:14px;border-right:1px solid var(--rule);transform:translateX(-100%);transition:transform .25s}
   .nav.open{transform:none;box-shadow:0 0 40px rgba(0,0,0,.25)}.sl-row{grid-template-columns:96px 1fr 52px}}
 </style>
@@ -180,7 +256,9 @@ table.kt th,table.kt td{border:1px solid var(--rule);padding:5px 10px;text-align
   <button class="icon-btn" id="menu-btn">☰ 目录</button>
   <div class="brand">初中数学 <i>·</i> 全一册 <span style="font-weight:400;color:var(--ink-faint);font-size:13px;margin-left:6px">知识图谱与动态演示</span></div>
   <button class="icon-btn" id="atlas-btn">🗺 知识图谱</button>
-  <button class="icon-btn" id="settings-btn">⚙ 配置模型</button>
+  <button class="icon-btn" id="papers-btn">📥 试卷与拍照生题</button>
+  <button class="icon-btn" id="settings-btn">⚙ 设置</button>
+  <button class="icon-btn" id="log-btn">📜 日志</button>
   <button class="icon-btn" id="theme">深色</button>
 </header>
 <div class="app">
@@ -191,6 +269,11 @@ table.kt th,table.kt td{border:1px solid var(--rule);padding:5px 10px;text-align
     <div id="view"></div>
   </main>
 </div>
+<aside class="ai-drawer" id="ai-drawer" aria-label="AI 助教"></aside>
+<aside class="log-drawer" id="log-drawer" style="display:none">
+  <div class="log-head"><b>📜 运行日志</b><span class="log-tools"><button class="icon-btn" id="log-copy">复制诊断信息</button><button class="icon-btn" id="log-clear">清空</button><button class="icon-btn" id="log-close">✕</button></span></div>
+  <div class="log-list"></div>
+</aside>
 <script>
 /*__DATA__*/
 /*__PROMPT__*/
@@ -212,51 +295,94 @@ setTheme((() => { try { return localStorage.getItem('mv2-theme'); } catch (e) {}
 tb.onclick = () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
 $('#menu-btn').onclick = () => $('#nav').classList.toggle('open');
 $('#atlas-btn').onclick = () => { location.hash = '#atlas'; };
+$('#papers-btn').onclick = () => { location.hash = '#papers'; };
 $('#settings-btn').onclick = () => { location.hash = '#settings'; };
+
+/* ═════════ 运行日志(内存 + localStorage 持久化,含全局异常捕获) ═════════ */
+const AppLog = (() => {
+  const KEY = 'mv2-applog', MAX = 300;
+  let buf = [];
+  try { buf = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(buf.slice(-MAX))); } catch (e) {} };
+  const push = (level, tag, msg, detail) => {
+    buf.push({ t: Date.now(), level, tag, msg: String(msg == null ? '' : msg).slice(0, 400), detail: detail == null ? '' : String(detail).slice(0, 2500) });
+    if (buf.length > MAX) buf = buf.slice(-MAX);
+    save();
+    const d = $('#log-drawer');
+    if (d && d.style.display !== 'none') renderLog();
+  };
+  const renderLog = () => {
+    const d = $('#log-drawer'); if (!d) return;
+    d.querySelector('.log-list').innerHTML = buf.slice(-200).reverse().map(e =>
+      '<div class="log-line"><span class="log-t">' + new Date(e.t).toTimeString().slice(0, 8) + '</span>' +
+      '<span class="log-lv ' + e.level + '">' + (e.level === 'err' ? '✗' : e.level === 'ok' ? '✓' : '·') + '</span>' +
+      '<span class="log-tag">[' + esc(e.tag) + ']</span><span class="log-msg">' + esc(e.msg) + '</span>' +
+      (e.detail ? '<pre class="log-detail">' + esc(e.detail) + '</pre>' : '') + '</div>'
+    ).join('') || '<div class="log-empty">暂无日志。使用「模型测试 / 拍照生题」后，这里会记录每次请求的地址、耗时、状态码与响应摘录；点击条目可展开详情。</div>';
+  };
+  $('#log-btn').onclick = () => { const d = $('#log-drawer'); if (d.style.display === 'none') { renderLog(); d.style.display = 'flex'; } else d.style.display = 'none'; };
+  $('#log-close').onclick = () => $('#log-drawer').style.display = 'none';
+  $('#log-clear').onclick = () => AppLog.clear();
+  $('#log-copy').onclick = () => {
+    const txt = AppLog.all().slice(-200).map(e => new Date(e.t).toLocaleString() + ' [' + e.level + '] [' + e.tag + '] ' + e.msg + (e.detail ? '\n  ' + e.detail.replace(/\n/g, '\n  ') : '')).join('\n');
+    const done = () => { $('#log-copy').textContent = '已复制'; setTimeout(() => { $('#log-copy').textContent = '复制诊断信息'; }, 1200); };
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(done, () => {}); else done();
+  };
+  $('#log-drawer').addEventListener('click', e => { const l = e.target.closest('.log-line'); if (l) l.classList.toggle('open'); });
+  window.addEventListener('error', e => push('err', 'JS异常', e.message, (e.filename || '') + ':' + (e.lineno || '?')));
+  window.addEventListener('unhandledrejection', e => push('err', '未处理Promise', String((e.reason && e.reason.message) || e.reason)));
+  window.AppLog = { push, all: () => buf.slice(), clear: () => { buf = []; save(); renderLog(); } };
+  return window.AppLog;
+})();
+AppLog.push('info', '应用', '启动完成 · ' + CHAPTERS.length + ' 章 / ' + CHAPTERS.reduce((n, c) => n + c.demos.length, 0) + ' 个演示');
 
 function refreshModelBtn() {
   const m = window.LLM && LLM.getActiveModel();
-  $('#settings-btn').innerHTML = m ? '<span class="dot-on"></span> ' + esc((m.label || m.model_id).slice(0, 18)) : '⚙ 配置模型';
+  $('#settings-btn').innerHTML = m ? '<span class="dot-on"></span> ' + esc((m.label || m.model_id).slice(0, 18)) : '⚙ 设置';
 }
-refreshModelBtn();
 
-function loadMyDemos() {
-  try { const a = JSON.parse(localStorage.getItem(MY_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; }
+function loadMyDemos() { return window.Store ? Store.getQuestionsSync() : []; }
+function buildCurriculumIndex() {
+  return CHAPTERS.map((c, i) => i + ' | ' + c.grade + c.vol + ' | ' + c.name + ' | ' + (c.summary || '')).join('\n');
 }
-function saveMyDemos(list) { try { localStorage.setItem(MY_KEY, JSON.stringify(list)); } catch (e) {} }
+function buildConceptIndex() {
+  return ((window.KG_BASE && KG_BASE.concepts) || []).map(c => c.id + ' | ' + c.ch + ' | ' + c.name).join('\n');
+}
 
-/* 目录:年级 → 册 → 章,带搜索 + 自定义题库 */
+function syncTopNav() {
+  $('#atlas-btn').classList.toggle('on', cur.i === -5);
+  $('#papers-btn').classList.toggle('on', cur.i === -1 || cur.i === -2 || cur.i === -6 || cur.i === -7);
+  $('#settings-btn').classList.toggle('on', cur.i === -3);
+}
+
+/* 目录:纯粹的教材章节导航 */
 function renderNav(q) {
   q = (q || '').trim();
-  const groups = {}, my = loadMyDemos();
+  const groups = {};
   CHAPTERS.forEach((c, i) => { if (q && c.name.indexOf(q) < 0) return; ((groups[c.grade] = groups[c.grade] || {})[c.vol] = groups[c.grade][c.vol] || []).push(i); });
-  const myHtml = q ? '' : my.map(d => '<div class="nav-ch my' + (cur.my === d.id ? ' on' : '') + '" data-my="' + esc(d.id) + '"><span class="t">' + esc(d.title) + '</span><button class="del" data-del="' + esc(d.id) + '" title="删除">×</button></div>').join('');
-  $('#nav-list').innerHTML = '<div class="nav-ch lab' + (cur.i === -5 ? ' on' : '') + '" id="nav-atlas" style="color:var(--teal);border-style:solid"><span class="t">🗺 知识图谱总览</span></div>' +
-    '<div class="nav-ch lab' + (cur.i === -1 ? ' on' : '') + '" id="nav-lab"><span class="t">✨ 自定义题目(拍照生题)</span></div>' + myHtml +
-    (Object.keys(groups).map(g => '<details class="nav-g" open><summary>' + esc(g) + '</summary>' +
+  $('#nav-list').innerHTML = Object.keys(groups).map(g => '<details class="nav-g" open><summary>' + esc(g) + '</summary>' +
     Object.keys(groups[g]).map(v => '<div class="nav-vol">' + esc(v) + '</div>' + groups[g][v].map(i =>
       '<div class="nav-ch' + (i === cur.i ? ' on' : '') + '" data-i="' + i + '"><span class="t">' + esc(CHAPTERS[i].name) + '</span>' +
-      (CHAPTERS[i].demos.length ? '<span class="n">▶' + CHAPTERS[i].demos.length + '</span>' : '') + '</div>').join('')).join('') + '</details>').join('') || '<div class="empty">无匹配章节</div>');
+      (CHAPTERS[i].demos.length ? '<span class="n">▶' + CHAPTERS[i].demos.length + '</span>' : '') + '</div>').join('')).join('') + '</details>').join('') || '<div class="empty">无匹配章节</div>';
   document.querySelectorAll('.nav-ch[data-i]').forEach(e => e.onclick = () => go(+e.dataset.i, 0));
-  document.querySelectorAll('.nav-ch[data-my]').forEach(e => e.onclick = () => { location.hash = '#my-' + e.dataset.my; });
-  document.querySelectorAll('.nav-ch [data-del]').forEach(b => b.onclick = ev => {
-    ev.stopPropagation(); saveMyDemos(loadMyDemos().filter(x => x.id !== b.dataset.del)); renderNav($('#q').value);
-  });
-  $('#nav-atlas').onclick = () => { location.hash = '#atlas'; };
-  $('#nav-lab').onclick = () => { location.hash = '#lab'; };
+  syncTopNav();
 }
 $('#nav').innerHTML = '<input class="search" id="q" placeholder="搜索章节…"><div id="nav-list"></div>';
 $('#q').oninput = e => renderNav(e.target.value);
 
 /* 路由 */
-let cur = { i: 0, k: 0 }, inst = null, labImg = '', labBusy = null, viewMode = 'all', atlasGrade = '全部';
+let cur = { i: 0, k: 0 }, inst = null, labImg = '', labBusy = null, viewMode = 'all', atlasView = 'graph', atlasGrade = '全部', atlasOnlyTodo = false, bankFilter = 'all';
 function go(i, k) { location.hash = '#' + i + '-' + (k || 0); }
 window.onhashchange = () => {
   const h = location.hash;
   if (!h || h === '#' || h === '#atlas') return showAtlas();
+  if (h === '#papers') return showPapers();
+  if (h === '#bank') return showBank();
+  if (h.startsWith('#paper-')) { const m = h.match(/^#paper-([^-]+)-(\d+)$/); if (m) return showPaperReader(m[1], +m[2]); }
   if (h === '#lab') return showLab();
+  if (h.startsWith('#lab-ch-')) return showLab(null, +h.slice(8));
   if (h.startsWith('#my-')) return showLab(h.slice(4));
-  if (h === '#settings' || h === '#settings-add') return showSettings(h === '#settings-add' ? 'add' : 'pool');
+  if (h === '#settings' || h.startsWith('#settings-')) return showSettings(h === '#settings' ? 'pool' : h.slice(10));
   if (h === '#selftest') return showSelf();
   const m = h.match(/#(\d+)-(\d+)/); show(m ? +m[1] : 0, m ? +m[2] : 0);
 };
@@ -282,41 +408,83 @@ function ansPane(a) {
   return a ? '<div class="reveal" id="rv">先自己试着做一遍<br><br><button class="btn" id="rvb">显示答案</button></div><div class="lead" id="ans" style="display:none">' + esc(a) + '</div>' : '<div class="empty">略</div>';
 }
 
-/* ═════════ 自定义题目实验室 (拍照 / 文本 → 大模型 → 校验渲染) ═════════ */
-function showLab(savedId) {
+function hubTabs(active) {
+  const cnt = loadMyDemos().length;
+  return '<div class="set-tabs" style="margin-bottom:14px">' +
+    '<button class="set-tab' + (active === 'papers' ? ' on' : '') + '" id="hb-papers">📄 试卷库 (PDF / DOCX)</button>' +
+    '<button class="set-tab' + (active === 'lab' ? ' on' : '') + '" id="hb-lab">✨ 拍照 / 单题生题</button>' +
+    '<button class="set-tab' + (active === 'bank' ? ' on' : '') + '" id="hb-bank">📒 我的错题本 (' + cnt + ')</button>' +
+    '</div>';
+}
+function bindHubTabs() {
+  const a = $('#hb-papers'), b = $('#hb-lab'), c = $('#hb-bank');
+  if (a) a.onclick = () => { location.hash = '#papers'; };
+  if (b) b.onclick = () => { location.hash = '#lab'; };
+  if (c) c.onclick = () => { location.hash = '#bank'; };
+}
+
+/* ═════════ 自定义题目实验室 (拍照 / 文本 → 自动归属章节 → 校验入库) ═════════ */
+function showLab(savedId, prefillCh) {
   if (inst) { inst.destroy && inst.destroy(); inst = null; }
   if (labBusy) { labBusy.abort(); labBusy = null; }
   const savedItem = savedId ? loadMyDemos().find(x => x.id === savedId) : null;
   cur = savedItem ? { i: -2, k: 0, my: savedItem.id } : { i: -1, k: 0 };
-  $('#crumb').textContent = savedItem ? '我的题库' : '实验室';
-  $('#title').textContent = savedItem ? savedItem.title : '自定义题目 · 拍照 → 大模型 → 动态演示';
+  $('#crumb').textContent = '试卷与错题中心';
+  $('#title').textContent = savedItem ? '编辑题目 · ' + savedItem.title : '试卷导入 · 拍照生题 · 错题沉淀';
   renderNav($('#q').value); $('#nav').classList.remove('open');
 
   const act = LLM.getActiveModel();
-  $('#view').innerHTML = '<div class="bench"><div class="card"><div class="stage-top"><span class="chip on">预览</span><span class="tag">原生演示</span></div><div class="stage"><div id="stage"><div class="empty">上传题目图片或粘贴场景 JSON 后点击生成/渲染</div></div></div></div>' +
+  const chOpts = '<option value="">暂不指定章节</option>' + CHAPTERS.map((c, idx) => '<option value="' + idx + '">' + esc(c.grade + c.vol + ' · ' + c.name) + '</option>').join('');
+  $('#view').innerHTML = hubTabs('lab') +
+    '<div class="bench"><div class="card"><div class="stage-top"><span class="chip on">预览</span><span class="tag">原生演示</span></div><div class="stage"><div id="stage"><div class="empty">上传题目图片或粘贴场景 JSON 后点击生成/渲染</div></div></div></div>' +
     '<div class="card side"><div class="pane" style="overflow:auto">' +
     '<div class="model-bar"><span>当前模型：<b>' + (act ? esc(act.label || act.model_id) : '未配置') + '</b></span><button class="link" id="lab-cfg">' + (act ? '切换 / 设置 →' : '立即配置 →') + '</button></div>' +
     '<input type="file" id="lab-file" accept="image/*" hidden>' +
     '<div class="dropzone" id="lab-drop">📷 点击上传题目照片 / 拖拽图片 / 直接 Ctrl+V 粘贴截图</div>' +
     '<div class="img-prev" id="lab-prev" hidden><img id="lab-img"><div style="padding:6px 10px;display:flex;justify-content:space-between;align-items:center;font-size:12px"><span>已压缩图片</span><button class="link" id="lab-clr">清除图片</button></div></div>' +
     '<textarea class="lab-txt" id="lab-text" placeholder="补充或直接输入题目文字（纯文字题无需图片）…"></textarea>' +
-    '<div class="btns" style="margin:8px 0 10px"><button class="btn" id="lab-ai">🤖 生成动态演示</button><button class="btn ghost" id="lab-save">💾 保存到题库</button></div>' +
+    '<div class="set-grid" style="margin:8px 0">' +
+    '<label class="set-field">试卷 / 来源<input class="set-in" id="lab-exam" placeholder="如 八上12月月考 / 期中"></label>' +
+    '<label class="set-field">主归属章节（AI 自动判定）<select class="set-in" id="lab-ch">' + chOpts + '</select></label>' +
+    '</div>' +
+    '<div class="btns" style="gap:4px;margin-bottom:8px">' + ['月考', '期中', '期末', '周测', '日常错题'].map(t => '<button class="btn ghost sm lab-exq" data-v="' + t + '">' + t + '</button>').join('') + '</div>' +
+    '<div class="set-grid" style="margin:6px 0">' +
+    '<label class="set-field">考点标签（逗号分隔）<input class="set-in" id="lab-tags" placeholder="如 折叠方程, 勾股定理"></label>' +
+    '<label class="set-field">添加交叉关联章节<select class="set-in" id="lab-rel-add"><option value="">+ 选择关联章节…</option>' + CHAPTERS.map((c, idx) => '<option value="' + idx + '">' + esc(c.name) + '</option>').join('') + '</select></label>' +
+    '</div>' +
+    '<div class="rel-pills" id="lab-rel-pills"></div>' +
+    '<div class="btns" style="margin:10px 0 8px"><button class="btn" id="lab-ai">🤖 生成并归属章节</button><button class="btn ghost" id="lab-save">💾 保存到章节题库</button><button class="btn ghost sm" id="lab-mast">状态：待巩固</button></div>' +
     '<div id="lab-ai-msg"></div>' +
-    '<details style="margin-top:10px"' + (savedItem ? '' : ' open') + '><summary style="cursor:pointer;font-size:13px;font-weight:600;color:var(--ink-soft);margin-bottom:8px">场景 JSON（可手动编辑 / 复制提示词）</summary>' +
+    '<details style="margin-top:8px"' + (savedItem ? '' : ' open') + '><summary style="cursor:pointer;font-size:13px;font-weight:600;color:var(--ink-soft);margin-bottom:8px">场景 JSON &amp; 题库备份</summary>' +
     '<textarea class="lab-ta" id="lab-json" spellcheck="false" placeholder=\'{"view":[-6,6,-4,4], ...}\'></textarea>' +
-    '<div class="btns" style="margin-top:8px"><button class="btn ghost sm" id="lab-run">渲染 JSON</button><button class="btn ghost sm" id="lab-ex">载入示例</button><button class="btn ghost sm" id="lab-pr">复制规范提示词</button></div></details>' +
+    '<div class="btns" style="margin-top:8px"><button class="btn ghost sm" id="lab-run">渲染 JSON</button><button class="btn ghost sm" id="lab-ex">载入示例</button><button class="btn ghost sm" id="lab-pr">复制规范提示词</button><button class="btn ghost sm" id="lab-exp">导出题库</button><button class="btn ghost sm" id="lab-imp">导入题库</button><input type="file" id="lab-imp-f" accept="application/json" hidden></div></details>' +
     '<div id="lab-msg"></div></div></div></div>';
 
-  const ta = $('#lab-json'), msg = $('#lab-msg'), aiMsg = $('#lab-ai-msg'), txt = $('#lab-text');
+  const ta = $('#lab-json'), msg = $('#lab-msg'), aiMsg = $('#lab-ai-msg'), txt = $('#lab-text'), examIn = $('#lab-exam'), chSel = $('#lab-ch'), tagIn = $('#lab-tags'), mastBtn = $('#lab-mast');
+  let relChs = [], mastery = 'todo', aiMeta = { problem: '', answer: '', socratic: [] };
   const setImg = d => { labImg = d || ''; $('#lab-prev').hidden = !labImg; $('#lab-drop').hidden = !!labImg; if (labImg) $('#lab-img').src = labImg; };
+  const drawRel = () => {
+    $('#lab-rel-pills').innerHTML = relChs.filter(idx => CHAPTERS[idx]).map(idx => '<span class="rel-pill">' + esc(CHAPTERS[idx].name) + '<button data-rm="' + idx + '">×</button></span>').join('');
+    $('#lab-rel-pills').querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { relChs = relChs.filter(x => x !== +b.dataset.rm); drawRel(); });
+  };
+  const syncMast = () => { mastBtn.textContent = mastery === 'ok' ? '状态：✓ 已掌握' : '状态：⚠ 待巩固'; };
+
   if (savedItem) {
     ta.value = JSON.stringify(savedItem.scene, null, 1);
     txt.value = savedItem.text || '';
+    examIn.value = savedItem.exam || '';
+    chSel.value = savedItem.primary_ch != null ? String(savedItem.primary_ch) : '';
+    relChs = (savedItem.related_chs || []).slice();
+    tagIn.value = (savedItem.tags || []).join(', ');
+    mastery = savedItem.mastery || 'todo';
+    aiMeta = { problem: savedItem.problem || '', answer: savedItem.answer || '', socratic: savedItem.socratic || [] };
     setImg('');
   } else {
     try { ta.value = localStorage.getItem('mv2-lab') || ''; } catch (e) {}
+    if (prefillCh != null && CHAPTERS[prefillCh]) chSel.value = String(prefillCh);
     setImg(labImg);
   }
+  drawRel(); syncMast();
 
   const run = () => {
     if (inst) { inst.destroy(); inst = null; }
@@ -329,6 +497,9 @@ function showLab(savedId) {
   $('#lab-cfg').onclick = () => { location.hash = '#settings'; };
   $('#lab-drop').onclick = () => $('#lab-file').click();
   $('#lab-clr').onclick = () => setImg('');
+  $('#view').querySelectorAll('.lab-exq').forEach(b => b.onclick = () => { examIn.value = b.dataset.v; });
+  $('#lab-rel-add').onchange = e => { const idx = +e.target.value; if (e.target.value !== '' && CHAPTERS[idx] && relChs.indexOf(idx) < 0 && String(idx) !== chSel.value) { relChs.push(idx); drawRel(); } e.target.value = ''; };
+  mastBtn.onclick = () => { mastery = mastery === 'ok' ? 'todo' : 'ok'; syncMast(); };
   const handleFile = f => { if (f && f.type.startsWith('image/')) LLM.compressImage(f).then(setImg).catch(e => aiMsg.innerHTML = '<div class="err">' + esc(e.message) + '</div>'); };
   $('#lab-file').onchange = e => handleFile(e.target.files[0]);
   $('#lab-drop').ondragover = e => { e.preventDefault(); $('#lab-drop').classList.add('drag'); };
@@ -337,40 +508,69 @@ function showLab(savedId) {
 
   const aiBtn = $('#lab-ai');
   aiBtn.onclick = async () => {
-    if (labBusy) { labBusy.abort(); labBusy = null; aiBtn.textContent = '🤖 生成动态演示'; return; }
+    if (labBusy) { labBusy.abort(); labBusy = null; aiBtn.textContent = '🤖 生成并归属章节'; return; }
     const model = LLM.getActiveModel();
     if (!model) { aiMsg.innerHTML = '<div class="err">请先配置并启用一个模型</div>'; return; }
     labBusy = new AbortController(); aiBtn.textContent = '⏹ 停止'; aiMsg.innerHTML = '';
     try {
       const res = await LLM.generateScene({
-        model, promptText: txt.value.trim(), imageDataUrl: labImg, systemPrompt: LLM_PROMPT, signal: labBusy.signal,
+        model, promptText: txt.value.trim(), imageDataUrl: labImg, systemPrompt: LLM_PROMPT,
+        curriculumIndex: buildCurriculumIndex(), signal: labBusy.signal,
         onStage: s => { aiMsg.innerHTML = '<div class="okmsg">' + esc(s) + '</div>'; },
       });
       if (res.ok) {
-        ta.value = JSON.stringify(res.scene, null, 1);
+        const S = res.scene;
+        ta.value = JSON.stringify(S, null, 1);
+        if (Number.isInteger(S.primary_ch) && CHAPTERS[S.primary_ch]) chSel.value = String(S.primary_ch);
+        if (Array.isArray(S.related_chs)) { relChs = S.related_chs.filter(idx => Number.isInteger(idx) && CHAPTERS[idx] && idx !== S.primary_ch); drawRel(); }
+        if (Array.isArray(S.tags) && S.tags.length) tagIn.value = S.tags.join(', ');
+        aiMeta = { problem: S.problem || '', answer: S.answer || '', socratic: Array.isArray(S.socratic) ? S.socratic : [] };
         run();
-        aiMsg.innerHTML = '<div class="okmsg">生成并校验通过 ✓（共请求 ' + res.attempts + ' 次）</div>';
+        const chName = Number.isInteger(S.primary_ch) && CHAPTERS[S.primary_ch] ? ' · 自动归属《' + CHAPTERS[S.primary_ch].name + '》' : '';
+        aiMsg.innerHTML = '<div class="okmsg">生成并校验通过 ✓（' + res.attempts + ' 次）' + esc(chName) + '</div>';
       } else {
         aiMsg.innerHTML = '<div class="err">连续 3 次未通过校验：\n' + esc(res.error) + '</div>';
       }
     } catch (err) {
       aiMsg.innerHTML = '<div class="err">' + esc(err.message || err) + '</div>';
-    } finally { labBusy = null; aiBtn.textContent = '🤖 生成动态演示'; }
+    } finally { labBusy = null; aiBtn.textContent = '🤖 生成并归属章节'; }
   };
 
-  $('#lab-save').onclick = () => {
+  $('#lab-save').onclick = async () => {
     const S = run(); if (!S) return;
     const defTitle = S.title || (txt.value.trim().split('\n')[0] || '').slice(0, 20) || '自定义题目';
-    const title = prompt('保存到本地题库，请输入名称：', savedItem ? savedItem.title : defTitle);
+    const title = prompt('保存到章节题库，请输入名称：', savedItem ? savedItem.title : defTitle);
     if (!title) return;
-    const list = loadMyDemos();
-    if (savedItem) { const x = list.find(i => i.id === savedItem.id); if (x) { x.title = title; x.scene = S; x.text = txt.value; $('#title').textContent = title; } }
-    else list.unshift({ id: Date.now().toString(36), title, scene: S, text: txt.value });
-    saveMyDemos(list); renderNav($('#q').value); msg.innerHTML = '<div class="okmsg">已保存到左侧「我的题库」✓</div>';
+    const pch = chSel.value === '' ? null : +chSel.value;
+    const tags = tagIn.value.split(/[,，、\s]+/).map(x => x.trim()).filter(Boolean);
+    const rec = { id: savedItem ? savedItem.id : ('q_' + Date.now().toString(36)), title, exam: examIn.value.trim(), text: txt.value,
+      paper_id: savedItem ? (savedItem.paper_id || '') : '', page_no: savedItem ? (savedItem.page_no || 0) : 0, q_no: savedItem ? (savedItem.q_no || '') : '',
+      primary_ch: pch, related_chs: relChs.slice(), tags, mastery, scene: S,
+      problem: aiMeta.problem || S.problem || '', answer: aiMeta.answer || S.answer || '', socratic: aiMeta.socratic.length ? aiMeta.socratic : (S.socratic || []) };
+    await Store.saveQuestion(rec);
+    if (savedItem) $('#title').textContent = title;
+    renderNav($('#q').value);
+    msg.innerHTML = '<div class="okmsg">已保存到题库 ✓ ' + (pch != null ? '<button class="link" id="lab-goch">前往《' + esc(CHAPTERS[pch].name) + '》查看 →</button>' : '') + '</div>';
+    const gc = $('#lab-goch'); if (gc) gc.onclick = () => go(pch, 0);
   };
   $('#lab-run').onclick = run;
   $('#lab-ex').onclick = () => { ta.value = JSON.stringify(SCENES['16-2'], null, 1); run(); };
   $('#lab-pr').onclick = () => { navigator.clipboard.writeText(LLM_PROMPT).then(() => { msg.innerHTML = '<div class="okmsg">提示词已复制</div>'; }, () => { ta.value = LLM_PROMPT; }); };
+  $('#lab-exp').onclick = () => {
+    const b = new Blob([JSON.stringify(loadMyDemos(), null, 2)], { type: 'application/json' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'math-exam-bank.json'; a.click();
+  };
+  $('#lab-imp').onclick = () => $('#lab-imp-f').click();
+  $('#lab-imp-f').onchange = e => {
+    const f = e.target.files[0]; if (!f) return;
+    f.text().then(async t => {
+      const arr = JSON.parse(t); if (!Array.isArray(arr)) return;
+      const all = await Store.mergeQuestions(arr);
+      renderNav($('#q').value);
+      msg.innerHTML = '<div class="okmsg">题库已合并导入（当前共 ' + all.length + ' 题）</div>';
+    });
+  };
+  bindHubTabs();
   if (ta.value.trim()) run();
 }
 
@@ -386,31 +586,70 @@ document.addEventListener('paste', e => {
   }
 });
 
-/* ═════════ 模型设置页 (参考 mica ModelSettings) ═════════ */
-let setState = { preset: '', reuseUid: '', provider: '', protocol: '', baseUrl: '', key: '', showKey: false, modelId: '', kw: '', filter: '', discovered: null, testRes: {}, testing: '', err: '' };
+/* ═════════ 系统设置中心 (参考 mica SettingsView / BudgetSettings / AboutSettings) ═════════ */
+let setState = {
+  preset: '', reuseUid: '', provider: '', protocol: '', baseUrl: '', key: '', showKey: false, modelId: '', kw: '', filter: '', discovered: null, testRes: {}, testing: '', err: '',
+  usage: null, usageLoading: false, budget: null, budgetMsg: '', about: null, updateRes: null, checkingUpdate: false,
+};
 let setOp = null;
 
 function showSettings(subTab) {
   if (inst) { inst.destroy && inst.destroy(); inst = null; }
+  const tab = ['pool', 'add', 'usage', 'budget', 'about'].includes(subTab) ? subTab : 'pool';
+  const section = tab === 'about' ? 'about' : 'model';
+  const titles = { pool: '模型接入与模型池', add: '接入新模型', usage: 'Token 与费用统计', budget: '每日预算上限', about: '关于与软件更新' };
   cur = { i: -3, k: 0 };
+  setState.usage = null; setState.budget = null; setState.budgetMsg = '';
   $('#crumb').textContent = '系统设置';
-  $('#title').textContent = '模型接入与模型池';
+  $('#title').textContent = titles[tab] || '系统设置';
   renderNav($('#q').value); $('#nav').classList.remove('open');
 
-  let pool = LLM.loadPool();
+  let pool = Store.getPoolSync();
   const V = $('#view');
+  const APP_NAMES = { tutor: '题目 AI 助教', paper_extract: '试卷 AI 拆解', scene_gen: '动态演示生成', connection_test: '连通性测试' };
+
+  const loadUsage = async (force) => {
+    if (!force && (setState.usage || setState.usageLoading)) return;
+    setState.usageLoading = true;
+    try { setState.usage = await Store.getUsage(30); setState.budget = setState.usage.budget; }
+    finally { setState.usageLoading = false; if (cur.i === -3) drawSet(); }
+  };
+  const loadBudget = async (force) => {
+    if (!force && setState.budget) return;
+    setState.budget = await Store.getBudgets();
+    if (cur.i === -3) drawSet();
+  };
+  const loadAbout = async () => {
+    if (setState.about) return;
+    setState.about = await Store.getAbout();
+    if (cur.i === -3) drawSet();
+  };
+
+  const renderBudgetBar = (b, showStatus) => {
+    const cap = +(b && b.cost_cap || 0), used = +(b && b.cost_used || 0);
+    const cCap = +(b && b.calls_cap || 0), cUsed = +(b && b.calls_used || 0);
+    const pct = cap > 0 ? Math.min(100, Math.round(used / cap * 100)) : 0;
+    const over = (cap > 0 && used >= cap) || (cCap > 0 && cUsed >= cCap);
+    const warn = !over && ((cap > 0 && used >= cap * 0.8) || (cCap > 0 && cUsed >= cCap * 0.8));
+    return '<div style="padding:12px 14px;border:1px solid var(--rule);border-radius:12px;background:var(--paper);margin-top:10px">' +
+      '<div class="set-head"><b>今日用量（' + esc((b && b.day) || '今天') + '）</b>' +
+      (showStatus ? '<span class="pill ' + (over ? 'fail' : (warn ? 'warn' : 'ok')) + '">' + (over ? '已达每日上限' : (warn ? '接近上限' : (cap > 0 || cCap > 0 ? '正常' : '不限额度'))) + '</span>' : '') + '</div>' +
+      '<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;margin-top:6px;color:var(--ink-soft)">' +
+      '<span>费用：<b>¥' + used.toFixed(4) + '</b> / ' + (cap > 0 ? '¥' + cap.toFixed(2) : '不限') + (cap > 0 ? ' (' + pct + '%)' : '') + '</span>' +
+      '<span>有效调用：<b>' + cUsed + '</b> / ' + (cCap > 0 ? cCap + ' 次' : '不限') + '</span></div>' +
+      (cap > 0 ? '<div class="prog' + (over ? ' over' : (warn ? ' warn' : '')) + '"><i style="width:' + pct + '%"></i></div>' : '') + '</div>';
+  };
 
   const drawSet = () => {
-    pool = LLM.loadPool();
+    pool = Store.getPoolSync();
     refreshModelBtn();
-    const isAdd = subTab === 'add';
     const enabled = pool.models.filter(m => m.enabled !== false);
     const activeM = LLM.getActiveModel(pool);
 
     let body = '';
-    if (!isAdd) {
+    if (tab === 'pool') {
       body = '<div class="card"><div class="pane">' +
-        '<div class="set-head"><div><div class="h">模型池</div><div style="font-size:12.5px;color:var(--ink-soft)">已启用 ' + enabled.length + ' / ' + pool.models.length + ' 个模型 · 展开卡片可修改名称、API Key 与限额</div></div>' +
+        '<div class="set-head"><div><div class="h">模型池</div><div style="font-size:12.5px;color:var(--ink-soft)">已启用 ' + enabled.length + ' / ' + pool.models.length + ' 个模型 · 展开卡片可修改名称、API Key、限额与单价</div></div>' +
         '<div class="btns"><button class="btn" id="s-go-add">+ 接入模型</button><button class="btn ghost sm" id="s-exp">导出配置</button><button class="btn ghost sm" id="s-imp">导入配置</button><input type="file" id="s-imp-f" accept="application/json" hidden></div></div>' +
         (pool.models.length === 0 ? '<div class="empty">还没有模型。点击右上角「+ 接入模型」添加 DeepSeek / 通义千问 / 智谱 / Gemini / 本地 Ollama 等。</div>' :
           '<div class="set-field" style="margin-top:14px;max-width:420px">全局默认模型<select class="set-in" id="s-active">' +
@@ -418,10 +657,13 @@ function showSettings(subTab) {
           '</select></div>' +
           pool.models.map(m => {
             const tr = setState.testRes[m.uid], busy = setState.testing === m.uid;
+            const prInfo = Store.resolveLocalPrice ? Store.resolveLocalPrice(m) : (m.resolved_pricing || { input: 0, output: 0, source: 'unpriced' });
+            const prLabel = prInfo.source === 'local_free' ? '本地免费' : (prInfo.input > 0 || prInfo.output > 0 ? '¥' + prInfo.input + '/' + prInfo.output + '·1M' : '未定价');
             return '<details class="m-entry" data-uid="' + esc(m.uid) + '">' +
               '<summary><b>' + esc(m.label || m.model_id) + '</b>' +
               '<label class="pill" onclick="event.stopPropagation()" style="cursor:pointer"><input type="checkbox" class="m-en" data-uid="' + esc(m.uid) + '"' + (m.enabled !== false ? ' checked' : '') + '> ' + (m.enabled !== false ? '已启用' : '已停用') + '</label>' +
               (activeM && activeM.uid === m.uid ? '<span class="pill ok">全局默认</span>' : '') +
+              '<span class="pill">' + esc(prLabel) + '</span>' +
               (tr ? '<span class="pill ' + (tr.ok ? 'ok' : 'fail') + '">' + (tr.ok ? '连通 ' + tr.latency_ms + 'ms' : '未连通') + '</span>' : '') +
               '<span class="m-actions" onclick="event.stopPropagation()">' +
               '<button class="btn ghost sm m-test" data-uid="' + esc(m.uid) + '">' + (busy ? '停止' : '测试') + '</button>' +
@@ -435,10 +677,12 @@ function showSettings(subTab) {
               '<label class="set-field">API Key<input type="password" class="set-in m-ed" data-uid="' + esc(m.uid) + '" data-f="api_key" placeholder="留空表示免密钥(如 Ollama)" value="' + esc(m.api_key || '') + '"></label>' +
               '<label class="set-field">最大输出 Token<input type="number" class="set-in m-ed" data-uid="' + esc(m.uid) + '" data-f="max_output_tokens" value="' + (m.max_output_tokens || 4096) + '"></label>' +
               '<label class="set-field">请求超时(秒)<input type="number" class="set-in m-ed" data-uid="' + esc(m.uid) + '" data-f="timeout_seconds" value="' + (m.timeout_seconds || 90) + '"></label>' +
+              '<label class="set-field">输入单价 (¥ / 1M Tokens)<input type="number" step="0.01" min="0" class="set-in m-ed" data-uid="' + esc(m.uid) + '" data-f="price_in" placeholder="' + (prInfo.source === 'builtin' ? '内置参考 ¥' + prInfo.input : '留空按参考价') + '" value="' + (m.price_in != null ? esc(m.price_in) : '') + '"></label>' +
+              '<label class="set-field">输出单价 (¥ / 1M Tokens)<input type="number" step="0.01" min="0" class="set-in m-ed" data-uid="' + esc(m.uid) + '" data-f="price_out" placeholder="' + (prInfo.source === 'builtin' ? '内置参考 ¥' + prInfo.output : '留空按参考价') + '" value="' + (m.price_out != null ? esc(m.price_out) : '') + '"></label>' +
               '</div>' + (tr ? '<div class="probe-box' + (tr.ok ? '' : ' fail') + '"><b>' + (tr.ok ? '连通正常 · ' + tr.latency_ms + 'ms' : '连接失败') + '</b><div>' + esc(tr.ok ? tr.reply_preview : tr.error) + '</div></div>' : '') +
               '</div></details>';
           }).join('')) + '</div></div>';
-    } else {
+    } else if (tab === 'add') {
       const reused = setState.reuseUid ? pool.models.find(x => x.uid === setState.reuseUid) : null;
       const effKey = setState.key.trim() || (reused && LLM.normalizeBaseUrl(reused.base_url) === LLM.normalizeBaseUrl(setState.baseUrl) ? reused.api_key : '');
       const proto = LLM.detectProtocol(setState.baseUrl, setState.protocol);
@@ -473,23 +717,105 @@ function showSettings(subTab) {
               '<button class="m-chip-test' + (pr ? (pr.ok ? ' ok' : ' fail') : '') + ' a-probe" data-id="' + esc(id) + '">' + (setState.testing === 'add:' + id ? '…' : pr ? (pr.ok ? '✓' : '✗') : '测') + '</button></span>';
           }).join('') + '</div></div>' : '') +
         '</div></div>';
+    } else if (tab === 'usage') {
+      const u = setState.usage;
+      body = '<div class="card"><div class="pane">' +
+        '<div class="set-head"><div><div class="h">Token 与费用统计</div><div style="font-size:12.5px;color:var(--ink-soft)">统计近 30 日模型调用量、Token 消耗与人民币预估费用</div></div>' +
+        '<button class="btn ghost sm" id="u-ref">' + (setState.usageLoading ? '刷新中…' : '↻ 刷新统计') + '</button></div>' +
+        (!u ? '<div class="empty">正在读取统计数据…</div>' :
+          renderBudgetBar(u.budget, true) +
+          '<div class="stat-grid">' +
+          '<div class="stat-box"><small>近 30 日调用次数</small><b>' + (u.totals.reqs || 0) + '</b></div>' +
+          '<div class="stat-box"><small>输入 Tokens</small><b>' + Number(u.totals.in_tok || 0).toLocaleString() + '</b></div>' +
+          '<div class="stat-box"><small>输出 Tokens</small><b>' + Number(u.totals.out_tok || 0).toLocaleString() + '</b></div>' +
+          '<div class="stat-box"><small>累计预估费用</small><b>¥' + Number(u.totals.cost || 0).toFixed(4) + '</b></div></div>' +
+          '<div class="h" style="margin-top:14px">按功能模块分布</div>' +
+          (!(u.by_app && u.by_app.length) ? '<div class="empty">暂无调用记录，使用「💬 问大模型」或「🤖 识别试卷」后将自动记录。</div>' :
+            '<table class="set-tbl"><thead><tr><th>功能模块</th><th>调用次数</th><th>输入 Tokens</th><th>输出 Tokens</th><th>费用(¥)</th></tr></thead><tbody>' +
+            u.by_app.map(r => '<tr><td>' + esc(APP_NAMES[r.app] || r.app) + '</td><td>' + r.reqs + '</td><td>' + Number(r.in_tok || 0).toLocaleString() + '</td><td>' + Number(r.out_tok || 0).toLocaleString() + '</td><td>¥' + Number(r.cost || 0).toFixed(4) + '</td></tr>').join('') +
+            '</tbody></table>') +
+          '<div class="h" style="margin-top:16px">按模型分布</div>' +
+          (!(u.by_model && u.by_model.length) ? '<div style="font-size:13px;color:var(--ink-soft);margin-top:6px">暂无模型明细</div>' :
+            '<table class="set-tbl"><thead><tr><th>模型 ID</th><th>协议</th><th>调用次数</th><th>输入 Tokens</th><th>输出 Tokens</th><th>费用(¥)</th></tr></thead><tbody>' +
+            u.by_model.map(r => '<tr><td><b>' + esc(r.model_id) + '</b></td><td>' + esc(r.protocol || '—') + '</td><td>' + r.reqs + '</td><td>' + Number(r.in_tok || 0).toLocaleString() + '</td><td>' + Number(r.out_tok || 0).toLocaleString() + '</td><td>¥' + Number(r.cost || 0).toFixed(4) + '</td></tr>').join('') +
+            '</tbody></table>')) +
+        '</div></div>';
+    } else if (tab === 'budget') {
+      const b = setState.budget;
+      const presets = [1, 2, 5, 10, 20, 50, 0];
+      body = '<div class="card"><div class="pane">' +
+        '<div class="set-head"><div><div class="h">每日预算上限</div><div style="font-size:12.5px;color:var(--ink-soft)">防止误触或连续识图造成超额开销；连通性测试不计入预算阻断</div></div></div>' +
+        (!b ? '<div class="empty">正在读取预算配置…</div>' :
+          renderBudgetBar(b, true) +
+          '<div style="margin-top:14px"><div style="font-size:12.5px;color:var(--ink-soft);font-weight:600;margin-bottom:6px">快捷预设（每日费用上限）</div>' +
+          '<div class="btns">' + presets.map(v => '<button class="btn sm ' + (Math.abs((+b.cost_cap || 0) - v) < 0.001 ? '' : 'ghost') + ' b-pre" data-v="' + v + '">' + (v === 0 ? '不限' : '¥' + v) + '</button>').join('') + '</div></div>' +
+          '<div class="set-grid" style="margin-top:14px">' +
+          '<label class="set-field">每日费用上限 (¥，0 表示不限)<input type="number" step="0.01" min="0" max="100000" class="set-in" id="b-cost" value="' + esc(b.cost_cap || 0) + '"></label>' +
+          '<label class="set-field">每日有效调用次数上限 (次，0 表示不限)<input type="number" step="1" min="0" max="100000" class="set-in" id="b-calls" value="' + esc(b.calls_cap || 0) + '"></label></div>' +
+          '<div class="btns" style="margin-top:12px"><button class="btn" id="b-save">保存预算设置</button></div>' +
+          (setState.budgetMsg ? '<div class="okmsg">' + esc(setState.budgetMsg) + '</div>' : '')) +
+        '</div></div>';
+    } else if (tab === 'about') {
+      const a = setState.about, u = setState.updateRes;
+      body = '<div class="card"><div class="pane">' +
+        '<div class="set-head"><div><div class="h">关于与软件更新</div><div style="font-size:12.5px;color:var(--ink-soft)">苏科版初中数学知识图谱与动态演示工作台</div></div>' +
+        '<button class="btn sm" id="ab-chk"' + (setState.checkingUpdate ? ' disabled' : '') + '>' + (setState.checkingUpdate ? '检查中…' : '↻ 检查更新') + '</button></div>' +
+        (!a ? '<div class="empty">正在读取应用信息…</div>' :
+          '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px">' +
+          '<span style="font-family:var(--serif);font-size:1.15rem;font-weight:700">' + esc(a.app) + '</span>' +
+          '<span class="pill ok">v' + esc(a.version) + '</span><span class="pill">' + esc(a.date) + '</span><span class="pill">' + esc(a.license) + '</span>' +
+          (a.repo ? '<a class="link" href="' + esc(a.repo) + '" target="_blank" rel="noreferrer">GitHub 仓库 →</a>' : '') + '</div>' +
+          (u ? '<div class="probe-box' + (u.state === 'ok' ? '' : ' fail') + '" style="margin-top:12px">' +
+            (u.state === 'ok' ? (u.has_update ? '<b>发现新版本 v' + esc(u.latest) + '</b>（当前 v' + esc(u.current) + '）· <a class="link" href="' + esc(u.url) + '" target="_blank" rel="noreferrer">查看发布说明 →</a>'
+              : '<b>当前已是最新版本 v' + esc(u.current) + '</b>' + (u.note ? ' · ' + esc(u.note) : ''))
+              : '<b>更新检查不可用</b><div>' + esc(u.reason || '请检查网络连接') + '</div>') + '</div>' : '') +
+          '<div class="h" style="margin-top:16px">运行时诊断</div>' +
+          '<div class="set-grid">' +
+          '<div class="stat-box"><small>运行模式</small><b style="font-size:14px">' + (Store.isDesktop() ? '桌面 SQLite 本地服务' : '单文件离线预览 (localStorage)') + '</b></div>' +
+          '<div class="stat-box"><small>全文检索引擎 (FTS5)</small><b style="font-size:14px">' + (a.runtime && a.runtime.fts5 ? '已就绪' : (Store.isDesktop() ? '未启用' : '单文件内置检索')) + '</b></div>' +
+          '<div class="stat-box"><small>DOCX 转换支持</small><b style="font-size:14px">' + (a.runtime && a.runtime.docx_office ? esc(a.runtime.docx_office) : '未检测到 LibreOffice') + '</b></div>' +
+          '<div class="stat-box"><small>数据目录 / 环境</small><b style="font-size:13px;word-break:break-all">' + esc((a.runtime && (a.runtime.data_dir || a.runtime.python)) || '浏览器本地存储') + '</b></div></div>' +
+          '<div class="h" style="margin-top:14px">版本更新日志</div>' +
+          (a.release_notes || []).map(rn => '<div style="margin-top:8px"><b>' + esc(rn.title) + '</b><ul style="padding-left:1.3em;margin:4px 0;font-size:13px;color:var(--ink-soft)">' +
+            (rn.items || []).map(it => '<li>' + esc(it) + '</li>').join('') + '</ul></div>').join('')) +
+        '</div></div>';
     }
 
-    V.innerHTML = '<div class="set-wrap"><div class="set-tabs"><button class="set-tab' + (!isAdd ? ' on' : '') + '" id="st-pool">模型池</button><button class="set-tab' + (isAdd ? ' on' : '') + '" id="st-add">+ 接入模型</button></div>' +
-      body + '<div style="font-size:12px;color:var(--ink-faint)">🔒 说明：API Key 与模型配置仅存储在您本机的浏览器 localStorage 中，不上传任何第三方中转服务器；遇浏览器跨域 CORS 限制时，建议使用支持浏览器直连的网关（如 OpenRouter / Gemini / 通义 / 本地 Ollama）。</div></div>';
+    const subTabsHtml = section === 'model'
+      ? '<div class="set-tabs">' +
+        '<button class="set-tab' + (tab === 'pool' ? ' on' : '') + '" id="st-pool">模型池</button>' +
+        '<button class="set-tab' + (tab === 'add' ? ' on' : '') + '" id="st-add">+ 接入模型</button>' +
+        '<button class="set-tab' + (tab === 'usage' ? ' on' : '') + '" id="st-usage">Token 与费用</button>' +
+        '<button class="set-tab' + (tab === 'budget' ? ' on' : '') + '" id="st-budget">每日预算</button></div>'
+      : '';
 
-    $('#st-pool').onclick = () => { location.hash = '#settings'; };
-    $('#st-add').onclick = () => { location.hash = '#settings-add'; };
+    V.innerHTML = '<div class="set-shell">' +
+      '<aside class="set-nav">' +
+      '<button class="set-nav-btn' + (section === 'model' ? ' on' : '') + '" id="sn-model">🤖 模型与费用</button>' +
+      '<button class="set-nav-btn' + (section === 'about' ? ' on' : '') + '" id="sn-about">ℹ 关于与更新</button>' +
+      '</aside>' +
+      '<div class="set-wrap">' + subTabsHtml + body +
+      '<div style="font-size:12px;color:var(--ink-faint)">🔒 ' + (Store.isDesktop() ? '当前运行在桌面 SQLite 本地服务模式下：API Key、用量台账与预算均保存在本地 atlas.db，模型请求由本地 Python 代理发出（无浏览器跨域限制）。' : '当前为单文件离线模式：模型配置、Token 用量与每日预算仅存于本机浏览器 localStorage。') + '</div>' +
+      '</div></div>';
+
+    $('#sn-model').onclick = () => { if (section !== 'model') location.hash = '#settings'; };
+    $('#sn-about').onclick = () => { location.hash = '#settings-about'; };
+    if (section === 'model') {
+      $('#st-pool').onclick = () => { location.hash = '#settings'; };
+      $('#st-add').onclick = () => { location.hash = '#settings-add'; };
+      $('#st-usage').onclick = () => { setState.usage = null; location.hash = '#settings-usage'; };
+      $('#st-budget').onclick = () => { setState.budgetMsg = ''; location.hash = '#settings-budget'; };
+    }
 
     const runProbe = async (keyId, entry) => {
       if (setOp && setState.testing === keyId) { setOp.abort(); setOp = null; setState.testing = ''; return drawSet(); }
       if (setOp) setOp.abort();
       setOp = new AbortController(); setState.testing = keyId; drawSet();
-      const res = await LLM.testModel(entry, setOp.signal);
+      const res = await Store.testModel(entry, setOp.signal);
       setOp = null; setState.testing = ''; setState.testRes[keyId] = res; drawSet();
     };
 
-    if (!isAdd) {
+    if (tab === 'pool') {
       $('#s-go-add').onclick = () => { location.hash = '#settings-add'; };
       $('#s-exp').onclick = () => {
         const b = new Blob([JSON.stringify(pool, null, 2)], { type: 'application/json' });
@@ -498,15 +824,15 @@ function showSettings(subTab) {
       $('#s-imp').onclick = () => $('#s-imp-f').click();
       $('#s-imp-f').onchange = e => {
         const f = e.target.files[0]; if (!f) return;
-        f.text().then(t => { const d = JSON.parse(t); if (Array.isArray(d.models)) { LLM.savePool(d); drawSet(); } });
+        f.text().then(async t => { const d = JSON.parse(t); if (Array.isArray(d.models)) { await Store.savePool(d); drawSet(); } });
       };
       const sel = $('#s-active');
-      if (sel) sel.onchange = () => { pool.active_uid = sel.value; LLM.savePool(pool); drawSet(); };
-      V.querySelectorAll('.m-en').forEach(c => c.onchange = () => {
-        const m = pool.models.find(x => x.uid === c.dataset.uid); if (m) { m.enabled = c.checked; LLM.savePool(pool); drawSet(); }
+      if (sel) sel.onchange = async () => { pool.active_uid = sel.value; await Store.savePool(pool); drawSet(); };
+      V.querySelectorAll('.m-en').forEach(c => c.onchange = async () => {
+        const m = pool.models.find(x => x.uid === c.dataset.uid); if (m) { m.enabled = c.checked; await Store.savePool(pool); drawSet(); }
       });
-      V.querySelectorAll('.m-del').forEach(b => b.onclick = () => {
-        pool.models = pool.models.filter(x => x.uid !== b.dataset.uid); LLM.savePool(pool); drawSet();
+      V.querySelectorAll('.m-del').forEach(b => b.onclick = async () => {
+        pool.models = pool.models.filter(x => x.uid !== b.dataset.uid); await Store.savePool(pool); drawSet();
       });
       V.querySelectorAll('.m-test').forEach(b => b.onclick = () => {
         const m = pool.models.find(x => x.uid === b.dataset.uid); if (m) runProbe(m.uid, m);
@@ -516,12 +842,15 @@ function showSettings(subTab) {
         Object.assign(setState, { preset: '', reuseUid: m.uid, provider: m.provider, protocol: m.protocol, baseUrl: m.base_url, key: '', discovered: null, err: '' });
         location.hash = '#settings-add';
       });
-      V.querySelectorAll('.m-ed').forEach(inp => inp.onchange = () => {
+      V.querySelectorAll('.m-ed').forEach(inp => inp.onchange = async () => {
         const m = pool.models.find(x => x.uid === inp.dataset.uid); if (!m) return;
-        const f = inp.dataset.f; m[f] = (f === 'max_output_tokens' || f === 'timeout_seconds') ? (+inp.value || m[f]) : inp.value.trim();
-        LLM.savePool(pool); refreshModelBtn();
+        const f = inp.dataset.f;
+        if (f === 'price_in' || f === 'price_out') m[f] = inp.value.trim() === '' ? null : Math.max(0, +inp.value || 0);
+        else m[f] = (f === 'max_output_tokens' || f === 'timeout_seconds') ? (+inp.value || m[f]) : inp.value.trim();
+        await Store.savePool(pool);
+        if (f === 'price_in' || f === 'price_out' || f === 'model_id' || f === 'label') drawSet(); else refreshModelBtn();
       });
-    } else {
+    } else if (tab === 'add') {
       $('#s-back').onclick = () => { location.hash = '#settings'; };
       $('#a-preset').onchange = e => {
         const v = e.target.value;
@@ -541,19 +870,20 @@ function showSettings(subTab) {
       $('#a-mid').oninput = e => { setState.modelId = e.target.value; };
       $('#a-kw').oninput = e => { setState.kw = e.target.value; };
       const conn = () => ({ provider: setState.provider, protocol: setState.protocol, base_url: setState.baseUrl, api_key: effKey });
-      $('#a-madd').onclick = () => {
+      const doImport = async ids => { const imp = LLM.importModels(pool, conn(), ids); await Store.savePool(imp.pool); };
+      $('#a-madd').onclick = async () => {
         const id = setState.modelId.trim(); if (!id || !setState.baseUrl.trim()) { setState.err = '请填写服务地址和模型 ID'; return drawSet(); }
-        LLM.importModels(pool, conn(), [id]); setState.modelId = ''; setState.err = ''; location.hash = '#settings';
+        await doImport([id]); setState.modelId = ''; setState.err = ''; location.hash = '#settings';
       };
       $('#a-mtest').onclick = () => {
         const id = setState.modelId.trim(); if (!id || !setState.baseUrl.trim()) { setState.err = '请填写服务地址和模型 ID'; return drawSet(); }
         runProbe('add:' + id, Object.assign(conn(), { model_id: id }));
       };
-      V.querySelectorAll('.a-add').forEach(b => b.onclick = () => { LLM.importModels(pool, conn(), [b.dataset.id]); drawSet(); });
+      V.querySelectorAll('.a-add').forEach(b => b.onclick = async () => { await doImport([b.dataset.id]); drawSet(); });
       V.querySelectorAll('.a-probe').forEach(b => b.onclick = () => runProbe('add:' + b.dataset.id, Object.assign(conn(), { model_id: b.dataset.id })));
       $('#a-disc').onclick = async () => {
         setState.err = ''; $('#a-disc').textContent = '正在探测…'; $('#a-disc').disabled = true;
-        const r = await LLM.discoverModels({ base_url: setState.baseUrl, protocol: setState.protocol, api_key: effKey, keyword: setState.kw });
+        const r = await Store.discoverModels({ base_url: setState.baseUrl, protocol: setState.protocol, api_key: effKey, keyword: setState.kw });
         if (!r.ok) { setState.err = r.error; setState.discovered = null; } else { setState.discovered = r; setState.filter = ''; }
         drawSet();
       };
@@ -565,7 +895,33 @@ function showSettings(subTab) {
         const nf = $('#a-flt');
         if (nf) { nf.focus(); try { nf.setSelectionRange(pos, pos); } catch (err) {} }
       };
-      const allBtn = $('#a-all'); if (allBtn) allBtn.onclick = () => { LLM.importModels(pool, conn(), vis); drawSet(); };
+      const allBtn = $('#a-all'); if (allBtn) allBtn.onclick = async () => { await doImport(vis); drawSet(); };
+    } else if (tab === 'usage') {
+      loadUsage(false);
+      $('#u-ref').onclick = () => loadUsage(true);
+    } else if (tab === 'budget') {
+      loadBudget(false);
+      V.querySelectorAll('.b-pre').forEach(btn => btn.onclick = () => {
+        if ($('#b-cost')) $('#b-cost').value = btn.dataset.v;
+        if (setState.budget) setState.budget.cost_cap = +btn.dataset.v;
+        setState.budgetMsg = ''; drawSet();
+      });
+      const bSave = $('#b-save');
+      if (bSave) bSave.onclick = async () => {
+        const cost_cap = Math.max(0, +($('#b-cost').value || 0));
+        const calls_cap = Math.max(0, Math.round(+($('#b-calls').value || 0)));
+        setState.budget = await Store.saveBudgets({ cost_cap, calls_cap });
+        setState.usage = null;
+        setState.budgetMsg = '✓ 每日预算上限已保存';
+        drawSet();
+      };
+    } else if (tab === 'about') {
+      loadAbout();
+      $('#ab-chk').onclick = async () => {
+        setState.checkingUpdate = true; drawSet();
+        setState.updateRes = await Store.checkUpdates();
+        setState.checkingUpdate = false; if (cur.i === -3) drawSet();
+      };
     }
   };
   drawSet();
@@ -614,20 +970,39 @@ function showAtlas() {
   const grades = ['全部', '七年级', '八年级', '九年级'];
   const V = $('#view');
   const drawAtlas = () => {
-    const bar = '<div class="atlas-bar">' + grades.map(g => '<button class="chip' + (atlasGrade === g ? ' on' : '') + '" data-g="' + g + '">' + g + '</button>').join('') +
-      '<span style="margin-left:auto;font-size:12.5px;color:var(--ink-soft)">共 ' + CHAPTERS.length + ' 章 · ' + CHAPTERS.reduce((a, c) => a + c.demos.length, 0) + ' 个交互演示</span></div>';
+    const my = loadMyDemos(), stats = {};
+    my.forEach(x => {
+      const chs = new Set([x.primary_ch].concat(x.related_chs || []).filter(idx => Number.isInteger(idx) && CHAPTERS[idx]));
+      chs.forEach(idx => { const s = (stats[idx] = stats[idx] || { tot: 0, todo: 0 }); s.tot++; if (x.mastery !== 'ok') s.todo++; });
+    });
+    const modeSw = '<div class="mode-sw"><button class="' + (atlasView === 'graph' ? 'on' : '') + '" data-av="graph">🕸 关系图谱</button><button class="' + (atlasView === 'cards' ? 'on' : '') + '" data-av="cards">📇 学科卡片</button></div>';
+    if (atlasView === 'graph' && window.KGView) {
+      V.innerHTML = '<div class="atlas-bar">' + modeSw +
+        '<span style="margin-left:auto;font-size:12.5px;color:var(--ink-soft)">共 ' + CHAPTERS.length + ' 章 · ' + ((window.KG_BASE && KG_BASE.concepts.length) || 0) + ' 个核心概念 · ' + CHAPTERS.reduce((a, c) => a + c.demos.length, 0) + ' 个交互演示' + (my.length ? ' · 已沉淀 ' + my.length + ' 道真题' : '') + '</span></div>' +
+        '<div id="kg-host"></div>';
+      V.querySelectorAll('[data-av]').forEach(b => b.onclick = () => { atlasView = b.dataset.av; drawAtlas(); });
+      KGView.render($('#kg-host'), { onOpenDemo: (ch, k) => go(ch, k), onAskAI: openAskAI });
+      return;
+    }
+    const bar = '<div class="atlas-bar">' + modeSw + grades.map(g => '<button class="chip' + (atlasGrade === g ? ' on' : '') + '" data-g="' + g + '">' + g + '</button>').join('') +
+      (my.length ? '<button class="chip' + (atlasOnlyTodo ? ' on' : '') + '" id="at-todo">⚠ 仅看待巩固(' + my.filter(x => x.mastery !== 'ok').length + ')</button>' : '') +
+      '<span style="margin-left:auto;font-size:12.5px;color:var(--ink-soft)">共 ' + CHAPTERS.length + ' 章 · ' + CHAPTERS.reduce((a, c) => a + c.demos.length, 0) + ' 个交互演示' + (my.length ? ' · 已沉淀 ' + my.length + ' 道真题' : '') + '</span></div>';
     const body = strands.map(st => {
-      const items = CHAPTERS.map((c, i) => ({ c, i })).filter(x => (x.c.strand || '数与代数') === st.name && (atlasGrade === '全部' || x.c.grade === atlasGrade));
+      const items = CHAPTERS.map((c, i) => ({ c, i, st: stats[i] })).filter(x => (x.c.strand || '数与代数') === st.name && (atlasGrade === '全部' || x.c.grade === atlasGrade) && (!atlasOnlyTodo || (x.st && x.st.todo > 0)));
       if (!items.length) return '';
       return '<section class="strand-sec"><div class="strand-h ' + st.cls + '">' + st.name + '<small>' + st.desc + '</small></div><div class="atlas-grid">' +
-        items.map(({ c, i }) => '<div class="atlas-card"><div class="atlas-meta"><span>' + esc(c.grade + ' · ' + c.vol) + '</span><span>' + c.demos.length + ' 个演示</span></div>' +
+        items.map(({ c, i, st: s }) => '<div class="atlas-card"><div class="atlas-meta"><span>' + esc(c.grade + ' · ' + c.vol) + '</span><span>' +
+          (s ? (s.todo ? '<span class="pill warn">⚠ 待巩固 ' + s.todo + '</span> ' : '<span class="pill ok">✓ 真题 ' + s.tot + '</span> ') : '') +
+          c.demos.length + ' 个演示</span></div>' +
           '<button class="atlas-title" data-go="' + i + '">' + esc(c.name) + '</button>' +
           '<div class="atlas-sum">' + esc(c.summary || '') + '</div>' +
           '<div class="atlas-demos">' + c.demos.map((d, k) => '<button class="atlas-d" data-go="' + i + '" data-k="' + k + '">▶ ' + esc(d.t) + '</button>').join('') + '</div></div>').join('') +
         '</div></section>';
     }).join('');
-    V.innerHTML = bar + body;
+    V.innerHTML = bar + (body || '<div class="empty">当前筛选下暂无待巩固真题</div>');
+    V.querySelectorAll('[data-av]').forEach(b => b.onclick = () => { atlasView = b.dataset.av; drawAtlas(); });
     V.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { atlasGrade = b.dataset.g; drawAtlas(); });
+    const td = $('#at-todo'); if (td) td.onclick = () => { atlasOnlyTodo = !atlasOnlyTodo; drawAtlas(); };
     V.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(+b.dataset.go, +(b.dataset.k || 0)));
   };
   drawAtlas();
@@ -653,21 +1028,77 @@ function show(i, k) {
     (nexts ? '<div class="flow-grp"><span>后续衔接：</span>' + nexts + '</div>' : '') + '</div>' : '';
 
   const chips = c.demos.map((x, j) => '<button class="chip' + (j === k ? ' on' : '') + '" data-k="' + j + '">' + esc(x.t) + '</button>').join('');
-  const benchHtml = (d && viewMode !== 'kb') ? '<div class="bench"><div class="card"><div class="stage-top">' + chips + '<span class="tag">原生演示</span></div>' +
+  const benchHtml = (d && viewMode !== 'kb') ? '<div class="bench"><div class="card"><div class="stage-top" id="st-top">' + chips + '<span class="tag">原生演示</span><button class="btn ghost sm" id="demo-ask">💬 问大模型</button></div>' +
     '<div class="stage"><div id="stage"></div></div></div>' +
     '<div class="card side"><div class="tabs"><button class="tab on" data-t="0">动手任务</button><button class="tab" data-t="1">思维引导</button><button class="tab" data-t="2">参考答案</button></div>' +
-    '<div class="pane">' + demoBriefPane(d) + '</div><div class="pane" hidden>' + socPane(d.socratic || []) + '</div><div class="pane" hidden>' + ansPane(d.answer) + '</div></div></div>' : '';
+    '<div class="pane" id="p-task">' + demoBriefPane(d) + '</div><div class="pane" id="p-soc" hidden>' + socPane(d.socratic || []) + '</div><div class="pane" id="p-ans" hidden>' + ansPane(d.answer) + '</div></div></div>' : '';
+
+  const myList = loadMyDemos().filter(x => x.primary_ch === i || (x.related_chs || []).includes(i));
+  const examHtml = viewMode !== 'demo' ? '<section class="kb-section exam-sec"><div class="kb-head"><h2>📝 本章关联真题与错题（' + myList.length + '）</h2>' +
+    '<button class="btn ghost sm" id="ch-add-exam">+ 拍照录入本题到本章 →</button></div>' +
+  (myList.length ? '<div class="exam-grid">' + myList.map(x => {
+      const isPri = x.primary_ch === i, hasScene = x.scene && x.scene.view;
+      return '<div class="exam-card' + (isPri ? '' : ' rel') + '" data-ex="' + esc(x.id) + '">' +
+        '<div class="exam-top"><span class="pill ' + (isPri ? 'ok' : 'warn') + '">' + (isPri ? '主考点' : '交叉关联') + '</span>' +
+        (x.exam ? '<span class="pill">' + esc(x.exam) + '</span>' : '') +
+        (x.tags || []).slice(0, 3).map(t => '<span class="pill">' + esc(t) + '</span>').join('') + '</div>' +
+        '<div class="exam-title">' + esc(x.title) + '</div>' +
+        (x.text ? '<div class="exam-txt">' + esc(x.text) + '</div>' : '') +
+        '<div class="exam-foot"><button class="link ex-mast" data-id="' + esc(x.id) + '">' + (x.mastery === 'ok' ? '✓ 已掌握' : '⚠ 待巩固') + '</button>' +
+        '<div class="btns">' + (x.paper_id && x.page_no ? '<button class="btn ghost sm ex-orig" data-p="' + esc(x.paper_id) + '" data-pg="' + x.page_no + '">📄 原卷P' + x.page_no + '</button>' : '') +
+        '<button class="btn ghost sm ex-askq" data-id="' + esc(x.id) + '">💬 问大模型</button>' +
+        (hasScene ? '<button class="btn sm ex-open" data-id="' + esc(x.id) + '">▶ 演示</button>' : '') + '</div></div></div>';
+    }).join('') + '</div>' : '<div class="kb-card full" style="color:var(--ink-soft);font-size:13.5px">还没有归属到本章的月考/期中真题。点击右上角「+ 拍照录入本题到本章」或去「📄 试卷库」整卷导入。</div>') +
+    '</section>' : '';
 
   const kbHtml = viewMode !== 'demo' ? '<section class="kb-section"><div class="kb-head"><h2>📚 本章知识精讲与母题</h2>' +
     '<div class="kb-demos">' + c.demos.map((x, j) => '<button class="chip' + (j === k && viewMode !== 'kb' ? ' on' : '') + '" data-jump="' + j + '">▶ ' + esc(x.t) + '</button>').join('') + '</div></div>' +
     (c.kbhtml || '<div class="kb-card full"><div class="empty">本章内容整理中…</div></div>') + '</section>' : '';
 
-  V.innerHTML = topHtml + flowHtml + benchHtml + kbHtml;
+  V.innerHTML = topHtml + flowHtml + benchHtml + kbHtml + examHtml;
 
   V.querySelectorAll('.mode-sw button').forEach(b => b.onclick = () => { viewMode = b.dataset.m; show(i, k); });
   V.querySelectorAll('.flow-chip').forEach(b => b.onclick = () => go(+b.dataset.ch, 0));
-  V.querySelectorAll('.stage-top .chip').forEach(b => b.onclick = () => go(i, +b.dataset.k));
+  const bindStageChips = () => V.querySelectorAll('#st-top .chip').forEach(b => b.onclick = () => go(i, +b.dataset.k));
+  bindStageChips();
   V.querySelectorAll('[data-jump]').forEach(b => b.onclick = () => { if (viewMode === 'kb') viewMode = 'all'; go(i, +b.dataset.jump); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+  const demoAsk = $('#demo-ask');
+  if (demoAsk && d) demoAsk.onclick = () => openAskAI({ id: 'demo:' + i + '-' + k, title: d.t, chapterIdx: i, stem: (d.knowledge || '') + '\n' + (d.problem || ''), answer: d.answer || '' });
+  V.querySelectorAll('.ex-card').forEach((card, idx) => {
+    const bar = document.createElement('div'); bar.className = 'ex-ask-bar';
+    bar.innerHTML = '<button class="btn ghost sm">💬 问大模型</button>';
+    bar.firstChild.onclick = () => openAskAI({ id: 'ex:' + i + '-' + idx, title: c.name + ' · 典型母题', chapterIdx: i, stem: card.innerText.replace('💬 问大模型', '').trim() });
+    card.appendChild(bar);
+  });
+  V.querySelectorAll('.ex-askq').forEach(b => b.onclick = () => {
+    const x = loadMyDemos().find(q => q.id === b.dataset.id); if (!x) return;
+    openAskAI({ id: 'q:' + x.id, title: x.title, chapterIdx: x.primary_ch != null ? x.primary_ch : i, stem: x.text || x.problem || x.title, answer: x.answer || '', imageRef: x.paper_id && x.page_no ? { paper_id: x.paper_id, page_no: x.page_no } : null });
+  });
+
+  const addBtn = $('#ch-add-exam'); if (addBtn) addBtn.onclick = () => { location.hash = '#lab-ch-' + i; };
+  V.querySelectorAll('.ex-orig').forEach(b => b.onclick = () => { location.hash = '#paper-' + b.dataset.p + '-' + b.dataset.pg; });
+  V.querySelectorAll('.ex-mast').forEach(b => b.onclick = async () => {
+    const item = await Store.toggleMastery(b.dataset.id);
+    if (item) b.textContent = item.mastery === 'ok' ? '✓ 已掌握' : '⚠ 待巩固';
+  });
+  V.querySelectorAll('.ex-open').forEach(b => b.onclick = () => {
+    const item = loadMyDemos().find(x => x.id === b.dataset.id); if (!item) return;
+    if (viewMode === 'kb') { viewMode = 'all'; show(i, k); }
+    if (inst) { inst.destroy && inst.destroy(); inst = null; }
+    inst = mountSpec(makeSpec(item.scene), $('#stage'));
+    $('#st-top').innerHTML = '<span class="chip on">真题：' + esc(item.title) + '</span><button class="btn ghost sm" id="ex-ask-cur" style="margin-left:auto">💬 问大模型</button><button class="btn ghost sm" id="ex-back">返回教材演示</button>';
+    $('#ex-ask-cur').onclick = () => openAskAI({ id: 'q:' + item.id, title: item.title, chapterIdx: i, stem: item.text || item.problem || item.title, answer: item.answer || '', imageRef: item.paper_id && item.page_no ? { paper_id: item.paper_id, page_no: item.page_no } : null });
+    $('#ex-back').onclick = () => show(i, k);
+    $('#p-task').innerHTML = (item.exam ? '<div class="pill warn" style="display:inline-block;margin-bottom:8px">' + esc(item.exam) + '</div>' : '') +
+      '<div class="h">题目内容</div><div class="lead">' + esc(item.problem || item.text || item.title) + '</div>' +
+      ((item.tags && item.tags.length) ? '<div class="h">考点标签</div><div class="rel-pills">' + item.tags.map(t => '<span class="rel-pill">' + esc(t) + '</span>').join('') + '</div>' : '');
+    $('#p-soc').innerHTML = socPane(item.socratic || []); initSoc(item.socratic || []);
+    $('#p-ans').innerHTML = ansPane(item.answer || '');
+    const rb = $('#rvb'); if (rb) rb.onclick = () => { $('#rv').style.display = 'none'; $('#ans').style.display = 'block'; };
+    V.querySelectorAll('.exam-card').forEach(el => el.classList.toggle('on', el.dataset.ex === item.id));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
 
   if (d && viewMode !== 'kb') {
     const panes = V.querySelectorAll('.side .pane');
@@ -678,7 +1109,359 @@ function show(i, k) {
     else $('#stage').innerHTML = '<div class="empty">该演示尚未注册原生渲染器</div>';
   }
 }
-window.onhashchange();
+/* ═════════ 试卷与错题中心: 试卷库 + 我的错题本 + 双栏原卷伴读 ═════════ */
+async function showPapers() {
+  if (inst) { inst.destroy && inst.destroy(); inst = null; }
+  cur = { i: -6, k: 0 };
+  $('#crumb').textContent = '试卷与错题中心';
+  $('#title').textContent = '试卷导入 · 拍照生题 · 错题沉淀';
+  renderNav($('#q').value); $('#nav').classList.remove('open');
+
+  const V = $('#view');
+  const papers = await Store.listPapers();
+  V.innerHTML = hubTabs('papers') +
+    (!Store.isDesktop() ? '<div class="kb-card full" style="border-left:4px solid var(--ochre);margin-bottom:14px"><div class="h">当前为纯单文件浏览模式</div><div style="font-size:13.5px;color:var(--ink-soft)">PDF / DOCX 整卷解析与全文检索需连接本地后端，请在项目根目录运行：<code style="padding:2px 8px;background:var(--paper2);border-radius:6px">python3 desktop/server.py</code>；单题拍照可直接切到「✨ 拍照 / 单题生题」。</div></div>' : '') +
+    '<div class="hub-grid">' +
+      '<div style="display:flex;flex-direction:column;gap:16px">' +
+        '<div class="card"><div class="pane">' +
+          '<div class="h">🔍 检索全库原卷与错题</div>' +
+          '<div class="key-row" style="margin-top:8px"><input class="set-in" id="pk-q" placeholder="输入题干关键词、考点或试卷名，如 矩形折叠 / 将军饮马 / 台风…"><button class="btn" id="pk-go">检索</button></div>' +
+          '<div id="pk-res"></div>' +
+        '</div></div>' +
+        '<div class="card"><div class="pane"><div class="h">📚 已入库试卷（' + papers.length + '）</div>' +
+          (papers.length ? '<div class="exam-grid">' + papers.map(p => '<div class="exam-card"><div class="exam-top"><span class="pill ok">' + esc(p.file_type.toUpperCase()) + '</span>' +
+            (p.grade ? '<span class="pill">' + esc(p.grade) + '</span>' : '') + (p.exam_type ? '<span class="pill warn">' + esc(p.exam_type) + '</span>' : '') +
+            '<span class="pill">' + p.page_count + ' 页 · ' + (p.q_count || 0) + ' 题</span></div>' +
+            '<div class="exam-title">' + esc(p.title) + '</div>' +
+            '<div class="exam-foot"><button class="link pk-del" data-id="' + esc(p.id) + '" style="color:var(--danger)">删除</button>' +
+            '<button class="btn sm pk-open" data-id="' + esc(p.id) + '">📖 双栏伴读</button></div></div>').join('') + '</div>'
+            : '<div class="empty">还没有导入试卷，可在右侧拖入 PDF / DOCX 整卷导入</div>') +
+        '</div></div>' +
+      '</div>' +
+      '<div class="card hub-side"><div class="pane">' +
+        '<div class="h">📤 导入新试卷</div>' +
+        '<div style="font-size:12.5px;color:var(--ink-soft);margin-bottom:10px">支持 PDF / Word(.docx) / 图片。上传后自动保留原卷、逐页生成高清图并支持 AI 拆题入库。</div>' +
+        '<input type="file" id="pk-file" accept=".pdf,.docx,image/*" hidden>' +
+        '<div class="dropzone" id="pk-drop">📄 点击选择或拖拽 PDF / DOCX / 图片到此处</div>' +
+        '<div id="pk-fname" style="font-size:12.5px;color:var(--teal);margin:-4px 0 8px;font-weight:600"></div>' +
+        '<div style="display:grid;gap:10px">' +
+          '<label class="set-field">试卷标题<input class="set-in" id="pk-title" placeholder="留空自动使用文件名"></label>' +
+          '<div class="set-grid" style="margin:0">' +
+            '<label class="set-field">考试类型<select class="set-in" id="pk-type"><option>月考</option><option>期中</option><option>期末</option><option>周测</option><option>真题模拟</option></select></label>' +
+            '<label class="set-field">年级<select class="set-in" id="pk-grade"><option>八年级</option><option>七年级</option><option>九年级</option></select></label>' +
+          '</div>' +
+          '<button class="btn" id="pk-up"' + (Store.isDesktop() ? '' : ' disabled') + '>上传并解析原卷</button>' +
+          '<div id="pk-up-msg" style="font-size:12.5px;color:var(--ink-soft)"></div>' +
+        '</div>' +
+      '</div></div>' +
+    '</div>';
+
+  bindHubTabs();
+  let pickedFile = null;
+  const pickFile = f => {
+    if (!f) return;
+    pickedFile = f;
+    $('#pk-fname').textContent = '已选：' + f.name;
+    if (!$('#pk-title').value.trim()) $('#pk-title').value = f.name.replace(/\.[^.]+$/, '');
+  };
+  $('#pk-drop').onclick = () => $('#pk-file').click();
+  $('#pk-file').onchange = e => pickFile(e.target.files[0]);
+  $('#pk-drop').ondragover = e => { e.preventDefault(); $('#pk-drop').classList.add('drag'); };
+  $('#pk-drop').ondragleave = () => $('#pk-drop').classList.remove('drag');
+  $('#pk-drop').ondrop = e => { e.preventDefault(); $('#pk-drop').classList.remove('drag'); pickFile(e.dataTransfer.files[0]); };
+
+  const doSearch = async () => {
+    const q = $('#pk-q').value.trim(); if (!q) return;
+    const r = await Store.searchAll(q), box = $('#pk-res');
+    const qh = (r.questions || []).map(x => '<div class="sr-item"><div><b>' + esc(x.title) + '</b> <span class="pill">' + esc(x.exam || '题库') + '</span>' +
+      '<div style="font-size:12.5px;color:var(--ink-soft)">' + esc((x.text || '').slice(0, 90)) + '</div></div>' +
+      '<div class="btns">' + (x.paper_id ? '<button class="btn ghost sm sr-pg" data-p="' + esc(x.paper_id) + '" data-pg="' + (x.page_no || 1) + '">原卷P' + (x.page_no || 1) + '</button>' : '') +
+      (x.primary_ch != null ? '<button class="btn sm sr-ch" data-ch="' + x.primary_ch + '">去第' + (x.primary_ch + 1) + '章</button>' : '') + '</div></div>').join('');
+    const ph = (r.pages || []).map(pg => '<div class="sr-item"><div><b>' + esc(pg.title) + ' · 第 ' + pg.page_no + ' 页</b>' +
+      '<div style="font-size:12.5px;color:var(--ink-soft)">' + esc((pg.excerpt || '').replace(/\s+/g, ' ')) + '</div></div>' +
+      '<button class="btn sm sr-pg" data-p="' + esc(pg.paper_id) + '" data-pg="' + pg.page_no + '">查看原卷 →</button></div>').join('');
+    box.innerHTML = (qh || ph) ? '<div class="search-res">' + qh + ph + '</div>' : '<div class="empty" style="padding:14px">未命中匹配内容</div>';
+    box.querySelectorAll('.sr-pg').forEach(b => b.onclick = () => { location.hash = '#paper-' + b.dataset.p + '-' + b.dataset.pg; });
+    box.querySelectorAll('.sr-ch').forEach(b => b.onclick = () => go(+b.dataset.ch, 0));
+  };
+  $('#pk-go').onclick = doSearch;
+  $('#pk-q').onkeydown = e => { if (e.key === 'Enter') doSearch(); };
+  V.querySelectorAll('.pk-open').forEach(b => b.onclick = () => { location.hash = '#paper-' + b.dataset.id + '-1'; });
+  V.querySelectorAll('.pk-del').forEach(b => b.onclick = async () => { if (confirm('删除该试卷及其关联题目？')) { await Store.deletePaper(b.dataset.id); showPapers(); } });
+
+  const upBtn = $('#pk-up');
+  if (upBtn) upBtn.onclick = async () => {
+    if (!pickedFile) { $('#pk-up-msg').textContent = '请先选择 PDF / DOCX / 图片文件'; return; }
+    upBtn.disabled = true; $('#pk-up-msg').textContent = '正在渲染原卷每页并建立索引…';
+    try {
+      const p = await Store.uploadPaper(pickedFile, { title: $('#pk-title').value.trim(), exam_type: $('#pk-type').value, grade: $('#pk-grade').value });
+      location.hash = '#paper-' + p.id + '-1';
+    } catch (err) { $('#pk-up-msg').textContent = '失败：' + err.message; upBtn.disabled = false; }
+  };
+}
+
+function showBank() {
+  if (inst) { inst.destroy && inst.destroy(); inst = null; }
+  cur = { i: -7, k: 0 };
+  $('#crumb').textContent = '试卷与错题中心';
+  $('#title').textContent = '试卷导入 · 拍照生题 · 错题沉淀';
+  renderNav($('#q').value); $('#nav').classList.remove('open');
+
+  const V = $('#view');
+  const drawBank = () => {
+    const all = loadMyDemos();
+    const list = bankFilter === 'todo' ? all.filter(x => x.mastery !== 'ok') : bankFilter === 'ok' ? all.filter(x => x.mastery === 'ok') : all;
+    V.innerHTML = hubTabs('bank') +
+      '<div class="atlas-bar">' +
+        [['all', '全部 (' + all.length + ')'], ['todo', '⚠ 待巩固 (' + all.filter(x => x.mastery !== 'ok').length + ')'], ['ok', '✓ 已掌握 (' + all.filter(x => x.mastery === 'ok').length + ')']].map(([k, lb]) =>
+          '<button class="chip' + (bankFilter === k ? ' on' : '') + '" data-bf="' + k + '">' + lb + '</button>').join('') +
+        '<div class="btns" style="margin-left:auto"><button class="btn ghost sm" id="bk-exp">📤 导出题库</button><button class="btn ghost sm" id="bk-imp">📥 导入题库</button><input type="file" id="bk-imp-f" accept="application/json" hidden></div>' +
+      '</div>' +
+      (list.length ? '<div class="exam-grid">' + list.map(x => {
+        const chName = x.primary_ch != null && CHAPTERS[x.primary_ch] ? CHAPTERS[x.primary_ch].name : '未归属章节';
+        return '<div class="exam-card"><div class="exam-top"><span class="pill ok">' + esc(chName) + '</span>' +
+          (x.exam ? '<span class="pill">' + esc(x.exam) + '</span>' : '') +
+          (x.tags || []).slice(0, 3).map(t => '<span class="pill">' + esc(t) + '</span>').join('') + '</div>' +
+          '<div class="exam-title">' + esc(x.title) + '</div>' +
+          (x.text ? '<div class="exam-txt">' + esc(x.text) + '</div>' : '') +
+          '<div class="exam-foot"><button class="link bk-mast" data-id="' + esc(x.id) + '">' + (x.mastery === 'ok' ? '✓ 已掌握' : '⚠ 待巩固') + '</button>' +
+          '<div class="btns">' +
+            (x.paper_id && x.page_no ? '<button class="btn ghost sm bk-orig" data-p="' + esc(x.paper_id) + '" data-pg="' + x.page_no + '">原卷P' + x.page_no + '</button>' : '') +
+            '<button class="btn ghost sm bk-ask" data-id="' + esc(x.id) + '">💬 问大模型</button>' +
+            '<button class="btn ghost sm bk-edit" data-id="' + esc(x.id) + '">编辑</button>' +
+            (x.primary_ch != null ? '<button class="btn sm bk-ch" data-ch="' + x.primary_ch + '">去章节</button>' : '') +
+            '<button class="link bk-del" data-id="' + esc(x.id) + '" style="color:var(--danger)">删</button>' +
+          '</div></div></div>';
+      }).join('') + '</div>' : '<div class="card"><div class="empty">当前筛选下暂无题目，可去「📄 试卷库」或「✨ 拍照 / 单题生题」录入</div></div>');
+
+    bindHubTabs();
+    V.querySelectorAll('[data-bf]').forEach(b => b.onclick = () => { bankFilter = b.dataset.bf; drawBank(); });
+    V.querySelectorAll('.bk-mast').forEach(b => b.onclick = async () => { await Store.toggleMastery(b.dataset.id); drawBank(); });
+    V.querySelectorAll('.bk-orig').forEach(b => b.onclick = () => { location.hash = '#paper-' + b.dataset.p + '-' + b.dataset.pg; });
+    V.querySelectorAll('.bk-ask').forEach(b => b.onclick = () => {
+      const x = loadMyDemos().find(q => q.id === b.dataset.id); if (!x) return;
+      openAskAI({ id: 'q:' + x.id, title: x.title, chapterIdx: x.primary_ch, stem: x.text || x.problem || x.title, answer: x.answer || '', imageRef: x.paper_id && x.page_no ? { paper_id: x.paper_id, page_no: x.page_no } : null });
+    });
+    V.querySelectorAll('.bk-edit').forEach(b => b.onclick = () => { location.hash = '#my-' + b.dataset.id; });
+    V.querySelectorAll('.bk-ch').forEach(b => b.onclick = () => go(+b.dataset.ch, 0));
+    V.querySelectorAll('.bk-del').forEach(b => b.onclick = async () => { if (confirm('删除该题？')) { await Store.deleteQuestion(b.dataset.id); drawBank(); } });
+    $('#bk-exp').onclick = () => {
+      const b = new Blob([JSON.stringify(loadMyDemos(), null, 2)], { type: 'application/json' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'math-exam-bank.json'; a.click();
+    };
+    $('#bk-imp').onclick = () => $('#bk-imp-f').click();
+    $('#bk-imp-f').onchange = e => {
+      const f = e.target.files[0]; if (!f) return;
+      f.text().then(async t => { const arr = JSON.parse(t); if (Array.isArray(arr)) { await Store.mergeQuestions(arr); drawBank(); } });
+    };
+  };
+  drawBank();
+}
+
+let paperExtracted = {};
+async function showPaperReader(paperId, pageNo) {
+  if (inst) { inst.destroy && inst.destroy(); inst = null; }
+  cur = { i: -6, k: 0 };
+  const paper = await Store.getPaper(paperId);
+  if (!paper) { location.hash = '#papers'; return; }
+  pageNo = Math.max(1, Math.min(paper.page_count || 1, pageNo || 1));
+  const page = (paper.pages || []).find(x => x.page_no === pageNo) || { page_no: pageNo, text: '' };
+  $('#crumb').textContent = '原卷双栏伴读 · ' + (paper.grade || '') + ' ' + (paper.exam_type || '');
+  $('#title').textContent = paper.title + '（第 ' + pageNo + ' / ' + paper.page_count + ' 页）';
+  renderNav($('#q').value); $('#nav').classList.remove('open');
+
+  const V = $('#view'), key = paperId + ':' + pageNo;
+  const chOpts = '<option value="">选择章节…</option>' + CHAPTERS.map((c, idx) => '<option value="' + idx + '">' + esc(c.name) + '</option>').join('');
+  V.innerHTML = '<div class="paper-split">' +
+    '<div class="paper-pane"><div class="paper-bar">' +
+    '<button class="btn ghost sm" id="pr-prev"' + (pageNo <= 1 ? ' disabled' : '') + '>← 上一页</button>' +
+    '<span>第 <b>' + pageNo + '</b> / ' + paper.page_count + ' 页</span>' +
+    '<button class="btn ghost sm" id="pr-next"' + (pageNo >= paper.page_count ? ' disabled' : '') + '>下一页 →</button>' +
+    '<button class="btn ghost sm" id="pr-zoom">🔍 放大</button>' +
+    '<a class="link" href="/api/papers/' + esc(paperId) + '/raw" target="_blank" style="margin-left:auto">下载原件</a></div>' +
+    '<div class="paper-img-box" id="pr-imgbox"><img src="/api/papers/' + esc(paperId) + '/pages/' + pageNo + '/image" alt="试卷第' + pageNo + '页"></div></div>' +
+    '<div class="paper-pane"><div class="paper-bar">' +
+    '<button class="btn sm" id="pr-ai">🤖 AI 识别本页题目</button>' +
+    '<button class="btn ghost sm" id="pr-back" style="margin-left:auto">← 试卷列表</button></div>' +
+    '<div class="pane" style="max-height:calc(100vh - 180px);overflow:auto">' +
+    '<div id="pr-ai-msg"></div>' +
+    '<div class="card" id="pr-stage-card" hidden style="margin-bottom:12px"><div class="stage-top"><span class="chip on" id="pr-st-title">动态演示</span><button class="btn ghost sm" id="pr-st-close" style="margin-left:auto">收起</button></div><div class="stage"><div id="stage"></div></div></div>' +
+    '<div id="pr-list"></div>' +
+    (page.text ? '<details style="margin-top:10px"><summary style="cursor:pointer;font-size:12.5px;color:var(--ink-soft)">本页提取参考文本</summary><pre style="white-space:pre-wrap;font-size:12px;color:var(--ink-soft);margin-top:6px">' + esc(page.text) + '</pre></details>' : '') +
+    '</div></div></div>';
+
+  $('#pr-prev').onclick = () => { location.hash = '#paper-' + paperId + '-' + (pageNo - 1); };
+  $('#pr-next').onclick = () => { location.hash = '#paper-' + paperId + '-' + (pageNo + 1); };
+  $('#pr-back').onclick = () => { location.hash = '#papers'; };
+  $('#pr-zoom').onclick = () => { $('#pr-imgbox').classList.toggle('zoom'); };
+  $('#pr-st-close').onclick = () => { if (inst) { inst.destroy(); inst = null; } $('#pr-stage-card').hidden = true; };
+
+  const renderQs = () => {
+    const savedOnPage = (paper.questions || []).filter(q => q.page_no === pageNo);
+    const extracted = paperExtracted[key] || [];
+    const list = savedOnPage.concat(extracted.filter(e => !savedOnPage.some(s => s.q_no && s.q_no === e.q_no)));
+    const box = $('#pr-list');
+    if (!list.length) { box.innerHTML = '<div class="empty">点击上方「🤖 AI 识别本页题目」，自动拆出本页所有考题并归属章节</div>'; return; }
+    box.innerHTML = list.map((q, idx) => {
+      const saved = !!q.id, hasScene = q.scene && q.scene.view;
+      return '<div class="pq-card' + (q.need_demo === false && !hasScene ? ' nodemo' : '') + '">' +
+        '<div class="exam-top"><b>' + esc(q.q_no ? '第 ' + q.q_no + ' 题' : '题目') + ' · ' + esc(q.title) + '</b>' +
+        (q.type ? '<span class="pill">' + esc(q.type) + '</span>' : '') +
+        (saved ? '<span class="pill ok">已入库</span>' : '') +
+        (q.tags || []).slice(0, 3).map(t => '<span class="pill">' + esc(t) + '</span>').join('') + '</div>' +
+        '<div style="font-size:13px;color:var(--ink-soft)">' + esc(q.stem || q.text || '') + '</div>' +
+        '<div class="btns" style="align-items:center">' +
+        '<select class="set-in pq-ch" data-idx="' + idx + '" style="height:28px;font-size:12px;width:auto;max-width:190px">' + chOpts + '</select>' +
+        '<button class="btn ghost sm pq-ask" data-idx="' + idx + '">💬 问大模型</button>' +
+        (!hasScene ? '<button class="btn sm pq-gen" data-idx="' + idx + '">✨ 生成演示并入库</button><button class="btn ghost sm pq-arc" data-idx="' + idx + '">💾 仅归档</button>'
+          : '<button class="btn sm pq-play" data-idx="' + idx + '">▶ 运行演示</button>' + (q.primary_ch != null ? '<button class="link pq-go" data-ch="' + q.primary_ch + '">去章节 →</button>' : '')) +
+        '</div></div>';
+    }).join('');
+    box.querySelectorAll('.pq-ch').forEach(sel => {
+      const q = list[+sel.dataset.idx];
+      if (q.primary_ch != null) sel.value = String(q.primary_ch);
+      sel.onchange = async () => {
+        q.primary_ch = sel.value === '' ? null : +sel.value;
+        if (q.id) { await Store.saveQuestion(q); }
+      };
+    });
+    box.querySelectorAll('.pq-play').forEach(b => b.onclick = () => {
+      const q = list[+b.dataset.idx]; if (!q || !q.scene || !q.scene.view) return;
+      if (inst) { inst.destroy(); inst = null; }
+      $('#pr-stage-card').hidden = false; $('#pr-st-title').textContent = q.title;
+      inst = mountSpec(makeSpec(q.scene), $('#stage'));
+    });
+    box.querySelectorAll('.pq-go').forEach(b => b.onclick = () => go(+b.dataset.ch, 0));
+    box.querySelectorAll('.pq-ask').forEach(b => b.onclick = () => {
+      const q = list[+b.dataset.idx]; if (!q) return;
+      openAskAI({ id: q.id ? 'q:' + q.id : 'pg:' + paperId + ':' + pageNo + ':' + (q.q_no || b.dataset.idx), title: (q.q_no ? '第' + q.q_no + '题 · ' : '') + q.title, chapterIdx: q.primary_ch, stem: q.stem || q.text || '', answer: q.answer || '', imageRef: { paper_id: paperId, page_no: pageNo } });
+    });
+    box.querySelectorAll('.pq-arc').forEach(b => b.onclick = async () => {
+      const q = list[+b.dataset.idx];
+      const saved = await Store.saveQuestion({
+        id: q.id, paper_id: paperId, page_no: pageNo, q_no: q.q_no, title: q.title,
+        exam: paper.title, text: q.stem || q.text, primary_ch: q.primary_ch, related_chs: q.related_chs || [], concept_ids: q.concept_ids || [], tags: q.tags || [],
+      });
+      paper.questions.push(saved); renderQs();
+    });
+    box.querySelectorAll('.pq-gen').forEach(b => b.onclick = async () => {
+      const q = list[+b.dataset.idx], model = LLM.getActiveModel();
+      if (!model) { $('#pr-ai-msg').innerHTML = '<div class="err">请先在「⚙ 设置」启用一个模型</div>'; return; }
+      b.disabled = true; b.textContent = '生成中…';
+      try {
+        const res = await LLM.generateScene({
+          model, promptText: q.stem || q.text, imageRef: { paper_id: paperId, page_no: pageNo },
+          systemPrompt: LLM_PROMPT, curriculumIndex: buildCurriculumIndex(),
+          onStage: s => { $('#pr-ai-msg').innerHTML = '<div class="okmsg">' + esc(s) + '</div>'; },
+        });
+        if (!res.ok) { $('#pr-ai-msg').innerHTML = '<div class="err">' + esc(res.error) + '</div>'; b.disabled = false; b.textContent = '✨ 生成演示并入库'; return; }
+        const S = res.scene;
+        const pch = q.primary_ch != null ? q.primary_ch : (Number.isInteger(S.primary_ch) ? S.primary_ch : null);
+        const saved = await Store.saveQuestion({
+          id: q.id, paper_id: paperId, page_no: pageNo, q_no: q.q_no, title: q.title || S.title || '试卷题',
+          exam: paper.title, text: q.stem || q.text, primary_ch: pch, related_chs: q.related_chs || S.related_chs || [],
+          concept_ids: q.concept_ids || [],
+          tags: q.tags && q.tags.length ? q.tags : (S.tags || []), scene: S, problem: S.problem || '', answer: S.answer || '', socratic: S.socratic || [],
+        });
+        paper.questions = (paper.questions || []).filter(x => x.id !== saved.id);
+        paper.questions.unshift(saved);
+        $('#pr-ai-msg').innerHTML = '<div class="okmsg">已生成演示并归属入库 ✓</div>';
+        renderQs();
+        if (inst) { inst.destroy(); inst = null; }
+        $('#pr-stage-card').hidden = false; $('#pr-st-title').textContent = saved.title;
+        inst = mountSpec(makeSpec(saved.scene), $('#stage'));
+      } catch (err) { $('#pr-ai-msg').innerHTML = '<div class="err">' + esc(err.message) + '</div>'; b.disabled = false; b.textContent = '✨ 生成演示并入库'; }
+    });
+  };
+  renderQs();
+
+  $('#pr-ai').onclick = async () => {
+    const model = LLM.getActiveModel();
+    if (!model) { $('#pr-ai-msg').innerHTML = '<div class="err">请先在「⚙ 设置」启用一个视觉模型</div>'; return; }
+    $('#pr-ai').disabled = true; $('#pr-ai').textContent = '识别本页题目中…'; $('#pr-ai-msg').innerHTML = '';
+    try {
+      paperExtracted[key] = await LLM.extractPaperQuestions({ model, paperId, pageNo, pageText: page.text, curriculumIndex: buildCurriculumIndex(), conceptIndex: buildConceptIndex() });
+      $('#pr-ai-msg').innerHTML = '<div class="okmsg">本页共识别 ' + paperExtracted[key].length + ' 道题目 ✓</div>';
+      renderQs();
+    } catch (err) { $('#pr-ai-msg').innerHTML = '<div class="err">' + esc(err.message) + '</div>'; }
+    finally { $('#pr-ai').disabled = false; $('#pr-ai').textContent = '🤖 AI 识别本页题目'; }
+  };
+}
+
+/* ═════════ 全局「💬 问大模型」助教抽屉 (SSOT: 四类题目入口共享) ═════════ */
+const aiHist = {};
+let aiCtx = null, aiBusy = null;
+const fmtReply = s => esc(s).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\n/g, '<br>');
+
+function openAskAI(ctx) {
+  aiCtx = ctx;
+  const dr = $('#ai-drawer'); dr.classList.add('open');
+  const ch = ctx.chapterIdx != null && CHAPTERS[ctx.chapterIdx] ? CHAPTERS[ctx.chapterIdx] : null;
+  const key = ctx.id || ctx.title;
+  const hist = (aiHist[key] = aiHist[key] || []);
+
+  const drawDrawer = () => {
+    const m = LLM.getActiveModel();
+    dr.innerHTML = '<div class="ai-hd"><b>💬 题目 AI 助教</b><div class="btns">' +
+      (hist.length ? '<button class="btn ghost sm" id="ai-clr">清空</button>' : '') +
+      '<button class="btn ghost sm" id="ai-x">✕</button></div></div>' +
+      '<div class="ai-ctx">' + (ch ? esc(ch.grade + ch.vol + ' · ' + ch.name) + ' · ' : '') + esc(ctx.title || '当前题目') + '</div>' +
+      '<div class="ai-msgs" id="ai-msgs">' +
+      (!m ? '<div class="err">尚未配置模型，请先 <button class="link" id="ai-cfg">配置模型 →</button></div>' : '') +
+      (!hist.length ? '<div style="color:var(--ink-soft);font-size:13px">已自动注入<b>本题题干' + (ch ? '、教材章节范围（严格不超纲）' : '') + (ctx.imageRef ? '、原卷第 ' + ctx.imageRef.page_no + ' 页原图' : '') + '</b>。点下方快捷提问或直接输入你的卡壳点：</div>'
+        : hist.map(msg => '<div class="ai-msg ' + (msg.role === 'user' ? 'u' : 'a') + '">' + (msg.role === 'user' ? esc(msg.show || msg.text) : fmtReply(msg.text)) + '</div>').join('')) +
+      '</div>' +
+      '<div class="ai-quick">' +
+        ['💡 给一点思路提示（先别给答案）', '🔍 为什么辅助线/构造要这样画？', '📝 写出完整规范得分步骤', '⚠ 这题最容易踩什么坑？', '🔄 出一道同考点变式题']
+          .map(q => '<button class="ai-qbtn">' + q + '</button>').join('') +
+      '</div>' +
+      '<div class="ai-foot"><textarea class="ai-in" id="ai-in" placeholder="输入你的疑问，如：第一步为什么能证全等？(Enter 发送)"></textarea>' +
+      '<button class="btn sm" id="ai-send">' + (aiBusy ? '停止' : '发送') + '</button></div>';
+
+    const box = $('#ai-msgs'); box.scrollTop = box.scrollHeight;
+    $('#ai-x').onclick = () => { if (aiBusy) { aiBusy.abort(); aiBusy = null; } dr.classList.remove('open'); };
+    const clr = $('#ai-clr'); if (clr) clr.onclick = () => { aiHist[key] = []; drawDrawer(); };
+    const cfg = $('#ai-cfg'); if (cfg) cfg.onclick = () => { dr.classList.remove('open'); location.hash = '#settings'; };
+    dr.querySelectorAll('.ai-qbtn').forEach(b => b.onclick = () => ask(b.textContent));
+    $('#ai-send').onclick = () => { if (aiBusy) { aiBusy.abort(); aiBusy = null; drawDrawer(); } else ask($('#ai-in').value); };
+    $('#ai-in').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); ask($('#ai-in').value); } };
+  };
+
+  async function ask(text) {
+    const q = String(text || '').trim(); if (!q || aiBusy) return;
+    const m = LLM.getActiveModel(); if (!m) { alert('请先在「⚙ 设置」启用一个模型'); return; }
+    hist.push({ role: 'user', text: q, show: q });
+    aiBusy = new AbortController(); drawDrawer();
+    const msgsBox = $('#ai-msgs');
+    const pending = document.createElement('div'); pending.className = 'ai-msg a'; pending.textContent = '思考中…';
+    msgsBox.appendChild(pending); msgsBox.scrollTop = msgsBox.scrollHeight;
+
+    const sys = '你是苏科版初中数学1对1名师助教。\n' +
+      (ch ? '【教学范围约束】当前题目属于：' + ch.grade + ch.vol + '《' + ch.name + '》（' + (ch.summary || '') + '），讲解与证明严禁使用超出当前年级的定理（例如八年级不能用九年级相似/圆周角/三角函数）。\n' : '') +
+      '【当前题目】' + (ctx.title || '') + '\n' + (ctx.stem || '') +
+      (ctx.answer ? '\n【参考解答（仅作核对，用户要提示时不要直接剧透）】\n' + ctx.answer : '') +
+      '\n【回答要求】分点清晰、结合图形关键条件直接解答学生卡壳点，精炼易懂。';
+
+    const apiMsgs = hist.map((item, idx) => {
+      if (idx === 0 && item.role === 'user' && (ctx.imageRef || ctx.imageDataUrl)) {
+        const parts = [ctx.imageRef ? { type: 'image_ref', paper_id: ctx.imageRef.paper_id, page_no: ctx.imageRef.page_no } : { type: 'image_data', dataUrl: ctx.imageDataUrl }];
+        parts.push({ type: 'text', text: item.text });
+        return { role: 'user', content: parts };
+      }
+      return { role: item.role, content: item.text };
+    });
+
+    try {
+      const reply = await Store.chat({ model: m, system: sys, messages: apiMsgs, usage_app: 'tutor', signal: aiBusy.signal });
+      hist.push({ role: 'assistant', text: reply });
+    } catch (err) {
+      hist.push({ role: 'assistant', text: '❌ 请求失败：' + (err.message || err) });
+    } finally { aiBusy = null; drawDrawer(); }
+  }
+  drawDrawer();
+}
+
+Store.init().then(() => { refreshModelBtn(); window.onhashchange(); });
 </script>
 </body>
 </html>

@@ -61,7 +61,7 @@ function savePool(pool) {
 }
 
 function getActiveModel(pool) {
-  const p = pool || loadPool(), enabled = (p.models || []).filter(m => m.enabled !== false);
+  const p = pool || (window.Store ? Store.getPoolSync() : loadPool()), enabled = (p.models || []).filter(m => m.enabled !== false);
   return enabled.find(m => m.uid === p.active_uid) || enabled[0] || null;
 }
 
@@ -114,10 +114,21 @@ async function fetchJson(url, opts, timeoutSec, extSignal) {
   const timer = setTimeout(() => ctrl.abort(), ms);
   const onAbort = () => ctrl.abort();
   if (extSignal) { if (extSignal.aborted) ctrl.abort(); else extSignal.addEventListener('abort', onAbort, { once: true }); }
+  const t0 = performance.now();
   try {
     const resp = await fetch(url, Object.assign({}, opts, { signal: ctrl.signal }));
-    let data = null; try { data = await resp.json(); } catch (e) {}
-    return { ok: resp.ok, status: resp.status, data };
+    const text = await resp.text();
+    let data = null; try { data = JSON.parse(text); } catch (e) {}
+    const elapsed = Math.round(performance.now() - t0);
+    const L = window.AppLog;
+    if (L) L.push(resp.ok ? 'info' : 'err', 'HTTP',
+      resp.status + ' ' + elapsed + 'ms ' + Math.round(text.length / 102.4) / 10 + 'KB ' + url,
+      resp.ok ? '' : text.slice(0, 800));
+    return { ok: resp.ok, status: resp.status, data, text, elapsed };
+  } catch (err) {
+    const L = window.AppLog;
+    if (L && !(err && err.name === 'AbortError')) L.push('err', '网络', fetchErrorMsg(err, url), String((err && err.stack) || err));
+    throw err;
   } finally {
     clearTimeout(timer);
     if (extSignal) extSignal.removeEventListener('abort', onAbort);
@@ -147,7 +158,10 @@ async function discoverModels({ base_url, protocol, api_key, keyword, signal }) 
         const id = typeof item === 'string' ? item : (item && (item.id || item.name || item.model));
         if (id && ids.indexOf(id) < 0 && (!kw || id.toLowerCase().includes(kw))) ids.push(id);
       });
-      if (ids.length || Array.isArray(d.data) || Array.isArray(d.models)) return { ok: true, models: ids, protocol: proto };
+      if (ids.length || Array.isArray(d.data) || Array.isArray(d.models)) {
+        const L = window.AppLog; if (L) L.push('ok', '模型探测', url + suffix + ' → ' + ids.length + ' 个模型');
+        return { ok: true, models: ids, protocol: proto };
+      }
     } catch (err) {
       if (err && err.name === 'AbortError') return { ok: false, models: [], error: '已取消探测' };
       lastErr = fetchErrorMsg(err, url);
@@ -171,12 +185,16 @@ function buildParts(content, proto) {
   });
 }
 
-async function chat({ model, system, messages, max_tokens, timeout_seconds, signal }) {
+async function chat({ model, system, messages, max_tokens, timeout_seconds, usage_app, signal }) {
   const url = normalizeBaseUrl(model.base_url), parsed = parseUrl(url);
   if (!parsed) throw new Error('服务地址无效');
   if (!model.model_id) throw new Error('未填写模型 ID');
   const proto = detectProtocol(url, model.protocol);
   if (proto !== 'ollama' && !model.api_key) throw new Error('未配置 API Key');
+  if (usage_app !== 'connection_test' && window.Store && Store.checkLocalBudget) {
+    const chk = Store.checkLocalBudget();
+    if (!chk.allowed) throw new Error(chk.reason || '已触发每日预算上限');
+  }
 
   const headers = { 'Content-Type': 'application/json' };
   const maxTok = max_tokens || model.max_output_tokens || 4096;
@@ -200,23 +218,38 @@ async function chat({ model, system, messages, max_tokens, timeout_seconds, sign
       .concat(messages.map(m => ({ role: m.role, content: buildParts(m.content, proto) })));
   }
 
+  const L = window.AppLog, timeout = timeout_seconds || model.timeout_seconds || 90;
+  if (L) L.push('info', 'LLM请求', (model.label || model.model_id) + ' → ' + endpoint + '（超时 ' + timeout + 's，Key ' + maskKey(model.api_key, proto) + '）');
+
   let res;
-  try { res = await fetchJson(endpoint, { method: 'POST', headers, body: JSON.stringify(payload) }, timeout_seconds || model.timeout_seconds || 90, signal); }
+  try { res = await fetchJson(endpoint, { method: 'POST', headers, body: JSON.stringify(payload) }, timeout, signal); }
   catch (err) { throw new Error(fetchErrorMsg(err, endpoint)); }
 
-  if (!res.ok) throw new Error('HTTP ' + res.status + '：' + extractErr(res.data, res.status));
-  const d = res.data || {};
+  if (!res.ok) {
+    const brief = extractErr(res.data, res.status);
+    const hint = res.status === 401 || res.status === 403 ? '（鉴权失败：API Key 无效或无权限）'
+      : res.status === 404 ? '（路径不存在：检查 Base URL 是否多写或少写了 /v1）'
+      : res.status === 429 ? '（触发速率限制或额度不足）'
+      : res.status >= 500 ? '（服务端错误，稍后重试）' : '';
+    const bodyHint = !res.data && res.text ? '\n响应体摘录：' + res.text.slice(0, 300) : '';
+    throw new Error('HTTP ' + res.status + '：' + brief + hint + bodyHint);
+  }
+  const d = res.data || {}, u = d.usage || {};
+  const inTok = u.input_tokens || u.prompt_tokens || 0, outTok = u.output_tokens || u.completion_tokens || 0;
+  let text = '';
   if (proto === 'anthropic') {
-    const text = Array.isArray(d.content) ? d.content.filter(b => b && b.type === 'text').map(b => b.text).join('').trim() : '';
+    text = Array.isArray(d.content) ? d.content.filter(b => b && b.type === 'text').map(b => b.text).join('').trim() : '';
     if (!text) throw new Error('模型未返回文本内容');
-    return text;
+  } else {
+    const msg = d.choices && d.choices[0] && d.choices[0].message;
+    text = msg && typeof msg.content === 'string' ? msg.content.trim() : '';
+    if (!text) {
+      if (msg && msg.reasoning_content) throw new Error('模型仅返回了思考过程(content 为空)，请增大输出上限或换用非推理模型');
+      throw new Error('模型未返回文本内容');
+    }
   }
-  const msg = d.choices && d.choices[0] && d.choices[0].message;
-  const text = msg && typeof msg.content === 'string' ? msg.content.trim() : '';
-  if (!text) {
-    if (msg && msg.reasoning_content) throw new Error('模型仅返回了思考过程(content 为空)，请增大输出上限或换用非推理模型');
-    throw new Error('模型未返回文本内容');
-  }
+  if (window.Store && Store.recordLocalUsage) Store.recordLocalUsage({ model, app: usage_app || 'tutor', input_tokens: inTok, output_tokens: outTok });
+  if (L) L.push('ok', 'LLM响应', (model.label || model.model_id) + ' ' + (res.elapsed || '?') + 'ms，tokens ' + inTok + '入/' + outTok + '出');
   return text;
 }
 
@@ -229,11 +262,15 @@ async function testModel(entry, signal) {
       messages: [{ role: 'user', content: '请用50字左右简单介绍一下你自己。' }],
       max_tokens: 256,
       timeout_seconds: 30,
+      usage_app: 'connection_test',
       signal,
     });
+    const L = window.AppLog; if (L) L.push('ok', '连通测试', (entry.label || entry.model_id) + ' ' + Math.round(performance.now() - t0) + 'ms：' + reply.slice(0, 60));
     return { ok: true, latency_ms: Math.round(performance.now() - t0), reply_preview: reply.slice(0, 120), protocol: detectProtocol(entry.base_url, entry.protocol) };
   } catch (err) {
-    return { ok: false, latency_ms: Math.round(performance.now() - t0), error: String(err && err.message || err), protocol: detectProtocol(entry.base_url, entry.protocol) };
+    const msg = String(err && err.message || err);
+    const L = window.AppLog; if (L) L.push('err', '连通测试', (entry.label || entry.model_id) + ' 失败：' + msg);
+    return { ok: false, latency_ms: Math.round(performance.now() - t0), error: msg, protocol: detectProtocol(entry.base_url, entry.protocol) };
   }
 }
 
@@ -241,35 +278,84 @@ function extractJson(text) {
   let s = String(text || '').trim();
   const fenced = s.match(/```(?:json)?\s*([\s\S]*?)```/i);
   if (fenced) s = fenced[1].trim();
-  const a = s.indexOf('{'), b = s.lastIndexOf('}');
-  return a >= 0 && b > a ? s.slice(a, b + 1) : s;
+  const objA = s.indexOf('{'), arrA = s.indexOf('[');
+  if (arrA >= 0 && (objA < 0 || arrA < objA)) {
+    const arrB = s.lastIndexOf(']');
+    if (arrB > arrA) return s.slice(arrA, arrB + 1);
+  }
+  const b = s.lastIndexOf('}');
+  return objA >= 0 && b > objA ? s.slice(objA, b + 1) : s;
 }
 
-async function generateScene({ model, promptText, imageDataUrl, systemPrompt, onStage, signal }) {
-  if (!model) throw new Error('尚未配置可用模型，请先在「⚙ 模型设置」接入并启用一个模型');
-  if (!promptText && !imageDataUrl) throw new Error('请上传题目图片或输入题目文字');
+const sendChat = args => (window.Store ? Store.chat(args) : chat(args));
+
+async function generateScene({ model, promptText, imageDataUrl, imageRef, systemPrompt, curriculumIndex, onStage, signal }) {
+  if (!model) throw new Error('尚未配置可用模型，请先在「⚙ 设置」接入并启用一个模型');
+  if (!promptText && !imageDataUrl && !imageRef) throw new Error('请上传题目图片或输入题目文字');
   const firstParts = [];
-  if (imageDataUrl) firstParts.push({ type: 'image_data', dataUrl: imageDataUrl });
-  firstParts.push({ type: 'text', text: (promptText ? '题目：\n' + promptText + '\n\n' : '') + '请识别题目并严格按规范输出单个 JSON 场景（不要输出代码围栏或额外解释）。' });
+  if (imageRef) firstParts.push({ type: 'image_ref', paper_id: imageRef.paper_id, page_no: imageRef.page_no });
+  else if (imageDataUrl) firstParts.push({ type: 'image_data', dataUrl: imageDataUrl });
+  const cat = curriculumIndex ? '\n\n可选章节目录（请从中选出 primary_ch 主章节序号与 related_chs 关联章节）：\n' + curriculumIndex : '';
+  firstParts.push({ type: 'text', text: (promptText ? '题目：\n' + promptText : '请识别图片中的数学题。') + cat + '\n\n请严格按规范输出单个 JSON 场景（不要输出代码围栏或额外解释）。' });
 
   const msgs = [{ role: 'user', content: firstParts }];
   let lastErr = '';
   for (let attempt = 1; attempt <= 3; attempt++) {
     onStage && onStage(attempt === 1 ? '正在调用 ' + (model.label || model.model_id) + ' 生成场景…' : '校验未通过，正在自动修复（第 ' + (attempt - 1) + ' 次）…');
-    const raw = await chat({ model, system: systemPrompt, messages: msgs, signal });
+    const raw = await sendChat({ model, system: systemPrompt, messages: msgs, usage_app: 'scene_gen', signal });
     const jsonStr = extractJson(raw);
     let scene;
     try { scene = JSON.parse(jsonStr); }
     catch (e) { lastErr = 'JSON 解析失败：' + e.message; }
     if (scene) {
       const errs = window.validateScene ? validateScene(scene) : [];
-      if (!errs.length) return { ok: true, scene, raw: jsonStr, attempts: attempt };
+      if (!errs.length) {
+        const L = window.AppLog; if (L) L.push('ok', '拍照生题', '第 ' + attempt + ' 次尝试校验通过');
+        return { ok: true, scene, raw: jsonStr, attempts: attempt };
+      }
       lastErr = errs.join('\n');
+      const L = window.AppLog; if (L) L.push('err', '场景校验', '第 ' + attempt + ' 次：' + lastErr.slice(0, 200));
     }
     msgs.push({ role: 'assistant', content: raw });
     msgs.push({ role: 'user', content: '你输出的 JSON 校验未通过，错误如下：\n' + lastErr + '\n请修正并只输出修复后的完整 JSON。' });
   }
   return { ok: false, error: lastErr, attempts: 3 };
+}
+
+async function extractPaperQuestions({ model, paperId, pageNo, pageText, curriculumIndex, conceptIndex, signal }) {
+  if (!model) throw new Error('尚未配置可用模型，请先在「⚙ 设置」接入并启用一个模型');
+  const sys = '你是初中数学试卷拆解助手。请识别试卷这一页上的所有完整题目，并严格输出一个 JSON 对象：{"questions":[...]}。每题字段：\n' +
+    '- q_no: 题号字符串(如 "1"、"8"、"21")\n' +
+    '- type: "选择"|"填空"|"解答"\n' +
+    '- title: 12字以内简短标题(如 "矩形折叠求AE")\n' +
+    '- stem: 完整题干文字(保留关键数字与几何条件)\n' +
+    '- primary_ch: 最核心归属章节整数序号(从给定目录中选)\n' +
+    '- related_chs: 交叉关联章节整数数组\n' +
+    '- concept_ids: 最匹配的知识点 ID 数组(可选 1~3 个，必须从给定知识点目录中选)\n' +
+    '- tags: 2~4个考点标签数组\n' +
+    '- need_demo: 布尔值(涉及几何图形、折叠、最值、函数图像、动点、数轴的填 true，纯计算填 false)\n只输出 JSON，不要解释。';
+  const userText = '这是试卷第 ' + pageNo + ' 页。' +
+    (pageText ? '\n\n参考提取文本（排版可能有错位，请以图片为准）：\n' + pageText.slice(0, 3000) : '') +
+    '\n\n章节目录：\n' + curriculumIndex +
+    (conceptIndex ? '\n\n知识点目录（id | ch | name）：\n' + conceptIndex : '');
+  const raw = await sendChat({
+    model, system: sys, usage_app: 'paper_extract', signal,
+    messages: [{ role: 'user', content: [{ type: 'image_ref', paper_id: paperId, page_no: pageNo }, { type: 'text', text: userText }] }],
+  });
+  const parsed = JSON.parse(extractJson(raw));
+  const arr = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.questions) ? parsed.questions : []);
+  const validCids = new Set(((window.KG_BASE && window.KG_BASE.concepts) || []).map(c => c.id));
+  return arr.map(x => ({
+    q_no: String(x.q_no || ''),
+    type: String(x.type || ''),
+    title: String(x.title || x.q_no || '题目'),
+    stem: String(x.stem || ''),
+    primary_ch: Number.isInteger(x.primary_ch) ? x.primary_ch : null,
+    related_chs: Array.isArray(x.related_chs) ? x.related_chs.filter(Number.isInteger) : [],
+    concept_ids: Array.isArray(x.concept_ids) ? x.concept_ids.map(String).filter(id => !validCids.size || validCids.has(id)) : [],
+    tags: Array.isArray(x.tags) ? x.tags.map(String) : [],
+    need_demo: x.need_demo !== false,
+  }));
 }
 
 function compressImage(file, maxSide = 1280) {
@@ -295,6 +381,6 @@ function compressImage(file, maxSide = 1280) {
 window.LLM = {
   PROVIDER_PRESETS, normalizeBaseUrl, detectProtocol, maskKey,
   loadPool, savePool, getActiveModel, importModels,
-  discoverModels, chat, testModel, generateScene, compressImage,
+  discoverModels, chat, testModel, generateScene, extractPaperQuestions, compressImage,
 };
 })();
