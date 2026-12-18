@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>初中数学 · 全一册</title>
+<style>
+:root{--paper:#FBFAF7;--paper2:#F4F1EA;--card:#fff;--ink:#16232B;--ink-soft:#5A6A72;--ink-faint:#8C9AA1;--rule:#E6E1D6;--rule-2:#D8D2C4;
+  --teal:#0E6E63;--teal-tint:#EAF2F0;--ochre:#B4692F;--ochre-tint:#F6EDE2;--danger:#B4472F;--r:14px;
+  --sans:system-ui,-apple-system,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;--serif:Georgia,"Times New Roman","Songti SC",SimSun,serif;
+  --shadow:0 1px 2px rgba(22,35,43,.05),0 6px 20px rgba(22,35,43,.05)}
+[data-theme=dark]{--paper:#0F1A20;--paper2:#16242C;--card:#172630;--ink:#E7ECEE;--ink-soft:#A3B2B9;--ink-faint:#74858D;--rule:#25363F;--rule-2:#33464F;
+  --teal:#4FC3B2;--teal-tint:#14332F;--ochre:#E0985A;--ochre-tint:#3A2A1B;--danger:#E77B62;--shadow:0 6px 20px rgba(0,0,0,.35)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer}
+.topbar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:10px;height:52px;padding:0 20px;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--rule)}
+.brand{font-family:var(--serif);font-weight:700;font-size:17px;letter-spacing:.02em;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand i{font-style:normal;color:var(--teal)}
+.icon-btn{border:1px solid var(--rule-2);background:var(--card);color:var(--ink);border-radius:999px;height:32px;padding:0 14px;font-size:13px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.icon-btn:hover{border-color:var(--teal);color:var(--teal)}
+.dot-on{width:8px;height:8px;border-radius:50%;background:var(--teal);display:inline-block}
+#menu-btn{display:none}
+.app{display:grid;grid-template-columns:264px minmax(0,1fr);gap:24px;max-width:1500px;margin:0 auto;padding:20px 24px 60px;align-items:start}
+/* 目录 */
+.nav{position:sticky;top:72px;max-height:calc(100vh - 92px);overflow:auto;padding-right:4px;font-size:13.5px}
+.search{width:100%;height:36px;border:1px solid var(--rule-2);border-radius:10px;background:var(--card);color:var(--ink);padding:0 12px;font-size:13px;margin-bottom:10px;outline:none}
+.search:focus{border-color:var(--teal)}
+.nav-g{margin-bottom:6px}
+.nav-g>summary{list-style:none;cursor:pointer;font-family:var(--serif);font-weight:700;font-size:15px;padding:8px 10px;color:var(--ink);display:flex;justify-content:space-between}
+.nav-g>summary::after{content:"+";color:var(--ink-faint)}.nav-g[open]>summary::after{content:"−"}
+.nav-g>summary::-webkit-details-marker{display:none}
+.nav-ch{display:flex;gap:8px;align-items:baseline;padding:6px 10px;border-radius:8px;color:var(--ink-soft);cursor:pointer;border-left:2px solid transparent}
+.nav-ch:hover{background:var(--paper2);color:var(--ink)}
+.nav-ch.on{background:var(--teal-tint);color:var(--teal);border-left-color:var(--teal);font-weight:600}
+.nav-ch .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nav-ch .n{font-size:11px;color:var(--ochre);font-weight:600;flex:0 0 auto}
+.nav-ch.lab{margin-bottom:6px;border:1px dashed var(--rule-2);color:var(--ochre);font-weight:600}
+.nav-ch.my{padding:4px 8px 4px 14px;font-size:12.5px}
+.nav-ch.my .del{border:none;background:none;color:var(--ink-faint);font-size:13px;padding:0 4px;line-height:1}.nav-ch.my .del:hover{color:var(--danger)}
+.nav-vol{font-size:11.5px;color:var(--ink-faint);padding:6px 10px 2px;letter-spacing:.06em}
+/* 主区 */
+.crumb{font-size:12.5px;color:var(--teal);letter-spacing:.04em;font-weight:600}
+h1.title{font-family:var(--serif);font-size:1.7rem;line-height:1.3;margin:2px 0 16px}
+.bench{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(320px,1fr);gap:20px;align-items:start}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.stage-top{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 16px;border-bottom:1px solid var(--rule)}
+.chip{border:1px solid var(--rule-2);background:var(--card);color:var(--ink-soft);border-radius:999px;padding:4px 14px;font-size:13px;font-weight:600}
+.chip:hover{border-color:var(--teal);color:var(--teal)}.chip.on{background:var(--teal);border-color:var(--teal);color:#fff}
+[data-theme=dark] .chip.on{color:#06201c}
+.tag{margin-left:auto;font-size:11.5px;padding:2px 10px;border-radius:999px;background:var(--teal-tint);color:var(--teal);font-weight:600}
+.tag.ggb{background:var(--ochre-tint);color:var(--ochre)}
+.stage{padding:14px 16px 6px}
+.cv-wrap{background:var(--paper);border:1px solid var(--rule);border-radius:12px;overflow:hidden}
+.cv-wrap canvas{display:block;width:100%}
+.ctl{padding:12px 2px 10px}
+.sl-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;padding:3px 0;font-size:13.5px}
+.sl-row label{color:var(--ink-soft);font-weight:600}.sl-row output{font-variant-numeric:tabular-nums;text-align:right;font-weight:600;color:var(--teal)}
+.sl-row input[type=range]{width:100%;accent-color:var(--teal)}
+.chk{grid-column:1/-1;display:flex;gap:8px;align-items:center;cursor:pointer;color:var(--ink-soft);font-weight:600}.chk input{accent-color:var(--teal);width:16px;height:16px}
+.ro{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:10px 0}
+.ro-i{background:var(--paper2);border-radius:10px;padding:7px 12px;display:flex;flex-direction:column;border:1px solid transparent}
+.ro-i span{font-size:11.5px;color:var(--ink-faint)}.ro-i b{font-size:14.5px;font-variant-numeric:tabular-nums;font-weight:600}
+.ro-i.ok{background:var(--teal-tint);border-color:color-mix(in srgb,var(--teal) 30%,transparent)}.ro-i.ok b{color:var(--teal)}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:none;background:var(--teal);color:#fff;border-radius:999px;height:34px;padding:0 18px;font-size:13px;font-weight:600}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+[data-theme=dark] .btn{color:#06201c}
+.btn.ghost{background:transparent;border:1px solid var(--rule-2);color:var(--ink-soft)}.btn.ghost:hover{border-color:var(--teal);color:var(--teal)}
+.btn.sm{height:28px;padding:0 12px;font-size:12px}
+.ggb-box{min-height:360px;position:relative}
+.ggb-msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--ink-faint);font-size:14px;text-align:center;padding:20px}
+/* 右侧面板 */
+.side{position:sticky;top:72px;max-height:calc(100vh - 92px);display:flex;flex-direction:column}
+.tabs{display:flex;border-bottom:1px solid var(--rule);background:var(--paper2)}
+.tab{flex:1;border:none;background:none;padding:11px 4px;font-size:13.5px;font-weight:600;color:var(--ink-faint);border-bottom:2px solid transparent}
+.tab:hover{color:var(--ink)}.tab.on{color:var(--teal);border-bottom-color:var(--teal);background:var(--card)}
+.pane{padding:16px 18px 20px;overflow:auto;font-size:14px;flex:1;min-height:0}
+.pane[hidden]{display:none}
+.lead{white-space:pre-wrap;word-break:break-word;color:var(--ink-soft)}
+.lead b,.kbview b{color:var(--teal)}
+.h{font-family:var(--serif);font-weight:700;font-size:15px;margin:14px 0 6px;color:var(--ink)}.h:first-child{margin-top:0}
+.kbview ul{padding-left:1.3em;margin:4px 0}.kbview li{margin:3px 0}
+.sec-h{font-family:var(--serif);font-size:15px;font-weight:700;margin:16px 0 8px;padding-left:10px;border-left:3px solid var(--teal)}
+.sec-h.formula{border-color:var(--ochre)}.sec-h.warn{border-color:var(--danger)}.sec-h.method{border-color:#3B6FA5}
+.formula-box{background:var(--teal-tint);border-radius:10px;padding:10px 14px;margin:6px 0}
+.warn-box{border:1px dashed var(--danger);border-radius:10px;padding:8px 12px;margin:6px 0;color:var(--danger);font-size:13px}
+table.kt{border-collapse:collapse;margin:8px 0;font-size:13px;width:100%}
+table.kt th,table.kt td{border:1px solid var(--rule);padding:5px 10px;text-align:left}table.kt th{background:var(--teal-tint);color:var(--teal)}
+.stars{color:var(--ochre);letter-spacing:2px}.stars s{text-decoration:none;opacity:.25}
+.diff{display:grid;gap:4px;margin:8px 0;font-size:13px}.diff div{display:flex;justify-content:space-between;gap:10px}
+.li{padding-left:1.2em;position:relative;margin:4px 0;color:var(--ink-soft)}.li::before{content:"·";position:absolute;left:.4em;color:var(--teal);font-weight:900}
+.sq{border-left:3px solid var(--teal);background:var(--teal-tint);border-radius:0 10px 10px 0;padding:10px 12px;margin-bottom:10px}
+.sq small{color:var(--teal);font-weight:700}
+.link{border:none;background:none;color:var(--ochre);font-size:13px;padding:4px 0;font-weight:600}
+.hint{display:none;margin-top:6px;color:var(--ink-soft);font-size:13px;padding:8px 10px;background:var(--card);border-radius:8px}
+.reveal{text-align:center;padding:26px 10px;border:1px dashed var(--rule-2);border-radius:12px;color:var(--ink-faint)}
+.empty{color:var(--ink-faint);padding:30px 0;text-align:center}
+.solo{max-width:860px}.solo .pane{padding:22px 26px}
+/* 实验室与模型设置 */
+.lab-ta{width:100%;height:220px;border:1px solid var(--rule-2);border-radius:10px;background:var(--paper);color:var(--ink);padding:10px;font:12.5px/1.5 ui-monospace,Menlo,Consolas,monospace;resize:vertical;outline:none}
+.lab-ta:focus,.set-in:focus{border-color:var(--teal)}
+.lab-txt{width:100%;min-height:76px;border:1px solid var(--rule-2);border-radius:10px;background:var(--paper);color:var(--ink);padding:8px 10px;font:inherit;font-size:13px;resize:vertical;outline:none}
+.dropzone{border:1.5px dashed var(--rule-2);border-radius:12px;padding:14px;text-align:center;color:var(--ink-soft);font-size:13px;background:var(--paper);cursor:pointer;margin-bottom:10px}
+.dropzone:hover,.dropzone.drag{border-color:var(--teal);color:var(--teal);background:var(--teal-tint)}
+.img-prev{position:relative;margin-bottom:10px;border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--paper)}
+.img-prev img{display:block;max-width:100%;max-height:180px;margin:0 auto}
+.model-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;background:var(--paper2);border-radius:10px;font-size:12.5px;margin-bottom:10px}
+.err{margin-top:8px;font-size:13px;color:var(--danger);white-space:pre-wrap}.okmsg{margin-top:8px;font-size:13px;color:var(--teal)}
+.selftest{font:12.5px/1.7 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap}
+.set-wrap{max-width:960px;display:flex;flex-direction:column;gap:16px}
+.set-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.set-tabs{display:inline-flex;background:var(--paper2);padding:3px;border-radius:999px;border:1px solid var(--rule)}
+.set-tab{border:none;background:none;color:var(--ink-soft);padding:5px 16px;border-radius:999px;font-size:13px;font-weight:600}
+.set-tab.on{background:var(--card);color:var(--teal);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.set-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+.set-field{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--ink-soft);font-weight:600}
+.set-in{width:100%;height:36px;border:1px solid var(--rule-2);border-radius:10px;background:var(--paper);color:var(--ink);padding:0 10px;font:inherit;font-size:13px;outline:none}
+.key-row{display:flex;gap:6px}.key-row .set-in{flex:1}
+.pill{font-size:11.5px;padding:1px 8px;border-radius:999px;background:var(--paper2);color:var(--ink-soft);font-weight:600}
+.pill.ok{background:var(--teal-tint);color:var(--teal)}.pill.fail{background:color-mix(in srgb,var(--danger) 14%,transparent);color:var(--danger)}
+.m-entry{border:1px solid var(--rule);border-radius:12px;background:var(--paper);margin-top:10px;overflow:hidden}
+.m-entry>summary{list-style:none;cursor:pointer;padding:10px 14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13.5px}
+.m-entry>summary::-webkit-details-marker{display:none}
+.m-actions{margin-left:auto;display:flex;align-items:center;gap:8px}
+.m-body{padding:12px 14px 14px;border-top:1px solid var(--rule);background:var(--card);font-size:13px}
+.probe-box{margin-top:10px;padding:8px 12px;border-radius:10px;font-size:12.5px;background:var(--teal-tint);color:var(--teal)}
+.probe-box.fail{background:color-mix(in srgb,var(--danger) 12%,transparent);color:var(--danger)}
+.chip-row{display:flex;flex-wrap:wrap;gap:6px;max-height:240px;overflow:auto;margin-top:8px}
+.m-chip-pair{display:inline-flex;border:1px solid var(--rule-2);border-radius:999px;overflow:hidden;background:var(--paper)}
+.m-chip{border:none;background:none;padding:4px 10px;font-size:12px;color:var(--ink)}
+.m-chip.added{background:var(--teal-tint);color:var(--teal);font-weight:600}
+.m-chip-test{border:none;border-left:1px solid var(--rule-2);background:var(--card);padding:4px 8px;font-size:11.5px;color:var(--ink-soft)}
+.m-chip-test.ok{color:var(--teal);font-weight:700}.m-chip-test.fail{color:var(--danger);font-weight:700}
+/* 章节脉络条与全宽知识精讲 */
+.ch-top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.ch-top h1.title{margin:2px 0 0}
+.mode-sw{display:inline-flex;background:var(--paper2);padding:3px;border-radius:999px;border:1px solid var(--rule)}
+.mode-sw button{border:none;background:none;color:var(--ink-soft);padding:4px 13px;border-radius:999px;font-size:12.5px;font-weight:600}
+.mode-sw button.on{background:var(--card);color:var(--teal);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.flow-bar{display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center;padding:8px 14px;background:var(--card);border:1px solid var(--rule);border-radius:12px;margin-bottom:16px;font-size:12.5px;color:var(--ink-soft)}
+.flow-grp{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.flow-chip{border:1px solid var(--rule-2);background:var(--paper);color:var(--ink);border-radius:999px;padding:2px 10px;font-size:12px}
+.flow-chip:hover{border-color:var(--teal);color:var(--teal);background:var(--teal-tint)}
+.kb-section{margin-top:22px;max-width:1180px}
+.kb-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.kb-head h2{font-family:var(--serif);font-size:1.25rem;color:var(--ink)}
+.kb-demos{display:flex;gap:6px;flex-wrap:wrap}
+.kb-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.kb-card{background:var(--card);border:1px solid var(--rule);border-radius:var(--r);padding:16px 20px;box-shadow:var(--shadow);font-size:14px}
+.kb-card.full{grid-column:1/-1}
+.kb-card .sec-h:first-child{margin-top:0}
+.kb-card ul{padding-left:1.3em;margin:6px 0}.kb-card li{margin:4px 0}.kb-card b{color:var(--teal)}
+.ex-card{background:var(--paper);border:1px solid var(--rule);border-left:3px solid var(--ochre);border-radius:10px;padding:12px 16px;margin-top:8px;display:grid;gap:8px}
+.ex-key{background:var(--ochre-tint);color:var(--ink);padding:7px 12px;border-radius:8px;font-size:13.5px}
+.ex-a{padding-top:4px;color:var(--ink-soft);font-size:13.5px}
+/* 知识图谱总览 */
+.atlas-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.strand-sec{margin-bottom:26px}
+.strand-h{font-family:var(--serif);font-size:1.2rem;font-weight:700;padding-left:12px;border-left:4px solid var(--teal);margin-bottom:12px;display:flex;align-items:baseline;gap:10px}
+.strand-h.geo{border-color:var(--ochre)}.strand-h.stat{border-color:#3B6FA5}
+.strand-h small{font-family:var(--sans);font-size:12.5px;font-weight:400;color:var(--ink-soft)}
+.atlas-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.atlas-card{background:var(--card);border:1px solid var(--rule);border-radius:var(--r);padding:14px 16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px;transition:border-color .15s}
+.atlas-card:hover{border-color:var(--teal)}
+.atlas-meta{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--ink-faint)}
+.atlas-title{font-family:var(--serif);font-weight:700;font-size:15.5px;color:var(--ink);cursor:pointer;text-align:left;border:none;background:none;padding:0}
+.atlas-title:hover{color:var(--teal)}
+.atlas-sum{font-size:13px;color:var(--ink-soft);line-height:1.55}
+.atlas-demos{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
+.atlas-d{border:1px solid var(--rule-2);background:var(--paper);color:var(--ink-soft);border-radius:999px;padding:2px 10px;font-size:12px}
+.atlas-d:hover{border-color:var(--teal);color:var(--teal);background:var(--teal-tint)}
+@media (max-width:1180px){.bench{grid-template-columns:minmax(0,1fr)}.side{position:static;max-height:none}.pane{max-height:none}}
+@media (max-width:900px){.app{grid-template-columns:minmax(0,1fr);padding:14px}.set-grid,.kb-grid{grid-template-columns:1fr}
+  #menu-btn{display:inline-block}.nav{position:fixed;z-index:80;left:0;top:52px;bottom:0;width:290px;max-height:none;background:var(--paper);padding:14px;border-right:1px solid var(--rule);transform:translateX(-100%);transition:transform .25s}
+  .nav.open{transform:none;box-shadow:0 0 40px rgba(0,0,0,.25)}.sl-row{grid-template-columns:96px 1fr 52px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn" id="menu-btn">☰ 目录</button>
+  <div class="brand">初中数学 <i>·</i> 全一册 <span style="font-weight:400;color:var(--ink-faint);font-size:13px;margin-left:6px">知识图谱与动态演示</span></div>
+  <button class="icon-btn" id="atlas-btn">🗺 知识图谱</button>
+  <button class="icon-btn" id="settings-btn">⚙ 配置模型</button>
+  <button class="icon-btn" id="theme">深色</button>
+</header>
+<div class="app">
+  <nav class="nav" id="nav"></nav>
+  <main>
+    <div class="crumb" id="crumb"></div>
+    <h1 class="title" id="title"></h1>
+    <div id="view"></div>
+  </main>
+</div>
+<script>
+/*__DATA__*/
+/*__PROMPT__*/
+</script>
+<script>
+/*__NATIVE__*/
+</script>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const stars = n => '<span class="stars">' + '★'.repeat(n) + '<s>' + '★'.repeat(5 - n) + '</s></span>';
+const HAS_NATIVE = (i, k) => !!(window.NATIVE && NATIVE[i + '-' + k]);
+const MY_KEY = 'mv2-my-demos';
+
+/* 主题 */
+const root = document.documentElement, tb = $('#theme');
+const setTheme = t => { root.dataset.theme = t; tb.textContent = t === 'dark' ? '浅色' : '深色'; try { localStorage.setItem('mv2-theme', t); } catch (e) {} window.redrawNative && redrawNative(); };
+setTheme((() => { try { return localStorage.getItem('mv2-theme'); } catch (e) {} })() || 'light');
+tb.onclick = () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+$('#menu-btn').onclick = () => $('#nav').classList.toggle('open');
+$('#atlas-btn').onclick = () => { location.hash = '#atlas'; };
+$('#settings-btn').onclick = () => { location.hash = '#settings'; };
+
+function refreshModelBtn() {
+  const m = window.LLM && LLM.getActiveModel();
+  $('#settings-btn').innerHTML = m ? '<span class="dot-on"></span> ' + esc((m.label || m.model_id).slice(0, 18)) : '⚙ 配置模型';
+}
+refreshModelBtn();
+
+function loadMyDemos() {
+  try { const a = JSON.parse(localStorage.getItem(MY_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; }
+}
+function saveMyDemos(list) { try { localStorage.setItem(MY_KEY, JSON.stringify(list)); } catch (e) {} }
+
+/* 目录:年级 → 册 → 章,带搜索 + 自定义题库 */
+function renderNav(q) {
+  q = (q || '').trim();
+  const groups = {}, my = loadMyDemos();
+  CHAPTERS.forEach((c, i) => { if (q && c.name.indexOf(q) < 0) return; ((groups[c.grade] = groups[c.grade] || {})[c.vol] = groups[c.grade][c.vol] || []).push(i); });
+  const myHtml = q ? '' : my.map(d => '<div class="nav-ch my' + (cur.my === d.id ? ' on' : '') + '" data-my="' + esc(d.id) + '"><span class="t">' + esc(d.title) + '</span><button class="del" data-del="' + esc(d.id) + '" title="删除">×</button></div>').join('');
+  $('#nav-list').innerHTML = '<div class="nav-ch lab' + (cur.i === -5 ? ' on' : '') + '" id="nav-atlas" style="color:var(--teal);border-style:solid"><span class="t">🗺 知识图谱总览</span></div>' +
+    '<div class="nav-ch lab' + (cur.i === -1 ? ' on' : '') + '" id="nav-lab"><span class="t">✨ 自定义题目(拍照生题)</span></div>' + myHtml +
+    (Object.keys(groups).map(g => '<details class="nav-g" open><summary>' + esc(g) + '</summary>' +
+    Object.keys(groups[g]).map(v => '<div class="nav-vol">' + esc(v) + '</div>' + groups[g][v].map(i =>
+      '<div class="nav-ch' + (i === cur.i ? ' on' : '') + '" data-i="' + i + '"><span class="t">' + esc(CHAPTERS[i].name) + '</span>' +
+      (CHAPTERS[i].demos.length ? '<span class="n">▶' + CHAPTERS[i].demos.length + '</span>' : '') + '</div>').join('')).join('') + '</details>').join('') || '<div class="empty">无匹配章节</div>');
+  document.querySelectorAll('.nav-ch[data-i]').forEach(e => e.onclick = () => go(+e.dataset.i, 0));
+  document.querySelectorAll('.nav-ch[data-my]').forEach(e => e.onclick = () => { location.hash = '#my-' + e.dataset.my; });
+  document.querySelectorAll('.nav-ch [data-del]').forEach(b => b.onclick = ev => {
+    ev.stopPropagation(); saveMyDemos(loadMyDemos().filter(x => x.id !== b.dataset.del)); renderNav($('#q').value);
+  });
+  $('#nav-atlas').onclick = () => { location.hash = '#atlas'; };
+  $('#nav-lab').onclick = () => { location.hash = '#lab'; };
+}
+$('#nav').innerHTML = '<input class="search" id="q" placeholder="搜索章节…"><div id="nav-list"></div>';
+$('#q').oninput = e => renderNav(e.target.value);
+
+/* 路由 */
+let cur = { i: 0, k: 0 }, inst = null, labImg = '', labBusy = null, viewMode = 'all', atlasGrade = '全部';
+function go(i, k) { location.hash = '#' + i + '-' + (k || 0); }
+window.onhashchange = () => {
+  const h = location.hash;
+  if (!h || h === '#' || h === '#atlas') return showAtlas();
+  if (h === '#lab') return showLab();
+  if (h.startsWith('#my-')) return showLab(h.slice(4));
+  if (h === '#settings' || h === '#settings-add') return showSettings(h === '#settings-add' ? 'add' : 'pool');
+  if (h === '#selftest') return showSelf();
+  const m = h.match(/#(\d+)-(\d+)/); show(m ? +m[1] : 0, m ? +m[2] : 0);
+};
+
+function demoBriefPane(d) {
+  const df = d.difficulty || {}, row = (n, k) => df[k] ? '<div><span>' + n + '</span>' + stars(df[k].stars || 1) + '</div>' : '';
+  return (d.knowledge ? '<div class="h">本演示要点</div><div class="lead">' + esc(d.knowledge) + '</div>' : '') +
+    '<div class="h">动手任务</div><div class="lead">' + esc(d.problem || '') + '</div>' +
+    '<div class="h">难度评分</div><div class="diff">' + row('知识点', 'knowledge') + row('理解', 'comprehension') + row('综合', 'synthesis') + '</div>' +
+    (d.curriculum && d.curriculum.length ? '<div class="h">课标对应</div>' + d.curriculum.map(x => '<div class="li">' + esc(x) + '</div>').join('') : '');
+}
+function socPane(list) { return list.length ? '<div id="soc"></div>' : '<div class="empty">本演示暂无引导问题</div>'; }
+function initSoc(list) {
+  const box = $('#soc'); if (!box) return; let n = 1;
+  const r = () => { box.innerHTML = list.slice(0, n).map((q, i) => '<div class="sq"><small>问题 ' + (i + 1) + ' / ' + list.length + '</small><div>' + esc(q.question) + '</div>' +
+      (q.hint ? '<button class="link" data-h="' + i + '">💭 需要提示</button><div class="hint" id="h' + i + '">' + esc(q.hint) + '</div>' : '') + '</div>').join('') +
+    (n < list.length ? '<button class="btn" id="nx">下一问 →</button>' : '<div class="empty" style="padding:10px">问题完成,回到图形里验证吧</div>');
+    box.querySelectorAll('.link').forEach(b => b.onclick = () => { const h = $('#h' + b.dataset.h); const o = h.style.display === 'block'; h.style.display = o ? 'none' : 'block'; b.textContent = o ? '💭 需要提示' : '收起提示'; });
+    const nx = $('#nx'); if (nx) nx.onclick = () => { n++; r(); }; };
+  r();
+}
+function ansPane(a) {
+  return a ? '<div class="reveal" id="rv">先自己试着做一遍<br><br><button class="btn" id="rvb">显示答案</button></div><div class="lead" id="ans" style="display:none">' + esc(a) + '</div>' : '<div class="empty">略</div>';
+}
+
+/* ═════════ 自定义题目实验室 (拍照 / 文本 → 大模型 → 校验渲染) ═════════ */
+function showLab(savedId) {
+  if (inst) { inst.destroy && inst.destroy(); inst = null; }
+  if (labBusy) { labBusy.abort(); labBusy = null; }
+  const savedItem = savedId ? loadMyDemos().find(x => x.id === savedId) : null;
+  cur = savedItem ? { i: -2, k: 0, my: savedItem.id } : { i: -1, k: 0 };
+  $('#crumb').textContent = savedItem ? '我的题库' : '实验室';
+  $('#title').textContent = savedItem ? savedItem.title : '自定义题目 · 拍照 → 大模型 → 动态演示';
+  renderNav($('#q').value); $('#nav').classList.remove('open');
+
+  const act = LLM.getActiveModel();
+  $('#view').innerHTML = '<div class="bench"><div class="card"><div class="stage-top"><span class="chip on">预览</span><span class="tag">原生演示</span></div><div class="stage"><div id="stage"><div class="empty">上传题目图片或粘贴场景 JSON 后点击生成/渲染</div></div></div></div>' +
+    '<div class="card side"><div class="pane" style="overflow:auto">' +
+    '<div class="model-bar"><span>当前模型：<b>' + (act ? esc(act.label || act.model_id) : '未配置') + '</b></span><button class="link" id="lab-cfg">' + (act ? '切换 / 设置 →' : '立即配置 →') + '</button></div>' +
+    '<input type="file" id="lab-file" accept="image/*" hidden>' +
+    '<div class="dropzone" id="lab-drop">📷 点击上传题目照片 / 拖拽图片 / 直接 Ctrl+V 粘贴截图</div>' +
+    '<div class="img-prev" id="lab-prev" hidden><img id="lab-img"><div style="padding:6px 10px;display:flex;justify-content:space-between;align-items:center;font-size:12px"><span>已压缩图片</span><button class="link" id="lab-clr">清除图片</button></div></div>' +
+    '<textarea class="lab-txt" id="lab-text" placeholder="补充或直接输入题目文字（纯文字题无需图片）…"></textarea>' +
+    '<div class="btns" style="margin:8px 0 10px"><button class="btn" id="lab-ai">🤖 生成动态演示</button><button class="btn ghost" id="lab-save">💾 保存到题库</button></div>' +
+    '<div id="lab-ai-msg"></div>' +
+    '<details style="margin-top:10px"' + (savedItem ? '' : ' open') + '><summary style="cursor:pointer;font-size:13px;font-weight:600;color:var(--ink-soft);margin-bottom:8px">场景 JSON（可手动编辑 / 复制提示词）</summary>' +
+    '<textarea class="lab-ta" id="lab-json" spellcheck="false" placeholder=\'{"view":[-6,6,-4,4], ...}\'></textarea>' +
+    '<div class="btns" style="margin-top:8px"><button class="btn ghost sm" id="lab-run">渲染 JSON</button><button class="btn ghost sm" id="lab-ex">载入示例</button><button class="btn ghost sm" id="lab-pr">复制规范提示词</button></div></details>' +
+    '<div id="lab-msg"></div></div></div></div>';
+
+  const ta = $('#lab-json'), msg = $('#lab-msg'), aiMsg = $('#lab-ai-msg'), txt = $('#lab-text');
+  const setImg = d => { labImg = d || ''; $('#lab-prev').hidden = !labImg; $('#lab-drop').hidden = !!labImg; if (labImg) $('#lab-img').src = labImg; };
+  if (savedItem) {
+    ta.value = JSON.stringify(savedItem.scene, null, 1);
+    txt.value = savedItem.text || '';
+    setImg('');
+  } else {
+    try { ta.value = localStorage.getItem('mv2-lab') || ''; } catch (e) {}
+    setImg(labImg);
+  }
+
+  const run = () => {
+    if (inst) { inst.destroy(); inst = null; }
+    if (!savedItem) try { localStorage.setItem('mv2-lab', ta.value); } catch (e) {}
+    let S; try { S = JSON.parse(ta.value); } catch (e) { msg.innerHTML = '<div class="err">JSON 解析失败：' + esc(e.message) + '</div>'; return false; }
+    const errs = validateScene(S); if (errs.length) { msg.innerHTML = '<div class="err">校验未通过(可整段复制回喂大模型):\n' + esc(errs.join('\n')) + '</div>'; return false; }
+    msg.innerHTML = '<div class="okmsg">校验通过 ✓</div>'; inst = mountSpec(makeSpec(S), $('#stage')); return S;
+  };
+
+  $('#lab-cfg').onclick = () => { location.hash = '#settings'; };
+  $('#lab-drop').onclick = () => $('#lab-file').click();
+  $('#lab-clr').onclick = () => setImg('');
+  const handleFile = f => { if (f && f.type.startsWith('image/')) LLM.compressImage(f).then(setImg).catch(e => aiMsg.innerHTML = '<div class="err">' + esc(e.message) + '</div>'); };
+  $('#lab-file').onchange = e => handleFile(e.target.files[0]);
+  $('#lab-drop').ondragover = e => { e.preventDefault(); $('#lab-drop').classList.add('drag'); };
+  $('#lab-drop').ondragleave = () => $('#lab-drop').classList.remove('drag');
+  $('#lab-drop').ondrop = e => { e.preventDefault(); $('#lab-drop').classList.remove('drag'); handleFile(e.dataTransfer.files[0]); };
+
+  const aiBtn = $('#lab-ai');
+  aiBtn.onclick = async () => {
+    if (labBusy) { labBusy.abort(); labBusy = null; aiBtn.textContent = '🤖 生成动态演示'; return; }
+    const model = LLM.getActiveModel();
+    if (!model) { aiMsg.innerHTML = '<div class="err">请先配置并启用一个模型</div>'; return; }
+    labBusy = new AbortController(); aiBtn.textContent = '⏹ 停止'; aiMsg.innerHTML = '';
+    try {
+      const res = await LLM.generateScene({
+        model, promptText: txt.value.trim(), imageDataUrl: labImg, systemPrompt: LLM_PROMPT, signal: labBusy.signal,
+        onStage: s => { aiMsg.innerHTML = '<div class="okmsg">' + esc(s) + '</div>'; },
+      });
+      if (res.ok) {
+        ta.value = JSON.stringify(res.scene, null, 1);
+        run();
+        aiMsg.innerHTML = '<div class="okmsg">生成并校验通过 ✓（共请求 ' + res.attempts + ' 次）</div>';
+      } else {
+        aiMsg.innerHTML = '<div class="err">连续 3 次未通过校验：\n' + esc(res.error) + '</div>';
+      }
+    } catch (err) {
+      aiMsg.innerHTML = '<div class="err">' + esc(err.message || err) + '</div>';
+    } finally { labBusy = null; aiBtn.textContent = '🤖 生成动态演示'; }
+  };
+
+  $('#lab-save').onclick = () => {
+    const S = run(); if (!S) return;
+    const defTitle = S.title || (txt.value.trim().split('\n')[0] || '').slice(0, 20) || '自定义题目';
+    const title = prompt('保存到本地题库，请输入名称：', savedItem ? savedItem.title : defTitle);
+    if (!title) return;
+    const list = loadMyDemos();
+    if (savedItem) { const x = list.find(i => i.id === savedItem.id); if (x) { x.title = title; x.scene = S; x.text = txt.value; $('#title').textContent = title; } }
+    else list.unshift({ id: Date.now().toString(36), title, scene: S, text: txt.value });
+    saveMyDemos(list); renderNav($('#q').value); msg.innerHTML = '<div class="okmsg">已保存到左侧「我的题库」✓</div>';
+  };
+  $('#lab-run').onclick = run;
+  $('#lab-ex').onclick = () => { ta.value = JSON.stringify(SCENES['16-2'], null, 1); run(); };
+  $('#lab-pr').onclick = () => { navigator.clipboard.writeText(LLM_PROMPT).then(() => { msg.innerHTML = '<div class="okmsg">提示词已复制</div>'; }, () => { ta.value = LLM_PROMPT; }); };
+  if (ta.value.trim()) run();
+}
+
+document.addEventListener('paste', e => {
+  if (cur.i !== -1 && cur.i !== -2) return;
+  const items = (e.clipboardData && e.clipboardData.items) || [];
+  for (const it of items) {
+    if (it.type && it.type.startsWith('image/')) {
+      const f = it.getAsFile();
+      if (f) LLM.compressImage(f).then(d => { labImg = d; const p = $('#lab-prev'), dr = $('#lab-drop'), im = $('#lab-img'); if (p && dr && im) { im.src = d; p.hidden = false; dr.hidden = true; } });
+      break;
+    }
+  }
+});
+
+/* ═════════ 模型设置页 (参考 mica ModelSettings) ═════════ */
+let setState = { preset: '', reuseUid: '', provider: '', protocol: '', baseUrl: '', key: '', showKey: false, modelId: '', kw: '', filter: '', discovered: null, testRes: {}, testing: '', err: '' };
+let setOp = null;
+
+function showSettings(subTab) {
+  if (inst) { inst.destroy && inst.destroy(); inst = null; }
+  cur = { i: -3, k: 0 };
+  $('#crumb').textContent = '系统设置';
+  $('#title').textContent = '模型接入与模型池';
+  renderNav($('#q').value); $('#nav').classList.remove('open');
+
+  let pool = LLM.loadPool();
+  const V = $('#view');
+
+  const drawSet = () => {
+    pool = LLM.loadPool();
+    refreshModelBtn();
+    const isAdd = subTab === 'add';
+    const enabled = pool.models.filter(m => m.enabled !== false);
+    const activeM = LLM.getActiveModel(pool);
+
+    let body = '';
+    if (!isAdd) {
+      body = '<div class="card"><div class="pane">' +
+        '<div class="set-head"><div><div class="h">模型池</div><div style="font-size:12.5px;color:var(--ink-soft)">已启用 ' + enabled.length + ' / ' + pool.models.length + ' 个模型 · 展开卡片可修改名称、API Key 与限额</div></div>' +
+        '<div class="btns"><button class="btn" id="s-go-add">+ 接入模型</button><button class="btn ghost sm" id="s-exp">导出配置</button><button class="btn ghost sm" id="s-imp">导入配置</button><input type="file" id="s-imp-f" accept="application/json" hidden></div></div>' +
+        (pool.models.length === 0 ? '<div class="empty">还没有模型。点击右上角「+ 接入模型」添加 DeepSeek / 通义千问 / 智谱 / Gemini / 本地 Ollama 等。</div>' :
+          '<div class="set-field" style="margin-top:14px;max-width:420px">全局默认模型<select class="set-in" id="s-active">' +
+          (enabled.length ? enabled.map(m => '<option value="' + esc(m.uid) + '"' + (activeM && activeM.uid === m.uid ? ' selected' : '') + '>' + esc(m.label || m.model_id) + ' (' + esc(m.model_id) + ')</option>').join('') : '<option value="">暂无启用的模型</option>') +
+          '</select></div>' +
+          pool.models.map(m => {
+            const tr = setState.testRes[m.uid], busy = setState.testing === m.uid;
+            return '<details class="m-entry" data-uid="' + esc(m.uid) + '">' +
+              '<summary><b>' + esc(m.label || m.model_id) + '</b>' +
+              '<label class="pill" onclick="event.stopPropagation()" style="cursor:pointer"><input type="checkbox" class="m-en" data-uid="' + esc(m.uid) + '"' + (m.enabled !== false ? ' checked' : '') + '> ' + (m.enabled !== false ? '已启用' : '已停用') + '</label>' +
+              (activeM && activeM.uid === m.uid ? '<span class="pill ok">全局默认</span>' : '') +
+              (tr ? '<span class="pill ' + (tr.ok ? 'ok' : 'fail') + '">' + (tr.ok ? '连通 ' + tr.latency_ms + 'ms' : '未连通') + '</span>' : '') +
+              '<span class="m-actions" onclick="event.stopPropagation()">' +
+              '<button class="btn ghost sm m-test" data-uid="' + esc(m.uid) + '">' + (busy ? '停止' : '测试') + '</button>' +
+              '<button class="link m-del" data-uid="' + esc(m.uid) + '" style="color:var(--danger)">移除</button></span></summary>' +
+              '<div class="m-body"><div style="color:var(--ink-soft);margin-bottom:8px">' + esc(m.model_id) + ' · ' + esc(m.protocol) + ' · ' + esc(LLM.maskKey(m.api_key, m.protocol)) +
+              ' · <button class="link m-same" data-uid="' + esc(m.uid) + '">发现同源模型 →</button></div>' +
+              '<div class="set-grid">' +
+              '<label class="set-field">显示名称<input class="set-in m-ed" data-uid="' + esc(m.uid) + '" data-f="label" value="' + esc(m.label || '') + '"></label>' +
+              '<label class="set-field">模型 ID<input class="set-in m-ed" data-uid="' + esc(m.uid) + '" data-f="model_id" value="' + esc(m.model_id) + '"></label>' +
+              '<label class="set-field">服务地址<input class="set-in m-ed" data-uid="' + esc(m.uid) + '" data-f="base_url" value="' + esc(m.base_url) + '"></label>' +
+              '<label class="set-field">API Key<input type="password" class="set-in m-ed" data-uid="' + esc(m.uid) + '" data-f="api_key" placeholder="留空表示免密钥(如 Ollama)" value="' + esc(m.api_key || '') + '"></label>' +
+              '<label class="set-field">最大输出 Token<input type="number" class="set-in m-ed" data-uid="' + esc(m.uid) + '" data-f="max_output_tokens" value="' + (m.max_output_tokens || 4096) + '"></label>' +
+              '<label class="set-field">请求超时(秒)<input type="number" class="set-in m-ed" data-uid="' + esc(m.uid) + '" data-f="timeout_seconds" value="' + (m.timeout_seconds || 90) + '"></label>' +
+              '</div>' + (tr ? '<div class="probe-box' + (tr.ok ? '' : ' fail') + '"><b>' + (tr.ok ? '连通正常 · ' + tr.latency_ms + 'ms' : '连接失败') + '</b><div>' + esc(tr.ok ? tr.reply_preview : tr.error) + '</div></div>' : '') +
+              '</div></details>';
+          }).join('')) + '</div></div>';
+    } else {
+      const reused = setState.reuseUid ? pool.models.find(x => x.uid === setState.reuseUid) : null;
+      const effKey = setState.key.trim() || (reused && LLM.normalizeBaseUrl(reused.base_url) === LLM.normalizeBaseUrl(setState.baseUrl) ? reused.api_key : '');
+      const proto = LLM.detectProtocol(setState.baseUrl, setState.protocol);
+      const preset = LLM.PROVIDER_PRESETS.find(x => x.id === setState.preset);
+      const defId = preset && preset.default_model_id;
+      const endpoints = pool.models.filter((m, idx, arr) => arr.findIndex(o => o.base_url + '|' + o.protocol + '|' + o.api_key === m.base_url + '|' + m.protocol + '|' + m.api_key) === idx);
+      const kw = setState.filter.trim().toLowerCase();
+      const vis = (setState.discovered && setState.discovered.models || []).filter(id => !kw || id.toLowerCase().includes(kw));
+
+      body = '<div class="card"><div class="pane">' +
+        '<div class="set-head"><div class="h">接入模型</div><button class="link" id="s-back">← 返回模型池</button></div>' +
+        '<label class="set-field" style="margin-top:8px">服务商预设 / 复用已配置连接<select class="set-in" id="a-preset"><option value="">自定义服务</option>' +
+        (endpoints.length ? '<optgroup label="复用已配置连接（免填 API Key）">' + endpoints.map(m => '<option value="reuse:' + esc(m.uid) + '"' + (setState.reuseUid === m.uid ? ' selected' : '') + '>' + esc(m.label || m.model_id) + ' · ' + esc(m.base_url) + '</option>').join('') + '</optgroup>' : '') +
+        '<optgroup label="服务商预设">' + LLM.PROVIDER_PRESETS.map(p => '<option value="' + esc(p.id) + '"' + (setState.preset === p.id ? ' selected' : '') + '>' + esc(p.name) + (p.offer_label ? ' · ' + esc(p.offer_label) : '') + '</option>').join('') + '</optgroup></select></label>' +
+        '<div class="set-grid">' +
+        '<label class="set-field">服务地址 (Base URL)<input class="set-in" id="a-url" placeholder="https://…" value="' + esc(setState.baseUrl) + '"></label>' +
+        '<label class="set-field">API Key<span class="key-row"><input class="set-in" id="a-key" type="' + (setState.showKey ? 'text' : 'password') + '" placeholder="' + (reused ? '留空即沿用已保存密钥' : '输入 API Key（本地 Ollama 可留空）') + '" value="' + esc(setState.key) + '"><button class="btn ghost sm" id="a-eye">' + (setState.showKey ? '隐藏' : '显示') + '</button></span></label>' +
+        '</div>' +
+        (defId ? '<div style="margin:8px 0"><div class="btns"><button class="btn ghost sm a-probe" data-id="' + esc(defId) + '">' + (setState.testing === 'add:' + defId ? '停止' : '测试 ' + esc(defId)) + '</button><button class="btn sm a-add" data-id="' + esc(defId) + '">加入 ' + esc(defId) + '</button>' +
+          (preset.offer_url ? '<a href="' + esc(preset.offer_url) + '" target="_blank" rel="noreferrer" class="link" style="align-self:center;margin-left:6px">官方免费额度 →</a>' : '') + '</div></div>' : '') +
+        '<details style="margin:10px 0"' + (defId ? '' : ' open') + '><summary style="cursor:pointer;font-size:13px;font-weight:600;color:var(--ink-soft)">手动添加模型 ID / 自定义协议</summary>' +
+        '<div class="set-grid"><label class="set-field">协议<select class="set-in" id="a-proto"><option value=""' + (!setState.protocol ? ' selected' : '') + '>自动识别(' + esc(proto) + ')</option><option value="openai"' + (setState.protocol === 'openai' ? ' selected' : '') + '>OpenAI 兼容</option><option value="anthropic"' + (setState.protocol === 'anthropic' ? ' selected' : '') + '>Anthropic</option><option value="ollama"' + (setState.protocol === 'ollama' ? ' selected' : '') + '>本地 Ollama</option></select></label>' +
+        '<label class="set-field">模型 ID<span class="key-row"><input class="set-in" id="a-mid" placeholder="如 gpt-4o / qwen-vl-max / deepseek-chat" value="' + esc(setState.modelId) + '"><button class="btn ghost sm" id="a-mtest">' + (setState.modelId.trim() && setState.testing === 'add:' + setState.modelId.trim() ? '停止' : '测试') + '</button><button class="btn sm" id="a-madd">加入</button></span></label></div></details>' +
+        '<div style="display:flex;gap:8px;align-items:end;flex-wrap:wrap;margin-top:8px"><label class="set-field" style="flex:1;min-width:180px">发现模型关键词筛选<input class="set-in" id="a-kw" placeholder="如 vl / flash / qwen / free" value="' + esc(setState.kw) + '"></label><button class="btn" id="a-disc">发现可用模型</button></div>' +
+        (setState.err ? '<div class="err">' + esc(setState.err) + '</div>' : '') +
+        (Object.keys(setState.testRes).filter(k => k.startsWith('add:')).map(k => { const r = setState.testRes[k]; return '<div class="probe-box' + (r.ok ? '' : ' fail') + '"><b>' + esc(k.slice(4)) + (r.ok ? ' · 连通 ' + r.latency_ms + 'ms' : ' · 连接失败') + '</b><div>' + esc(r.ok ? r.reply_preview : r.error) + '</div></div>'; }).join('')) +
+        (setState.discovered ? '<div style="margin-top:12px"><div class="set-head"><input class="set-in" id="a-flt" style="max-width:260px" placeholder="在已发现模型中二次筛选…" value="' + esc(setState.filter) + '"><button class="btn ghost sm" id="a-all">加入筛选结果(' + vis.length + ')</button></div>' +
+          '<div class="chip-row" id="a-chips">' + vis.map(id => {
+            const added = pool.models.some(m => LLM.normalizeBaseUrl(m.base_url) === LLM.normalizeBaseUrl(setState.baseUrl) && m.protocol === proto && m.model_id === id && m.enabled !== false);
+            const pr = setState.testRes['add:' + id];
+            return '<span class="m-chip-pair"><button class="m-chip' + (added ? ' added' : '') + ' a-add" data-id="' + esc(id) + '">' + (added ? '✓ ' : '+ ') + esc(id) + '</button>' +
+              '<button class="m-chip-test' + (pr ? (pr.ok ? ' ok' : ' fail') : '') + ' a-probe" data-id="' + esc(id) + '">' + (setState.testing === 'add:' + id ? '…' : pr ? (pr.ok ? '✓' : '✗') : '测') + '</button></span>';
+          }).join('') + '</div></div>' : '') +
+        '</div></div>';
+    }
+
+    V.innerHTML = '<div class="set-wrap"><div class="set-tabs"><button class="set-tab' + (!isAdd ? ' on' : '') + '" id="st-pool">模型池</button><button class="set-tab' + (isAdd ? ' on' : '') + '" id="st-add">+ 接入模型</button></div>' +
+      body + '<div style="font-size:12px;color:var(--ink-faint)">🔒 说明：API Key 与模型配置仅存储在您本机的浏览器 localStorage 中，不上传任何第三方中转服务器；遇浏览器跨域 CORS 限制时，建议使用支持浏览器直连的网关（如 OpenRouter / Gemini / 通义 / 本地 Ollama）。</div></div>';
+
+    $('#st-pool').onclick = () => { location.hash = '#settings'; };
+    $('#st-add').onclick = () => { location.hash = '#settings-add'; };
+
+    const runProbe = async (keyId, entry) => {
+      if (setOp && setState.testing === keyId) { setOp.abort(); setOp = null; setState.testing = ''; return drawSet(); }
+      if (setOp) setOp.abort();
+      setOp = new AbortController(); setState.testing = keyId; drawSet();
+      const res = await LLM.testModel(entry, setOp.signal);
+      setOp = null; setState.testing = ''; setState.testRes[keyId] = res; drawSet();
+    };
+
+    if (!isAdd) {
+      $('#s-go-add').onclick = () => { location.hash = '#settings-add'; };
+      $('#s-exp').onclick = () => {
+        const b = new Blob([JSON.stringify(pool, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'math-v2-models.json'; a.click();
+      };
+      $('#s-imp').onclick = () => $('#s-imp-f').click();
+      $('#s-imp-f').onchange = e => {
+        const f = e.target.files[0]; if (!f) return;
+        f.text().then(t => { const d = JSON.parse(t); if (Array.isArray(d.models)) { LLM.savePool(d); drawSet(); } });
+      };
+      const sel = $('#s-active');
+      if (sel) sel.onchange = () => { pool.active_uid = sel.value; LLM.savePool(pool); drawSet(); };
+      V.querySelectorAll('.m-en').forEach(c => c.onchange = () => {
+        const m = pool.models.find(x => x.uid === c.dataset.uid); if (m) { m.enabled = c.checked; LLM.savePool(pool); drawSet(); }
+      });
+      V.querySelectorAll('.m-del').forEach(b => b.onclick = () => {
+        pool.models = pool.models.filter(x => x.uid !== b.dataset.uid); LLM.savePool(pool); drawSet();
+      });
+      V.querySelectorAll('.m-test').forEach(b => b.onclick = () => {
+        const m = pool.models.find(x => x.uid === b.dataset.uid); if (m) runProbe(m.uid, m);
+      });
+      V.querySelectorAll('.m-same').forEach(b => b.onclick = () => {
+        const m = pool.models.find(x => x.uid === b.dataset.uid); if (!m) return;
+        Object.assign(setState, { preset: '', reuseUid: m.uid, provider: m.provider, protocol: m.protocol, baseUrl: m.base_url, key: '', discovered: null, err: '' });
+        location.hash = '#settings-add';
+      });
+      V.querySelectorAll('.m-ed').forEach(inp => inp.onchange = () => {
+        const m = pool.models.find(x => x.uid === inp.dataset.uid); if (!m) return;
+        const f = inp.dataset.f; m[f] = (f === 'max_output_tokens' || f === 'timeout_seconds') ? (+inp.value || m[f]) : inp.value.trim();
+        LLM.savePool(pool); refreshModelBtn();
+      });
+    } else {
+      $('#s-back').onclick = () => { location.hash = '#settings'; };
+      $('#a-preset').onchange = e => {
+        const v = e.target.value;
+        if (v.startsWith('reuse:')) {
+          const m = pool.models.find(x => x.uid === v.slice(6));
+          if (m) Object.assign(setState, { preset: '', reuseUid: m.uid, provider: m.provider, protocol: m.protocol, baseUrl: m.base_url, key: '', modelId: '', discovered: null, err: '' });
+        } else {
+          const p = LLM.PROVIDER_PRESETS.find(x => x.id === v);
+          Object.assign(setState, { preset: v, reuseUid: '', provider: p ? p.provider : '', protocol: p ? p.protocol : '', baseUrl: p ? p.base_url : '', modelId: p && p.default_model_id || '', key: '', discovered: null, err: '' });
+        }
+        drawSet();
+      };
+      $('#a-url').oninput = e => { setState.baseUrl = e.target.value; };
+      $('#a-key').oninput = e => { setState.key = e.target.value; };
+      $('#a-eye').onclick = () => { setState.showKey = !setState.showKey; drawSet(); };
+      $('#a-proto').onchange = e => { setState.protocol = e.target.value; drawSet(); };
+      $('#a-mid').oninput = e => { setState.modelId = e.target.value; };
+      $('#a-kw').oninput = e => { setState.kw = e.target.value; };
+      const conn = () => ({ provider: setState.provider, protocol: setState.protocol, base_url: setState.baseUrl, api_key: effKey });
+      $('#a-madd').onclick = () => {
+        const id = setState.modelId.trim(); if (!id || !setState.baseUrl.trim()) { setState.err = '请填写服务地址和模型 ID'; return drawSet(); }
+        LLM.importModels(pool, conn(), [id]); setState.modelId = ''; setState.err = ''; location.hash = '#settings';
+      };
+      $('#a-mtest').onclick = () => {
+        const id = setState.modelId.trim(); if (!id || !setState.baseUrl.trim()) { setState.err = '请填写服务地址和模型 ID'; return drawSet(); }
+        runProbe('add:' + id, Object.assign(conn(), { model_id: id }));
+      };
+      V.querySelectorAll('.a-add').forEach(b => b.onclick = () => { LLM.importModels(pool, conn(), [b.dataset.id]); drawSet(); });
+      V.querySelectorAll('.a-probe').forEach(b => b.onclick = () => runProbe('add:' + b.dataset.id, Object.assign(conn(), { model_id: b.dataset.id })));
+      $('#a-disc').onclick = async () => {
+        setState.err = ''; $('#a-disc').textContent = '正在探测…'; $('#a-disc').disabled = true;
+        const r = await LLM.discoverModels({ base_url: setState.baseUrl, protocol: setState.protocol, api_key: effKey, keyword: setState.kw });
+        if (!r.ok) { setState.err = r.error; setState.discovered = null; } else { setState.discovered = r; setState.filter = ''; }
+        drawSet();
+      };
+      const flt = $('#a-flt');
+      if (flt) flt.oninput = e => {
+        setState.filter = e.target.value;
+        const pos = flt.selectionStart;
+        drawSet();
+        const nf = $('#a-flt');
+        if (nf) { nf.focus(); try { nf.setSelectionRange(pos, pos); } catch (err) {} }
+      };
+      const allBtn = $('#a-all'); if (allBtn) allBtn.onclick = () => { LLM.importModels(pool, conn(), vis); drawSet(); };
+    }
+  };
+  drawSet();
+}
+
+/* ═════════ 全书场景与章节自检 (#selftest) ═════════ */
+function showSelf() {
+  if (inst) { inst.destroy && inst.destroy(); inst = null; }
+  cur = { i: -4, k: 0 }; $('#title').textContent = '全书场景与覆盖率自检'; $('#crumb').textContent = 'dev · #selftest';
+  const out = []; let pass = 0, fail = 0;
+  out.push('【一、声明式 JSON 场景校验 (SCENES)】');
+  Object.keys(SCENES).forEach(k => {
+    const e = validateScene(SCENES[k]);
+    if (e.length) fail++; else pass++;
+    out.push((e.length ? '✗ ' : '✓ ') + k + (e.length ? '  ' + e.join(' | ') : ''));
+  });
+  out.push('');
+  out.push('【二、全书 31 章与演示注册完整性】');
+  let totalDemos = 0, coveredCh = 0;
+  CHAPTERS.forEach((c, i) => {
+    if (c.demos.length) coveredCh++;
+    else { fail++; out.push('✗ 第 ' + i + ' 章《' + c.name + '》无演示'); }
+    c.demos.forEach((d, k) => {
+      totalDemos++; const key = i + '-' + k;
+      if (NATIVE[key]) pass++; else { fail++; out.push('✗ 缺失原生演示 ' + key + ' (' + d.t + ')'); }
+    });
+  });
+  if (!fail) out.push('✓ 全部 ' + coveredCh + ' / ' + CHAPTERS.length + ' 章已覆盖，共 ' + totalDemos + ' 个原生演示均已注册！');
+  out.unshift('总计：' + (pass + fail) + ' 项检查 | 通过 ' + pass + ' | 失败 ' + fail + '\n');
+  $('#view').innerHTML = '<div class="card"><div class="pane selftest">' + esc(out.join('\n')) + '</div></div>';
+}
+
+function showAtlas() {
+  if (inst) { inst.destroy && inst.destroy(); inst = null; }
+  cur = { i: -5, k: 0 };
+  $('#crumb').textContent = '初中数学全一册 · 知识图谱';
+  $('#title').textContent = '三大领域知识图谱与动态演示总览';
+  document.title = '知识图谱 · 初中数学全一册';
+  renderNav($('#q').value); $('#nav').classList.remove('open');
+
+  const strands = [
+    { name: '数与代数', cls: '', desc: '数系扩展 · 代数变形 · 方程与不等式 · 函数图像' },
+    { name: '图形与几何', cls: 'geo', desc: '相交平行 · 全等相似 · 四边形与圆 · 变换与三角' },
+    { name: '统计与概率', cls: 'stat', desc: '数据收集与图表 · 集中趋势与波动 · 频率与抽样估计' },
+  ];
+  const grades = ['全部', '七年级', '八年级', '九年级'];
+  const V = $('#view');
+  const drawAtlas = () => {
+    const bar = '<div class="atlas-bar">' + grades.map(g => '<button class="chip' + (atlasGrade === g ? ' on' : '') + '" data-g="' + g + '">' + g + '</button>').join('') +
+      '<span style="margin-left:auto;font-size:12.5px;color:var(--ink-soft)">共 ' + CHAPTERS.length + ' 章 · ' + CHAPTERS.reduce((a, c) => a + c.demos.length, 0) + ' 个交互演示</span></div>';
+    const body = strands.map(st => {
+      const items = CHAPTERS.map((c, i) => ({ c, i })).filter(x => (x.c.strand || '数与代数') === st.name && (atlasGrade === '全部' || x.c.grade === atlasGrade));
+      if (!items.length) return '';
+      return '<section class="strand-sec"><div class="strand-h ' + st.cls + '">' + st.name + '<small>' + st.desc + '</small></div><div class="atlas-grid">' +
+        items.map(({ c, i }) => '<div class="atlas-card"><div class="atlas-meta"><span>' + esc(c.grade + ' · ' + c.vol) + '</span><span>' + c.demos.length + ' 个演示</span></div>' +
+          '<button class="atlas-title" data-go="' + i + '">' + esc(c.name) + '</button>' +
+          '<div class="atlas-sum">' + esc(c.summary || '') + '</div>' +
+          '<div class="atlas-demos">' + c.demos.map((d, k) => '<button class="atlas-d" data-go="' + i + '" data-k="' + k + '">▶ ' + esc(d.t) + '</button>').join('') + '</div></div>').join('') +
+        '</div></section>';
+    }).join('');
+    V.innerHTML = bar + body;
+    V.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { atlasGrade = b.dataset.g; drawAtlas(); });
+    V.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(+b.dataset.go, +(b.dataset.k || 0)));
+  };
+  drawAtlas();
+}
+
+function show(i, k) {
+  if (!CHAPTERS[i]) i = 0; const c = CHAPTERS[i]; if (!c.demos[k]) k = 0;
+  if (inst) { inst.destroy && inst.destroy(); inst = null; }
+  cur = { i, k }; const d = c.demos[k];
+  $('#crumb').textContent = ''; $('#title').textContent = '';
+  document.title = c.name + ' · 初中数学全一册';
+  renderNav($('#q').value); $('#nav').classList.remove('open');
+
+  const V = $('#view');
+  const modes = [['all', '演示 + 精讲'], ['demo', '专注演示'], ['kb', '专注精讲']];
+  const topHtml = '<div class="ch-top"><div><div class="crumb">' + esc(c.grade + ' · ' + c.vol + (c.strand ? ' · ' + c.strand : '')) + '</div><h1 class="title">' + esc(c.name) + '</h1></div>' +
+    '<div class="mode-sw">' + modes.map(([m, lb]) => '<button data-m="' + m + '"' + (viewMode === m ? ' class="on"' : '') + '>' + lb + '</button>').join('') + '</div></div>';
+
+  const prevs = (c.prev || []).filter(idx => CHAPTERS[idx]).map(idx => '<button class="flow-chip" data-ch="' + idx + '">← ' + esc(CHAPTERS[idx].name) + '</button>').join('');
+  const nexts = (c.next || []).filter(idx => CHAPTERS[idx]).map(idx => '<button class="flow-chip" data-ch="' + idx + '">' + esc(CHAPTERS[idx].name) + ' →</button>').join('');
+  const flowHtml = (prevs || nexts) ? '<div class="flow-bar">' +
+    (prevs ? '<div class="flow-grp"><span>前置基础：</span>' + prevs + '</div>' : '') +
+    (nexts ? '<div class="flow-grp"><span>后续衔接：</span>' + nexts + '</div>' : '') + '</div>' : '';
+
+  const chips = c.demos.map((x, j) => '<button class="chip' + (j === k ? ' on' : '') + '" data-k="' + j + '">' + esc(x.t) + '</button>').join('');
+  const benchHtml = (d && viewMode !== 'kb') ? '<div class="bench"><div class="card"><div class="stage-top">' + chips + '<span class="tag">原生演示</span></div>' +
+    '<div class="stage"><div id="stage"></div></div></div>' +
+    '<div class="card side"><div class="tabs"><button class="tab on" data-t="0">动手任务</button><button class="tab" data-t="1">思维引导</button><button class="tab" data-t="2">参考答案</button></div>' +
+    '<div class="pane">' + demoBriefPane(d) + '</div><div class="pane" hidden>' + socPane(d.socratic || []) + '</div><div class="pane" hidden>' + ansPane(d.answer) + '</div></div></div>' : '';
+
+  const kbHtml = viewMode !== 'demo' ? '<section class="kb-section"><div class="kb-head"><h2>📚 本章知识精讲与母题</h2>' +
+    '<div class="kb-demos">' + c.demos.map((x, j) => '<button class="chip' + (j === k && viewMode !== 'kb' ? ' on' : '') + '" data-jump="' + j + '">▶ ' + esc(x.t) + '</button>').join('') + '</div></div>' +
+    (c.kbhtml || '<div class="kb-card full"><div class="empty">本章内容整理中…</div></div>') + '</section>' : '';
+
+  V.innerHTML = topHtml + flowHtml + benchHtml + kbHtml;
+
+  V.querySelectorAll('.mode-sw button').forEach(b => b.onclick = () => { viewMode = b.dataset.m; show(i, k); });
+  V.querySelectorAll('.flow-chip').forEach(b => b.onclick = () => go(+b.dataset.ch, 0));
+  V.querySelectorAll('.stage-top .chip').forEach(b => b.onclick = () => go(i, +b.dataset.k));
+  V.querySelectorAll('[data-jump]').forEach(b => b.onclick = () => { if (viewMode === 'kb') viewMode = 'all'; go(i, +b.dataset.jump); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+  if (d && viewMode !== 'kb') {
+    const panes = V.querySelectorAll('.side .pane');
+    V.querySelectorAll('.side .tab').forEach(t => t.onclick = () => { V.querySelectorAll('.side .tab').forEach(x => x.classList.toggle('on', x === t)); panes.forEach((p, n) => p.hidden = n !== +t.dataset.t); });
+    initSoc(d.socratic || []);
+    const rb = $('#rvb'); if (rb) rb.onclick = () => { $('#rv').style.display = 'none'; $('#ans').style.display = 'block'; };
+    if (HAS_NATIVE(i, k)) inst = mountNative(i + '-' + k, $('#stage'));
+    else $('#stage').innerHTML = '<div class="empty">该演示尚未注册原生渲染器</div>';
+  }
+}
+window.onhashchange();
+</script>
+</body>
+</html>

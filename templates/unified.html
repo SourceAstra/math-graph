@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>初中数学 · 全一册</title>
+<script src="https://www.geogebra.org/apps/deployggb.js" async
+        onerror="window.__ggbEngineFailed=true"></script>
+<style>
+:root {
+  --bg: #f4f6fb; --card: #ffffff; --card-border: #e5e9f2;
+  --text: #1f2937; --text-dim: #6b7280; --accent: #4f46e5; --accent-soft: #eef2ff;
+  --gold: #f59e0b; --shadow: 0 2px 10px rgba(15,23,42,.07); --danger: #dc2626;
+  --overlay-bg: rgba(244,246,251,.92);
+}
+[data-theme="dark"] {
+  --bg: #0f172a; --card: #1e293b; --card-border: #334155;
+  --text: #e2e8f0; --text-dim: #94a3b8; --accent: #818cf8; --accent-soft: #312e81;
+  --gold: #fbbf24; --shadow: 0 2px 12px rgba(0,0,0,.4);
+  --overlay-bg: rgba(15,23,42,.92); --danger: #f87171;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.75; }
+a { text-decoration: none; }
+button { font-family: inherit; cursor: pointer; }
+
+.site-header { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; gap: 12px;
+  padding: 12px 20px; background: var(--card); border-bottom: 1px solid var(--card-border);
+  box-shadow: var(--shadow); }
+.site-header h1 { font-size: 17px; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hdr-btn { border: 1px solid var(--card-border); background: var(--bg); color: var(--text);
+  border-radius: 999px; padding: 6px 14px; font-size: 14px; text-decoration: none; flex: 0 0 auto; }
+.hdr-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+.layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 16px;
+  padding: 14px 20px 40px; align-items: start; max-width: 1500px; margin: 0 auto; }
+@media (max-width: 900px) { .layout { grid-template-columns: minmax(0, 1fr); }
+  .nav-side { position: static; max-height: 260px; } }
+
+.nav-side { position: sticky; top: 62px; align-self: start;
+  max-height: calc(100vh - 80px); overflow: auto;
+  background: var(--card); border: 1px solid var(--card-border);
+  border-radius: 14px; box-shadow: var(--shadow); padding: 8px; font-size: 13px; }
+.nav-grade summary, .nav-vol summary { cursor: pointer; font-weight: 700; padding: 6px 8px; list-style: none; }
+.nav-grade summary { color: var(--accent); }
+.nav-vol summary { font-size: 12.5px; color: var(--text-dim); }
+.nav-ch { display: block; padding: 5px 8px 5px 16px; color: var(--text);
+  border-radius: 8px; cursor: pointer; }
+.nav-ch:hover { background: var(--accent-soft); }
+.nav-ch.active { background: var(--accent); color: #fff; }
+.nav-ch .demo-mark { font-size: 11px; opacity: .75; margin-left: 4px; }
+
+.col-main { display: flex; flex-direction: column; gap: 16px; min-width: 0; max-width: 980px; }
+.crumb { display: inline-block; font-size: 12.5px; background: var(--accent-soft); color: var(--accent);
+  border-radius: 999px; padding: 3px 12px; }
+.ch-title { font-size: 1.3rem; margin: 6px 0 10px; }
+
+.card { background: var(--card); border: 1px solid var(--card-border);
+  border-radius: 14px; box-shadow: var(--shadow); overflow: hidden; }
+.card-head { padding: 10px 16px; font-size: 13px; font-weight: 700;
+  border-bottom: 1px solid var(--card-border); display: flex; gap: 8px; align-items: baseline; }
+.card-head small { font-weight: 400; color: var(--text-dim); }
+.card-body { padding: 12px 18px 14px; font-size: 14px; }
+
+/* 知识点详解(来自知识手册,保留结构) */
+.kbview ul { padding-left: 1.3em; margin: 4px 0; }
+.kbview li { margin: 3px 0; }
+.kbview b { color: var(--accent); }
+[data-theme="dark"] .kbview b { color: #a5b4fc; }
+.sec-h { font-size: 14.5px; font-weight: 700; margin: 16px 0 8px; padding-left: 10px;
+  border-left: 4px solid var(--accent); }
+.sec-h.def { border-color: #2563eb; } .sec-h.formula { border-color: #d97706; }
+.sec-h.method { border-color: #059669; } .sec-h.warn { border-color: var(--danger); }
+.formula-box { background: var(--accent-soft); border-radius: 10px; padding: 10px 14px;
+  margin: 6px 0; font-size: 14px; }
+.warn-box { border: 1px dashed var(--danger); border-radius: 10px; padding: 8px 12px;
+  margin: 6px 0; color: var(--danger); font-size: 13px; }
+table.kt { border-collapse: collapse; margin: 8px 0; font-size: 13px; width: 100%; }
+table.kt th, table.kt td { border: 1px solid var(--card-border); padding: 5px 10px; text-align: left; }
+table.kt th { background: var(--accent-soft); color: var(--accent); }
+
+/* 图形化演示区 */
+.demo-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.chip { border: 1px solid var(--card-border); background: var(--card); color: var(--text-dim);
+  border-radius: 999px; padding: 5px 14px; font-size: 13px; font-weight: 600; }
+.chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+[data-theme="dark"] .chip.active { color: var(--accent-text, #fff); }
+.applet-card { position: relative; background: var(--card); border: 1px solid var(--card-border);
+  border-radius: 14px; box-shadow: var(--shadow); overflow: hidden; }
+.applet-box { width: 100%; min-height: 340px; }
+@media (max-width: 560px) { .applet-box { min-height: 280px; } }
+.applet-center { display: flex; justify-content: center; }
+.loading-overlay { position: absolute; inset: 0; z-index: 10; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 14px; background: var(--overlay-bg);
+  transition: opacity .4s; padding: 20px; text-align: center; }
+.loading-overlay.hidden { opacity: 0; pointer-events: none; }
+.spinner { width: 40px; height: 40px; border-radius: 50%; border: 4px solid var(--card-border);
+  border-top-color: var(--accent); animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading-text { font-size: 13px; color: var(--text-dim); }
+.loading-error { color: var(--danger); font-size: 13px; display: none; }
+
+/* 读数 / 编辑 双面板 */
+.live-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 760px) { .live-strip { grid-template-columns: 1fr; } }
+.live-box { background: var(--card); border: 1px solid var(--card-border);
+  border-radius: 14px; box-shadow: var(--shadow); overflow: hidden; }
+.live-box .box-title { padding: 10px 16px; font-size: 13px; font-weight: 700;
+  border-bottom: 1px solid var(--card-border); display: flex; gap: 8px; align-items: baseline;
+  flex-wrap: wrap; }
+.live-box .box-title small { font-weight: 400; color: var(--text-dim); }
+.live-box .box-body { padding: 10px 16px 12px; font-size: 13.5px; max-height: 240px; overflow: auto; }
+.live-row { padding: 3px 0; border-bottom: 1px dashed var(--card-border);
+  white-space: pre-wrap; word-break: break-word; }
+.live-row:last-child { border-bottom: none; }
+.param-row { display: flex; align-items: center; gap: 8px; padding: 4px 0; }
+.param-row label { flex: 0 0 auto; font-weight: 600; min-width: 2.5em; }
+.param-row input[type="number"] { width: 92px; padding: 5px 8px;
+  border: 1px solid var(--card-border); border-radius: 8px;
+  background: var(--bg); color: var(--text); font-size: 13px; }
+.param-note { color: var(--text-dim); font-size: 12px; padding-top: 6px; }
+.live-empty { color: var(--text-dim); font-size: 13px; }
+
+/* 折叠:题目 / 答案 / 引导问题 */
+details.fold { background: var(--card); border: 1px solid var(--card-border);
+  border-radius: 14px; box-shadow: var(--shadow); overflow: hidden; }
+details.fold summary { padding: 11px 16px; font-size: 13.5px; font-weight: 700;
+  cursor: pointer; list-style: none; display: flex; gap: 8px; align-items: center; }
+details.fold summary::-webkit-details-marker { display: none; }
+details.fold summary::after { content: "▾"; margin-left: auto; color: var(--text-dim); }
+details.fold[open] summary::after { content: "▴"; }
+details.fold .fold-body { padding: 0 16px 14px; font-size: 14px; }
+.problem-text { color: var(--text-dim); white-space: pre-wrap; word-break: break-word; }
+/* 画布上方的常显题目块(与图形分离,不折叠) */
+.problem-above { background: var(--bg-soft, #f8f9fc); border: 1px solid var(--card-border);
+  border-left: 3px solid var(--accent); border-radius: 8px; padding: 10px 14px; margin-bottom: 12px; }
+.problem-above .pa-title { font-size: 13px; font-weight: 700; color: var(--accent); margin-bottom: 6px; }
+.answer-content { white-space: pre-wrap; word-break: break-word; }
+.socratic-q { border-left: 3px solid var(--accent); background: var(--accent-soft);
+  border-radius: 0 10px 10px 0; padding: 10px 12px; margin-bottom: 10px; }
+.socratic-q .q-num { font-size: 12px; font-weight: 700; color: var(--accent); }
+.hint-btn { margin-top: 8px; border: none; background: none; color: var(--accent);
+  font-size: 13px; padding: 0; }
+.hint-text { display: none; margin-top: 6px; font-size: 13px; color: var(--text-dim);
+  border-top: 1px dashed var(--card-border); padding-top: 6px; }
+.next-q-btn { width: 100%; border: 1px dashed var(--accent); background: none;
+  color: var(--accent); border-radius: 10px; padding: 8px; font-size: 13px; font-weight: 600; }
+.socratic-done { text-align: center; font-size: 13px; color: var(--text-dim); padding: 6px 0; }
+.reveal-btn { margin-top: 10px; border: none; border-radius: 999px; background: var(--accent);
+  color: #fff; padding: 8px 22px; font-size: 14px; font-weight: 600; }
+[data-theme="dark"] .reveal-btn { color: var(--accent-text, #fff); }
+.answer-blur { text-align: center; padding: 16px 0 6px; color: var(--text-dim); }
+.diff-line { font-size: 13px; color: var(--text-dim); padding: 4px 0; }
+.diff-line b { color: var(--gold); }
+.footer { text-align: center; font-size: 12px; color: var(--text-dim); padding: 0 20px 24px; }
+.kb-empty { color: var(--text-dim); }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <h1 id="crumb">初中数学 · 全一册</h1>
+  <button class="hdr-btn" id="theme-toggle" aria-label="切换主题">🌙 深色</button>
+</header>
+
+<main class="layout">
+  <nav class="nav-side" id="kb-nav"></nav>
+  <div class="col-main">
+    <span class="crumb" id="crumb2"></span>
+    <div class="ch-title" id="ch-title"></div>
+
+    <div class="card" id="kb-card">
+      <div class="card-head">📖 本章知识点详解 <small>定义 · 定理 · 方法 · 易错</small></div>
+      <div class="card-body"><div id="kb-body" class="kbview"></div></div>
+    </div>
+
+    <div class="card" id="demo-card">
+      <div class="card-head">🎬 图形化演示 <small>拖动图形与滑块,实时验证</small></div>
+      <div class="card-body">
+        <div class="demo-chips" id="demo-chips"></div>
+        <div class="problem-above" id="problem-above">
+          <div class="pa-title">📄 题目 · 动手任务</div>
+          <div class="problem-text" id="problem-above-body"></div>
+        </div>
+        <div class="applet-center">
+          <div class="applet-card" style="width:100%">
+            <div class="applet-box" id="ggb-container"></div>
+            <div class="loading-overlay" id="loading-overlay">
+              <div class="spinner"></div>
+              <div class="loading-text" id="loading-text">正在加载 GeoGebra 引擎…</div>
+              <div class="loading-error" id="loading-error" style="display:none">
+                ⚠️ 引擎加载失败,请检查网络后刷新(需联网)。
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="live-strip" style="margin-top:14px">
+          <div class="live-box">
+            <div class="box-title">📊 实时读数 <small>随拖动实时更新</small></div>
+            <div class="box-body" id="live-read"><div class="live-empty">…</div></div>
+          </div>
+          <div class="live-box">
+            <div class="box-title">✏️ 数字编辑 <small>改参数,应对任何题目</small></div>
+            <div class="box-body" id="param-edit"><div class="live-empty">…</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <details class="fold" id="fold-socratic" style="margin-top:12px">
+      <summary>💡 想一想 · 引导式提问</summary>
+      <div class="fold-body"><div id="socratic-slot"></div></div>
+    </details>
+
+    <details class="fold" id="fold-answer" style="margin-top:12px">
+      <summary>✅ 答案</summary>
+      <div class="fold-body"><div id="answer-slot"></div></div>
+    </details>
+
+    <div class="diff-line" id="diff-line" style="margin-top:12px"></div>
+  </div>
+</main>
+
+<footer class="footer">由 math-graph 生成 · GeoGebra 引擎 © International GeoGebra Institute</footer>
+
+<script>
+/* ═════════ 数据(由 build_unified.py 注入) ═════════ */
+const CHAPTERS = __CHAPTERS_JSON__;
+
+/* ═════════ 主题 ═════════ */
+(function () {
+  const saved = localStorage.getItem('mptg-theme');
+  if (saved) document.documentElement.dataset.theme = saved;
+  const btn = document.getElementById('theme-toggle');
+  function upd() { btn.textContent = document.documentElement.dataset.theme === 'dark' ? '☀️ 浅色' : '🌙 深色'; }
+  btn.addEventListener('click', () => {
+    document.documentElement.dataset.theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    localStorage.setItem('mptg-theme', document.documentElement.dataset.theme);
+    upd();
+  });
+  upd();
+})();
+
+function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function nl2br(s) { return esc(s).replace(/\n/g, '<br>'); }
+function starsHtml(n) { let h = ''; for (let i = 1; i <= 5; i++) h += i <= n ? '★' : '<span style="opacity:.25">★</span>'; return h; }
+function starsFrac(n) {
+  const v = Math.max(0, Math.min(5, n));
+  return '<span style="position:relative;display:inline-block;color:var(--gold);letter-spacing:2px">' +
+    '<span style="opacity:.25">★★★★★</span><span style="position:absolute;left:0;top:0;overflow:hidden;width:' +
+    (v / 5 * 100).toFixed(1) + '%;white-space:nowrap;letter-spacing:2px">★★★★★</span></span>';
+}
+
+/* ═════════ 目录导航 ═════════ */
+const kbNav = document.getElementById('kb-nav');
+function renderNav() {
+  kbNav.innerHTML = CHAPTERS.map((c, i) => {
+    const gradeItem = {};
+    return { g: c.grade, i: i, v: c.vol, name: c.name, demos: c.demos };
+  }).reduce(function (acc, x) {
+    let g = acc.find(y => y.g === x.g);
+    if (!g) { g = { g: x.g, items: [] }; acc.push(g); }
+    g.items.push(x);
+    return acc;
+  }, []).map(g =>
+    '<details class="nav-grade" open><summary>' + esc(g.g) + '</summary>' +
+    g.items.map(x =>
+      '<span class="nav-ch" data-i="' + x.i + '">' + esc(x.name) +
+      (x.demos.length ? '<span class="demo-mark">🎬' + x.demos.length + '</span>' : '') + '</span>'
+    ).join('') +
+    '</details>').join('');
+  kbNav.querySelectorAll('.nav-ch').forEach(a => a.addEventListener('click', () => showCh(parseInt(a.dataset.i, 10))));
+}
+
+/* ═════════ 章节内容 ═════════ */
+let curDemoIdx = 0;
+
+function showCh(i) {
+  try { history.replaceState(null, '', '#' + (i + 1)); } catch (e) {}
+  const c = CHAPTERS[i];
+  document.getElementById('crumb').textContent = '初中数学 · ' + c.grade + ' · ' + c.vol;
+  document.getElementById('crumb2').textContent = c.grade + ' · ' + c.vol;
+  document.getElementById('ch-title').textContent = c.name;
+  document.getElementById('kb-body').innerHTML = c.kbhtml || '<span class="kb-empty">本章内容整理中…</span>';
+
+  const demoCard = document.getElementById('demo-card');
+  const probAbove = document.getElementById('problem-above');
+  const socrFold = document.getElementById('fold-socratic');
+  const ansFold = document.getElementById('fold-answer');
+  const diffLine = document.getElementById('diff-line');
+
+  if (!c.demos.length) {   /* 纯知识章 */
+    demoCard.style.display = 'none';
+    probAbove.style.display = 'none';
+    socrFold.style.display = 'none';
+    ansFold.style.display = 'none';
+    diffLine.textContent = '📖 本章为纯知识章节:请结合左侧上一章 / 下一章的演示理解概念。';
+    kbNav.querySelectorAll('.nav-ch').forEach(a => a.classList.toggle('active', parseInt(a.dataset.i, 10) === i));
+    return;
+  }
+  demoCard.style.display = '';
+  probAbove.style.display = '';
+  socrFold.style.display = '';
+  ansFold.style.display = '';
+  renderDemoChips(c);
+  selectDemo(i, 0);
+  kbNav.querySelectorAll('.nav-ch').forEach(a => a.classList.toggle('active', parseInt(a.dataset.i, 10) === i));
+}
+
+function renderDemoChips(c) {
+  const chips = document.getElementById('demo-chips');
+  chips.innerHTML = c.demos.map((d, k) =>
+    '<button class="chip' + (k === curDemoIdx ? ' active' : '') + '" data-k="' + k + '">' + esc(d.t) + '</button>'
+  ).join('');
+  chips.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => {
+    selectDemo(CHAPTERS.indexOf(c), parseInt(b.dataset.k, 10));
+  }));
+}
+
+function selectDemo(chI, k) {
+  const c = CHAPTERS[chI];
+  curDemoIdx = k;
+  const d = c.demos[k];
+  renderDemoChips(c);
+  injectApplet(d.b64);
+  document.getElementById('problem-above-body').innerHTML = nl2br(d.problem || '');
+  document.getElementById('diff-line').innerHTML = d.difficulty
+    ? '⭐ 难度评分 — 知识点 ' + starsHtml(d.difficulty.knowledge || 1) +
+      ' · 理解 ' + starsHtml(d.difficulty.comprehension || 1) +
+      ' · 综合 ' + starsHtml(d.difficulty.synthesis || 1) : '';
+  initSocratic(d.socratic || []);
+  initAnswer(d.answer || '');
+}
+
+/* ═════════ 引导问题 / 答案 ═════════ */
+function initSocratic(list) {
+  const slot = document.getElementById('socratic-slot');
+  let shown = 0;
+  function renderStep() {
+    let html = '';
+    for (let i = 0; i < shown; i++) {
+      const q = list[i];
+      html += '<div class="socratic-q"><div class="q-num">问题 ' + (i + 1) + ' / ' + list.length + '</div>' +
+        '<div>' + nl2br(q.question) + '</div>';
+      if (q.hint) html += '<button class="hint-btn" data-hint="' + i + '">💭 需要一点提示</button>' +
+        '<div class="hint-text" id="hint-' + i + '">' + nl2br(q.hint) + '</div>';
+      html += '</div>';
+    }
+    html += shown < list.length
+      ? '<button class="next-q-btn" id="next-q">' + (shown === 0 ? '开始思考 →' : '下一问 →') + '</button>'
+      : '<div class="socratic-done">🎉 问题完成,回到图形里验证吧</div>';
+    slot.innerHTML = html;
+    slot.querySelectorAll('.hint-btn').forEach(b => b.addEventListener('click', () => {
+      const t = slot.querySelector('#hint-' + b.dataset.hint);
+      const open = t.style.display === 'block';
+      t.style.display = open ? 'none' : 'block';
+      b.textContent = open ? '💭 需要一点提示' : '🙈 收起提示';
+    }));
+    const next = slot.querySelector('#next-q');
+    if (next) next.addEventListener('click', () => { shown++; renderStep(); });
+  }
+  renderStep();
+}
+
+function initAnswer(ans) {
+  const slot = document.getElementById('answer-slot');
+  if (!ans) { slot.innerHTML = '<div class="answer-blur">略</div>'; return; }
+  slot.innerHTML =
+    '<div class="answer-blur" id="answer-blur">答案已隐藏,先自己试着做一遍 👀<br>' +
+    '<button class="reveal-btn" id="answer-reveal">显示答案</button></div>' +
+    '<div id="answer-body" style="display:none"><div class="answer-content">' + nl2br(ans) + '</div></div>';
+  slot.querySelector('#answer-reveal').addEventListener('click', () => {
+    slot.querySelector('#answer-blur').style.display = 'none';
+    slot.querySelector('#answer-body').style.display = '';
+  });
+}
+
+/* ═════════ GeoGebra 引擎 ═════════ */
+let currentApplet = null;
+let liveTimer = null;
+
+function setLoading(stage) {
+  const ov = document.getElementById('loading-overlay');
+  ov.classList.remove('hidden');
+  document.getElementById('loading-text').textContent = stage;
+  document.getElementById('loading-error').style.display = 'none';
+}
+function hideLoading() { document.getElementById('loading-overlay').classList.add('hidden'); }
+function failLoading() {
+  document.getElementById('loading-error').style.display = 'block';
+}
+
+function ensureEngine(cb, waited) {
+  if (window.__ggbEngineFailed) { failLoading(); return; }
+  if (window.GGBApplet) { cb(); return; }
+  if ((waited || 0) > 30000) { failLoading(); return; }
+  setTimeout(() => ensureEngine(cb, (waited || 0) + 200), 200);
+}
+
+function injectApplet(b64) {
+  setLoading('正在加载 GeoGebra 引擎…');
+  if (liveTimer) { clearInterval(liveTimer); liveTimer = null; }
+  const container = document.getElementById('ggb-container');
+  container.innerHTML = '';
+  ensureEngine(() => {
+    setLoading('正在载入图形…');
+    const w = Math.max(280, container.clientWidth || 640);
+    const h = Math.max(320, Math.min(520, Math.round(w * 0.55)));
+    const params = {
+      appName: 'classic', ggbBase64: b64,
+      width: w, height: h,
+      showToolBar: false, showAlgebraInput: false, showMenuBar: false,
+      showResetIcon: true, enableRightClick: false, borderColor: 'transparent',
+      appletOnLoad: function (api) {
+        hideLoading();
+        window.__ggbAPI = api;
+        initLivePanels(api);
+      }
+    };
+    currentApplet = new GGBApplet(params, true);
+    currentApplet.inject('ggb-container');
+    setTimeout(() => {
+      const ov = document.getElementById('loading-overlay');
+      if (!ov.classList.contains('hidden')) hideLoading();
+    }, 30000);
+  });
+}
+
+/* ═════════ 实时读数 + 数字编辑 ═════════ */
+function initLivePanels(api) {
+  if (liveTimer) { clearInterval(liveTimer); liveTimer = null; }
+  const readBox = document.getElementById('live-read');
+  const editBox = document.getElementById('param-edit');
+  if (!readBox || !editBox) return;
+  let built = false;
+  let namesCache = [];
+
+  function classify() {
+    const texts = [], nums = [], pts = [];
+    let names = [];
+    try { names = api.getAllObjectNames() || []; } catch (e) { names = []; }
+    names.forEach(n => {
+      let t = '';
+      try { t = api.getObjectType(n); } catch (e) { return; }
+      let vis = true;
+      try { vis = api.getVisible(n); } catch (e) { vis = true; }
+      if (t === 'text') {
+        let sv = '';
+        try { sv = api.getValueString(n) || ''; } catch (e) {}
+        if (sv.length > 4) texts.push(n);
+      } else if (t === 'numeric' || t === 'angle') {
+        if (vis) nums.push(n);
+      } else if (t === 'point') {
+        if (!vis) return;
+        let moveable = true, isFixed = false;
+        try { moveable = api.isMoveable ? !!api.isMoveable(n) : true; } catch (e) { moveable = true; }
+        try { isFixed = (api.getXML(n) || '').indexOf('fixed') >= 0; } catch (e) {}
+        pts.push({ name: n, editable: moveable || isFixed });
+      }
+    });
+    return { texts: texts, nums: nums, pts: pts };
+  }
+
+  function pointCoords(name) {
+    let s = '';
+    try { s = api.getValueString(name) || ''; } catch (e) {}
+    const m = s.match(/\((\s*-?[\d.]+)[,\s]+(-?[\d.]+)\s*\)/);
+    return m ? { x: parseFloat(m[1]), y: parseFloat(m[2]) } : { x: 0, y: 0 };
+  }
+
+  function applyEdit(input) {
+    const name = input.dataset.obj;
+    const kind = input.dataset.kind;
+    const v = parseFloat(input.value);
+    if (!isFinite(v)) return;
+    try {
+      if (kind === 'num') api.setValue(name, v);
+      else {
+        const cur = pointCoords(name);
+        const x = kind === 'px' ? v : cur.x;
+        const y = kind === 'py' ? v : cur.y;
+        api.evalCommand('SetValue(' + name + ',(' + x + ',' + y + '))');
+      }
+    } catch (e) {}
+  }
+
+  function buildPanels() {
+    const c = classify();
+    namesCache = c;
+    if (!built) {
+      if (!c.texts.length && !c.nums.length && !c.pts.length) {
+        readBox.innerHTML = '<div class="live-empty">此演示没有动态读数。</div>';
+      } else {
+        readBox.innerHTML = c.texts.concat(c.nums, c.pts.map(p => p.name)).map(() => '<div class="live-row"></div>').join('');
+      }
+      const editableNums = c.nums, editablePts = c.pts.filter(p => p.editable);
+      if (!editableNums.length && !editablePts.length) {
+        editBox.innerHTML = '<div class="live-empty">此演示没有可编辑参数(拖动图形即可探索)。</div>';
+      } else {
+        let html = '';
+        editableNums.forEach(n => {
+          let step = 0.1, min = null, max = null;
+          try {
+            const xml = api.getXML(n) || '';
+            const sm = xml.match(/<slider[^>]*min="(-?[\d.]+)"[^>]*max="(-?[\d.]+)"/);
+            const st = xml.match(/step="(-?[\d.]+)"/);
+            if (sm) { min = parseFloat(sm[1]); max = parseFloat(sm[2]); }
+            if (st) step = parseFloat(st[1]);
+          } catch (e) {}
+          html += '<div class="param-row"><label>' + esc(n) + '</label>' +
+            '<input type="number" data-obj="' + esc(n) + '" data-kind="num" step="' + step + '"' +
+            (min != null ? ' min="' + min + '"' : '') + (max != null ? ' max="' + max + '"' : '') + '></div>';
+        });
+        editablePts.forEach(p => {
+          html += '<div class="param-row"><label>' + esc(p.name) + '</label>' +
+            '<input type="number" data-obj="' + esc(p.name) + '" data-kind="px" step="0.1" placeholder="x">' +
+            '<input type="number" data-obj="' + esc(p.name) + '" data-kind="py" step="0.1" placeholder="y"></div>';
+        });
+        html += '<div class="param-note">数字改动立即作用于图形;固定点(如定点 A、B)也可改坐标,把演示改成任何你要的题目。</div>';
+        editBox.innerHTML = html;
+        editBox.querySelectorAll('input').forEach(inp => {
+          inp.addEventListener('input', () => applyEdit(inp));
+          inp.addEventListener('change', () => applyEdit(inp));
+        });
+      }
+      built = true;
+    }
+    /* 刷新读数 */
+    const rows = readBox.querySelectorAll('.live-row');
+    c.texts.concat(c.nums, c.pts.map(p => p.name)).forEach((n, i) => {
+      if (!rows[i]) return;
+      let s = '';
+      try { s = api.getValueString(n) || ''; } catch (e) {}
+      if (s !== rows[i].textContent) rows[i].textContent = s;
+    });
+    /* 同步输入框 */
+    c.nums.forEach(n => {
+      const inp = editBox.querySelector('input[data-obj="' + n + '"][data-kind="num"]');
+      if (!inp || document.activeElement === inp) return;
+      let v = null;
+      try { v = api.getValue(n); } catch (e) {}
+      if (isFinite(v) && Math.abs(parseFloat(inp.value) - v) > 1e-9) inp.value = Math.round(v * 100) / 100;
+    });
+    c.pts.filter(p => p.editable).forEach(p => {
+      const c0 = pointCoords(p.name);
+      ['px', 'py'].forEach(kind => {
+        const inp = editBox.querySelector('input[data-obj="' + p.name + '"][data-kind="' + kind + '"]');
+        if (!inp || document.activeElement === inp) return;
+        const val = kind === 'px' ? c0.x : c0.y;
+        if (isFinite(val) && Math.abs(parseFloat(inp.value) - val) > 1e-9) inp.value = Math.round(val * 100) / 100;
+      });
+    });
+  }
+
+  buildPanels();
+  liveTimer = setInterval(buildPanels, 400);
+}
+
+/* ═════════ 启动 ═════════ */
+/* 支持 全一册.html#N 直达第 N 章 */
+(function initFromHash() {
+  const hm = (location.hash || '').match(/^#(\d+)$/);
+  if (hm) {
+    const n = parseInt(hm[1], 10);
+    if (n >= 1 && n <= CHAPTERS.length) { window.__initCh = n - 1; }
+  }
+})();
+renderNav();
+const __startCh = typeof window.__initCh === 'number' ? window.__initCh : 0;
+showCh(__startCh);
+try { history.replaceState(null, '', '#' + (__startCh + 1)); } catch (e) {}
+</script>
+</body>
+</html>
