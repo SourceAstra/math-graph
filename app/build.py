@@ -131,17 +131,28 @@ assert len(chapters) == 31, f'expected 31 chapters, got {len(chapters)}'
 for i, ds in EXTRA.items():
     chapters[i]['demos'].extend(ds)
 
+sections_data = json.loads((here / 'sections_data.json').read_text(encoding='utf8'))
+for i, c in enumerate(chapters):
+    secs = sections_data.get(str(i), [])
+    assert secs, f'missing sections for chapter {i}'
+    for s in secs:
+        for dk in s.get('demo_ks', []):
+            assert 0 <= dk < len(c['demos']), f'bad demo_k {dk} in chapter {i} section {s["id"]}'
+    c['sections'] = secs
+
 total_demos = sum(len(c['demos']) for c in chapters)
+total_sections = sum(len(c['sections']) for c in chapters)
 assert all(c['demos'] for c in chapters), 'every chapter must have >= 1 demo'
 assert total_demos == 50, f'expected 50 demos, got {total_demos}'
 
-data = 'const CHAPTERS = ' + json.dumps(chapters, ensure_ascii=False).replace('</', '<\\/') + ';'
+kg_base = json.loads((here / 'kg_base.json').read_text(encoding='utf8'))
+data = 'const CHAPTERS = ' + json.dumps(chapters, ensure_ascii=False).replace('</', '<\\/') + ';\nconst KG_BASE = ' + json.dumps(kg_base, ensure_ascii=False).replace('</', '<\\/') + ';\nwindow.CHAPTERS = CHAPTERS; window.KG_BASE = KG_BASE;'
 prompt = 'const LLM_PROMPT = ' + json.dumps((here / 'SCENE_SPEC.md').read_text(encoding='utf8'), ensure_ascii=False).replace('</', '<\\/') + ';'
-js = '\n'.join((here / f).read_text(encoding='utf8') for f in ('native.js', 'scene.js', 'scenes.js', 'llm.js'))
+js = '\n'.join((here / f).read_text(encoding='utf8') for f in ('native.js', 'scene.js', 'scenes.js', 'store.js', 'llm.js', 'kg.js'))
 out = (here / 'shell.html').read_text(encoding='utf8')
 out = out.replace('/*__DATA__*/', data).replace('/*__PROMPT__*/', prompt).replace('/*__NATIVE__*/', js)
 for marker in ('/*__DATA__*/', '/*__PROMPT__*/', '/*__NATIVE__*/'):
     assert marker not in out, f'unreplaced marker {marker}'
 dst = here / 'index.html'
 dst.write_text(out, encoding='utf8')
-print('written', dst, len(out) // 1024, 'KB,', len(chapters), 'chapters,', total_demos, 'demos')
+print('written', dst, len(out) // 1024, 'KB,', len(chapters), 'chapters,', total_sections, 'sections,', total_demos, 'demos')

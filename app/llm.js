@@ -3,25 +3,22 @@
 const POOL_KEY = 'mv2-model-pool';
 
 const PROVIDER_PRESETS = [
-  { id: 'bigmodel_anthropic', name: '智谱 GLM (Anthropic)', provider: 'bigmodel', protocol: 'anthropic', base_url: 'https://open.bigmodel.cn/api/anthropic' },
-  { id: 'bigmodel_openai', name: '智谱 GLM (OpenAI)', provider: 'bigmodel_oai', protocol: 'openai', base_url: 'https://open.bigmodel.cn/api/paas/v4' },
-  { id: 'deepseek', name: 'DeepSeek', provider: 'deepseek', protocol: 'openai', base_url: 'https://api.deepseek.com/v1' },
-  { id: 'openai', name: 'OpenAI', provider: 'openai', protocol: 'openai', base_url: 'https://api.openai.com/v1' },
-  { id: 'anthropic', name: 'Anthropic Claude', provider: 'anthropic', protocol: 'anthropic', base_url: 'https://api.anthropic.com' },
-  { id: 'gemini', name: 'Google Gemini (OpenAI 兼容)', provider: 'gemini', protocol: 'openai', base_url: 'https://generativelanguage.googleapis.com/v1beta/openai' },
-  { id: 'qwen', name: '通义千问 DashScope', provider: 'qwen', protocol: 'openai', base_url: 'https://dashscope.aliyuncs.com/compatible-mode/v1' },
-  { id: 'qwen_coding', name: '通义百炼 Coding Plan', provider: 'qwen_coding', protocol: 'anthropic', base_url: 'https://coding.dashscope.aliyuncs.com/apps/anthropic' },
-  { id: 'kimi', name: 'Moonshot Kimi', provider: 'kimi', protocol: 'openai', base_url: 'https://api.moonshot.cn/v1' },
-  { id: 'kimi_coding', name: 'Kimi For Coding', provider: 'kimi_coding', protocol: 'anthropic', base_url: 'https://api.kimi.com/coding/v1' },
-  { id: 'ark', name: '火山方舟 Ark', provider: 'ark', protocol: 'openai', base_url: 'https://ark.cn-beijing.volces.com/api/v3' },
-  { id: 'ark_coding', name: '火山方舟 Coding Plan', provider: 'ark_coding', protocol: 'openai', base_url: 'https://ark.cn-beijing.volces.com/api/coding/v3' },
-  { id: 'minimax', name: 'MiniMax (Anthropic)', provider: 'minimax', protocol: 'anthropic', base_url: 'https://api.minimaxi.com/anthropic' },
-  { id: 'qianfan', name: '百度千帆 Qianfan', provider: 'qianfan', protocol: 'openai', base_url: 'https://qianfan.baidubce.com/v2' },
-  { id: 'qianfan_coding', name: '百度千帆 Coding Plan', provider: 'qianfan_coding', protocol: 'anthropic', base_url: 'https://qianfan.baidubce.com/anthropic/coding' },
-  { id: 'siliconflow', name: 'SiliconFlow 硅基流动', provider: 'siliconflow', protocol: 'openai', base_url: 'https://api.siliconflow.cn/v1' },
-  { id: 'sensenova_token', name: '商汤日日新 Token Plan', provider: 'sensenova_token', protocol: 'openai', base_url: 'https://token.sensenova.cn/v1', default_model_id: 'sensenova-6.8-flash-lite', offer_label: '公测免费额度', offer_url: 'https://www.sensenova.cn/token-plan' },
-  { id: 'openrouter', name: 'OpenRouter', provider: 'openrouter', protocol: 'openai', base_url: 'https://openrouter.ai/api/v1' },
-  { id: 'ollama', name: 'Ollama 本地', provider: 'ollama', protocol: 'ollama', base_url: 'http://127.0.0.1:11434' },
+  { id: 'bigmodel_openai', name: '智谱 GLM (推荐 · 支持识图)', provider: 'bigmodel_oai', protocol: 'openai', base_url: 'https://open.bigmodel.cn/api/paas/v4', default_model_id: 'glm-4v-flash', fallback_models: ['glm-4v-flash', 'glm-4v-plus', 'glm-4.6v', 'glm-4.5v'] },
+  { id: 'qwen', name: '通义千问 DashScope (推荐 · Qwen-VL 识图)', provider: 'qwen', protocol: 'openai', base_url: 'https://dashscope.aliyuncs.com/compatible-mode/v1', default_model_id: 'qwen-vl-max', fallback_models: ['qwen-vl-max', 'qwen-vl-plus', 'qwen2.5-vl-72b-instruct'] },
+  { id: 'gemini', name: 'Google Gemini (支持识图)', provider: 'gemini', protocol: 'openai', base_url: 'https://generativelanguage.googleapis.com/v1beta/openai', default_model_id: 'gemini-2.5-flash', fallback_models: ['gemini-2.5-flash', 'gemini-2.5-pro'] },
+  { id: 'openai', name: 'OpenAI (GPT-4o 识图)', provider: 'openai', protocol: 'openai', base_url: 'https://api.openai.com/v1', default_model_id: 'gpt-4o-mini', fallback_models: ['gpt-4o-mini', 'gpt-4o'] },
+  { id: 'anthropic', name: 'Anthropic Claude (支持识图)', provider: 'anthropic', protocol: 'anthropic', base_url: 'https://api.anthropic.com', default_model_id: 'claude-sonnet-4-20250514', fallback_models: ['claude-sonnet-4-20250514', 'claude-3-7-sonnet-20250219', 'claude-3-5-sonnet-20241022'] },
+  { id: 'siliconflow', name: 'SiliconFlow 硅基流动 (支持 Qwen-VL 识图)', provider: 'siliconflow', protocol: 'openai', base_url: 'https://api.siliconflow.cn/v1', default_model_id: 'Qwen/Qwen2.5-VL-72B-Instruct', fallback_models: ['Qwen/Qwen2.5-VL-72B-Instruct', 'Qwen/Qwen2.5-VL-32B-Instruct'] },
+  { id: 'openrouter', name: 'OpenRouter (多模态聚合)', provider: 'openrouter', protocol: 'openai', base_url: 'https://openrouter.ai/api/v1', default_model_id: 'google/gemini-2.5-flash', fallback_models: ['google/gemini-2.5-flash', 'openai/gpt-4o-mini'] },
+  { id: 'ark', name: '火山方舟 Ark (选 vision 模型支持识图)', provider: 'ark', protocol: 'openai', base_url: 'https://ark.cn-beijing.volces.com/api/v3', fallback_models: ['doubao-1-5-vision-pro-32k', 'doubao-seed-1-6'] },
+  { id: 'kimi', name: 'Moonshot Kimi (需 vision 模型识图)', provider: 'kimi', protocol: 'openai', base_url: 'https://api.moonshot.cn/v1', default_model_id: 'moonshot-v1-8k-vision-preview', fallback_models: ['moonshot-v1-8k-vision-preview', 'moonshot-v1-32k-vision-preview'] },
+  { id: 'ollama', name: 'Ollama 本地 (需 qwen2.5vl / llava 等视觉模型)', provider: 'ollama', protocol: 'ollama', base_url: 'http://127.0.0.1:11434' },
+  { id: 'bigmodel_anthropic', name: '智谱 GLM Coding (Anthropic · 部分仅编码不支持识图)', provider: 'bigmodel', protocol: 'anthropic', base_url: 'https://open.bigmodel.cn/api/anthropic', discover_url: 'https://open.bigmodel.cn/api/paas/v4', discover_protocol: 'openai', default_model_id: 'glm-4.6v', fallback_models: ['glm-4.6v', 'glm-4.5v', 'glm-4.7'] },
+  { id: 'deepseek', name: 'DeepSeek (官方接口仅文本 · 不支持识图)', provider: 'deepseek', protocol: 'openai', base_url: 'https://api.deepseek.com/v1', default_model_id: 'deepseek-chat', fallback_models: ['deepseek-chat', 'deepseek-reasoner'] },
+  { id: 'qwen_coding', name: '通义百炼 Coding Plan (通常仅文本)', provider: 'qwen_coding', protocol: 'anthropic', base_url: 'https://coding.dashscope.aliyuncs.com/apps/anthropic', discover_url: 'https://dashscope.aliyuncs.com/compatible-mode/v1', discover_protocol: 'openai', default_model_id: 'qwen-vl-max', fallback_models: ['qwen-vl-max', 'qwen3-coder-plus'] },
+  { id: 'qianfan', name: '百度千帆 Qianfan (需 vl 模型)', provider: 'qianfan', protocol: 'openai', base_url: 'https://qianfan.baidubce.com/v2', default_model_id: 'qwen2.5-vl-72b-instruct', fallback_models: ['qwen2.5-vl-72b-instruct', 'ernie-4.5-turbo-vl-32k'] },
+  { id: 'sensenova_token', name: '商汤日日新 Token Plan', provider: 'sensenova_token', protocol: 'openai', base_url: 'https://token.sensenova.cn/v1', default_model_id: 'sensenova-6.8-flash-lite', fallback_models: ['sensenova-6.8-flash-lite'], offer_label: '公测免费额度', offer_url: 'https://www.sensenova.cn/token-plan' },
+  { id: 'minimax', name: 'MiniMax (Anthropic)', provider: 'minimax', protocol: 'anthropic', base_url: 'https://api.minimaxi.com/anthropic', default_model_id: 'MiniMax-M2', fallback_models: ['MiniMax-M2'] },
   { id: 'custom', name: '自定义兼容网关', provider: 'custom', protocol: 'openai', base_url: '' },
 ];
 
@@ -61,28 +58,75 @@ function savePool(pool) {
 }
 
 function getActiveModel(pool) {
-  const p = pool || (window.Store ? Store.getPoolSync() : loadPool()), enabled = (p.models || []).filter(m => m.enabled !== false);
+  const p = pool || (window.Store ? Store.getPoolSync() : loadPool());
+  const enabled = (p.models || []).filter(m => m.enabled !== false && m.vision_ok === true);
   return enabled.find(m => m.uid === p.active_uid) || enabled[0] || null;
 }
 
+function getConfiguredModel(pool) {
+  const p = pool || (window.Store ? Store.getPoolSync() : loadPool());
+  return (p.models || []).find(m => m.uid === p.active_uid) || (p.models || [])[0] || null;
+}
+
+function isLikelyVisionModel(id) {
+  const s = String(id || '').toLowerCase();
+  if (!s || /embed|rerank|whisper|tts|speech|audio|cogview|moderation|dall-e|coder|deepseek-chat|deepseek-reasoner/.test(s)) return false;
+  return /(^|[-_/])(vl|4v|vision|omni|llava|minicpm-v)|glm-4(\.\d+)?v|qwen.*vl|gemini|gpt-4o|gpt-4\.1|gpt-5|claude-3|claude-(sonnet|opus|haiku)-4|doubao.*(vision|seed-1\.[68])|sensenova/.test(s);
+}
+
+function findPresetByUrl(baseUrl, explicitId) {
+  if (explicitId) {
+    const p = PROVIDER_PRESETS.find(x => x.id === explicitId);
+    if (p) return p;
+  }
+  const u = normalizeBaseUrl(baseUrl).toLowerCase();
+  if (!u) return null;
+  return PROVIDER_PRESETS.find(p => p.base_url && normalizeBaseUrl(p.base_url).toLowerCase() === u) || null;
+}
+
+function setSingleModel(pool, conn, modelId, extra) {
+  const url = normalizeBaseUrl(conn.base_url), proto = detectProtocol(url, conn.protocol), mid = String(modelId || '').trim();
+  if (!mid) return savePool({ active_uid: '', models: [] });
+  const prev = getActiveModel(pool) || (pool && pool.models && pool.models[0]) || null;
+  const keepPrice = prev && prev.model_id === mid && normalizeBaseUrl(prev.base_url) === url;
+  const entry = Object.assign({
+    uid: (prev && prev.uid) || uid(),
+    label: mid,
+    model_id: mid,
+    provider: conn.provider || proto,
+    protocol: proto,
+    base_url: url,
+    api_key: conn.api_key != null ? conn.api_key : (prev && prev.api_key) || '',
+    max_output_tokens: (prev && prev.max_output_tokens) || 4096,
+    timeout_seconds: (prev && prev.timeout_seconds) || 90,
+    enabled: extra && extra.enabled != null ? !!extra.enabled : true,
+    vision_ok: extra && extra.vision_ok != null ? !!extra.vision_ok : false,
+    price_in: keepPrice ? prev.price_in : null,
+    price_out: keepPrice ? prev.price_out : null,
+  }, extra || {});
+  return savePool({ active_uid: entry.uid, models: [entry] });
+}
+
+function pickRecommendedModel(models, preferId) {
+  const list = (models || []).filter(Boolean);
+  if (!list.length) return '';
+  if (preferId && list.includes(preferId) && isLikelyVisionModel(preferId)) return preferId;
+  const visionList = list.filter(isLikelyVisionModel);
+  const badRe = /embed|rerank|whisper|tts|speech|audio|cogview|moderation|dall-e/i;
+  const chatList = list.filter(id => !badRe.test(id));
+  const pool = visionList.length ? visionList : (chatList.length ? chatList : list);
+  const prefs = ['glm-4v-flash', 'glm-4.5v', 'glm-4.6v', 'glm-4v-plus', 'qwen-vl-max', 'qwen-vl-plus', 'qwen2.5-vl', 'gemini-2.5-flash', 'gpt-4o-mini', 'gpt-4o', 'claude-sonnet-4', 'vl', 'vision'];
+  for (const pat of prefs) {
+    const hit = pool.find(id => id.toLowerCase().includes(pat));
+    if (hit) return hit;
+  }
+  return (preferId && list.includes(preferId)) ? preferId : pool[0];
+}
+
 function importModels(pool, conn, ids) {
-  const url = normalizeBaseUrl(conn.base_url), proto = detectProtocol(url, conn.protocol), models = pool.models.slice();
-  let firstUid = '';
-  (ids || []).forEach(id => {
-    const mid = String(id || '').trim(); if (!mid) return;
-    const ex = models.find(m => normalizeBaseUrl(m.base_url) === url && m.protocol === proto && m.model_id === mid);
-    if (ex) {
-      ex.enabled = true; if (conn.api_key) ex.api_key = conn.api_key;
-      if (!firstUid) firstUid = ex.uid;
-    } else {
-      const entry = {
-        uid: uid(), label: mid, model_id: mid, provider: conn.provider || proto, protocol: proto,
-        base_url: url, api_key: conn.api_key || '', max_output_tokens: 4096, timeout_seconds: 90, enabled: true,
-      };
-      models.push(entry); if (!firstUid) firstUid = entry.uid;
-    }
-  });
-  return { pool: savePool({ active_uid: pool.active_uid || firstUid, models }), firstUid };
+  const mid = (ids || []).map(x => String(x || '').trim()).find(Boolean) || '';
+  const next = mid ? setSingleModel(pool, conn, mid) : pool;
+  return { pool: next, firstUid: next.active_uid || '' };
 }
 
 function parseUrl(raw) {
@@ -135,39 +179,69 @@ async function fetchJson(url, opts, timeoutSec, extSignal) {
   }
 }
 
-async function discoverModels({ base_url, protocol, api_key, keyword, signal }) {
+async function discoverModels({ base_url, protocol, api_key, keyword, discover_url, discover_protocol, fallback_models, signal }) {
   const url = normalizeBaseUrl(base_url), parsed = parseUrl(url);
   if (!parsed) return { ok: false, models: [], error: '请填写合法的 HTTP(S) 服务地址 (Base URL)' };
-  const proto = detectProtocol(url, protocol), hasPath = Boolean(parsed.pathname.replace(/\//g, ''));
-  const paths = proto === 'ollama' ? ['/api/tags', '/v1/models', '/models']
-    : url.endsWith('/v1') ? ['/models'] : !hasPath ? ['/v1/models', '/models'] : ['/models', '/v1/models'];
-  const headers = {};
-  if (api_key) {
-    if (proto === 'anthropic') { headers['x-api-key'] = api_key; headers['anthropic-version'] = '2023-06-01'; headers['anthropic-dangerous-direct-browser-access'] = 'true'; }
-    else headers['Authorization'] = 'Bearer ' + api_key;
-  }
+  const proto = detectProtocol(url, protocol);
+  if (proto !== 'ollama' && !String(api_key || '').trim()) return { ok: false, models: [], protocol: proto, error: '请先输入 API Key' };
+
+  const preset = findPresetByUrl(url);
+  const dUrl = normalizeBaseUrl(discover_url || (preset && preset.discover_url) || '');
+  const dProto = discover_protocol || (preset && preset.discover_protocol) || '';
+  const fb = Array.isArray(fallback_models) && fallback_models.length ? fallback_models : ((preset && preset.fallback_models) || []);
+  const targets = [];
+  if (dUrl) targets.push({ url: dUrl, proto: detectProtocol(dUrl, dProto) });
+  targets.push({ url, proto });
+
   const kw = String(keyword || '').trim().toLowerCase();
-  let lastErr = '';
-  for (const suffix of paths) {
-    try {
-      const r = await fetchJson(url + suffix, { method: 'GET', headers }, 20, signal);
-      if (!r.ok) { lastErr = 'HTTP ' + r.status + '：' + extractErr(r.data, r.status); if (r.status === 401 || r.status === 403) break; continue; }
-      const d = r.data || {}, rawList = Array.isArray(d.data) ? d.data : Array.isArray(d.models) ? d.models : [];
-      const ids = [];
-      rawList.forEach(item => {
-        const id = typeof item === 'string' ? item : (item && (item.id || item.name || item.model));
-        if (id && ids.indexOf(id) < 0 && (!kw || id.toLowerCase().includes(kw))) ids.push(id);
-      });
-      if (ids.length || Array.isArray(d.data) || Array.isArray(d.models)) {
-        const L = window.AppLog; if (L) L.push('ok', '模型探测', url + suffix + ' → ' + ids.length + ' 个模型');
-        return { ok: true, models: ids, protocol: proto };
-      }
-    } catch (err) {
-      if (err && err.name === 'AbortError') return { ok: false, models: [], error: '已取消探测' };
-      lastErr = fetchErrorMsg(err, url);
+  let lastErr = '', authErr = '';
+  for (const t of targets) {
+    const tp = parseUrl(t.url); if (!tp) continue;
+    const hasPath = Boolean(tp.pathname.replace(/\//g, ''));
+    const paths = t.proto === 'ollama' ? ['/api/tags', '/v1/models', '/models']
+      : (t.url.endsWith('/v1') || t.url.endsWith('/v4')) ? ['/models'] : !hasPath ? ['/v1/models', '/models'] : ['/models', '/v1/models'];
+    const headers = {};
+    if (api_key) {
+      if (t.proto === 'anthropic') { headers['x-api-key'] = api_key; headers['anthropic-version'] = '2023-06-01'; headers['anthropic-dangerous-direct-browser-access'] = 'true'; }
+      else headers['Authorization'] = 'Bearer ' + api_key;
     }
+    for (const suffix of paths) {
+      try {
+        const r = await fetchJson(t.url + suffix, { method: 'GET', headers }, 12, signal);
+        if (!r.ok) {
+          lastErr = 'HTTP ' + r.status + '：' + extractErr(r.data, r.status);
+          if (r.status === 401 || r.status === 403) { authErr = 'API Key 鉴权失败（' + lastErr + '）'; break; }
+          continue;
+        }
+        const d = r.data || {}, rawList = Array.isArray(d.data) ? d.data : Array.isArray(d.models) ? d.models : null;
+        if (!rawList) continue;
+        const allIds = [], ids = [];
+        rawList.forEach(item => {
+          const id = typeof item === 'string' ? item : (item && (item.id || item.name || item.model));
+          if (id && allIds.indexOf(id) < 0) {
+            allIds.push(id);
+            if (!kw || id.toLowerCase().includes(kw)) ids.push(id);
+          }
+        });
+        if (ids.length) {
+          const L = window.AppLog; if (L) L.push('ok', '模型探测', t.url + suffix + ' → ' + ids.length + ' 个模型');
+          return { ok: true, models: ids, protocol: proto, source: 'remote' };
+        }
+        if (allIds.length && kw) return { ok: false, models: [], protocol: proto, error: '远端返回了 ' + allIds.length + ' 个模型，但没有匹配「' + kw + '」的项' };
+      } catch (err) {
+        if (err && err.name === 'AbortError') return { ok: false, models: [], error: '已取消探测' };
+        lastErr = fetchErrorMsg(err, t.url);
+      }
+    }
+    if (authErr) break;
   }
-  return { ok: false, models: [], protocol: proto, error: lastErr || '端点未返回模型列表（部分网关关闭了 /models，可直接在下方手动添加模型 ID）' };
+  if (authErr) return { ok: false, models: [], protocol: proto, error: authErr };
+  if (fb.length) {
+    const filtered = fb.filter(id => !kw || id.toLowerCase().includes(kw));
+    const list = filtered.length ? filtered : fb;
+    return { ok: true, models: list, protocol: proto, source: 'preset_fallback', note: '该接口未提供在线列表，已加载官方常用模型（如 Key 有效即可直接使用）' };
+  }
+  return { ok: false, models: [], protocol: proto, error: lastErr || '端点未返回模型列表，请检查服务地址或 API Key' };
 }
 
 function buildParts(content, proto) {
@@ -253,24 +327,55 @@ async function chat({ model, system, messages, max_tokens, timeout_seconds, usag
   return text;
 }
 
+const VISION_PROBE_CODE = '753';
+
+function makeVisionProbeDataUrl(code = VISION_PROBE_CODE) {
+  const segMap = { '0': 'abcdef', '1': 'bc', '2': 'abged', '3': 'abgcd', '4': 'fgbc', '5': 'afgcd', '6': 'afgecd', '7': 'abc', '8': 'abcdefg', '9': 'abfgcd' };
+  const cv = document.createElement('canvas'); cv.width = 280; cv.height = 110;
+  const ctx = cv.getContext('2d');
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, cv.width, cv.height);
+  ctx.strokeStyle = '#d2d2d2'; ctx.lineWidth = 2; ctx.strokeRect(4, 4, cv.width - 9, cv.height - 9);
+  ctx.strokeStyle = '#0f0f0f'; ctx.lineWidth = 8; ctx.lineCap = 'round';
+  const ox = 42, oy = 20, dw = 44, dh = 70, gap = 32, mid = oy + dh / 2;
+  [...code].forEach((ch, idx) => {
+    const x0 = ox + idx * (dw + gap), x1 = x0 + dw, y0 = oy, y1 = oy + dh;
+    const segs = { a: [x0, y0, x1, y0], b: [x1, y0, x1, mid], c: [x1, mid, x1, y1], d: [x0, y1, x1, y1], e: [x0, mid, x0, y1], f: [x0, y0, x0, mid], g: [x0, mid, x1, mid] };
+    [...(segMap[ch] || '')].forEach(s => { const [ax, ay, bx, by] = segs[s]; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke(); });
+  });
+  return cv.toDataURL('image/jpeg', 0.92);
+}
+
 async function testModel(entry, signal) {
-  const t0 = performance.now();
+  const t0 = performance.now(), proto = detectProtocol(entry.base_url, entry.protocol);
   try {
+    const probeUrl = makeVisionProbeDataUrl(VISION_PROBE_CODE);
     const reply = await chat({
       model: entry,
-      system: '这是一次连通性测试，请直接回答。',
-      messages: [{ role: 'user', content: '请用50字左右简单介绍一下你自己。' }],
-      max_tokens: 256,
+      system: '你是视觉识图检测助手，请如实读取用户上传图片中的数字。',
+      messages: [{ role: 'user', content: [
+        { type: 'image_data', dataUrl: probeUrl },
+        { type: 'text', text: '请识别图中白色背景上黑色粗体画出的三位数字是什么？如果支持看图，请直接在回答里包含这三个数字；如果无法读取图片，请仅回复 NO_IMAGE。' },
+      ] }],
+      max_tokens: 128,
       timeout_seconds: 30,
       usage_app: 'connection_test',
       signal,
     });
-    const L = window.AppLog; if (L) L.push('ok', '连通测试', (entry.label || entry.model_id) + ' ' + Math.round(performance.now() - t0) + 'ms：' + reply.slice(0, 60));
-    return { ok: true, latency_ms: Math.round(performance.now() - t0), reply_preview: reply.slice(0, 120), protocol: detectProtocol(entry.base_url, entry.protocol) };
+    const latency = Math.round(performance.now() - t0), digits = reply.replace(/\D+/g, '');
+    const L = window.AppLog;
+    if (!digits.includes(VISION_PROBE_CODE)) {
+      const msg = '该模型不支持识图或未真实读取图片（期待识别出 ' + VISION_PROBE_CODE + '，实际回复：' + reply.slice(0, 60) + '）。拍照与试卷拆解仅可使用支持视觉识图的模型。';
+      if (L) L.push('err', '识图检测', (entry.label || entry.model_id) + ' 未通过：' + msg);
+      return { ok: false, vision_ok: false, latency_ms: latency, error: msg, protocol: proto };
+    }
+    if (L) L.push('ok', '识图检测', (entry.label || entry.model_id) + ' 通过 ' + latency + 'ms：识别出 ' + VISION_PROBE_CODE);
+    return { ok: true, vision_ok: true, latency_ms: latency, reply_preview: '识图验证通过（识别出 ' + VISION_PROBE_CODE + '）· 模型回复：' + reply.slice(0, 80), protocol: proto };
   } catch (err) {
-    const msg = String(err && err.message || err);
-    const L = window.AppLog; if (L) L.push('err', '连通测试', (entry.label || entry.model_id) + ' 失败：' + msg);
-    return { ok: false, latency_ms: Math.round(performance.now() - t0), error: msg, protocol: detectProtocol(entry.base_url, entry.protocol) };
+    const rawMsg = String(err && err.message || err);
+    const msg = /image|vision|multimodal|unsupported|content/i.test(rawMsg)
+      ? '该模型不支持图片输入（' + rawMsg + '）。请选择支持识图的模型（如 glm-4v-flash / qwen-vl-max / gemini-2.5-flash / gpt-4o）' : rawMsg;
+    const L = window.AppLog; if (L) L.push('err', '识图检测', (entry.label || entry.model_id) + ' 失败：' + msg);
+    return { ok: false, vision_ok: false, latency_ms: Math.round(performance.now() - t0), error: msg, protocol: proto };
   }
 }
 
@@ -324,11 +429,13 @@ async function generateScene({ model, promptText, imageDataUrl, imageRef, system
 
 async function extractPaperQuestions({ model, paperId, pageNo, pageText, curriculumIndex, conceptIndex, signal }) {
   if (!model) throw new Error('尚未配置可用模型，请先在「⚙ 设置」接入并启用一个模型');
-  const sys = '你是初中数学试卷拆解助手。请识别试卷这一页上的所有完整题目，并严格输出一个 JSON 对象：{"questions":[...]}。每题字段：\n' +
+  const sys = '你是初中数学试卷拆解与阅卷识别助手。请识别试卷这一页上的所有完整题目，重点识别卷面批改/作答痕迹，严格输出 JSON 对象：{"questions":[...]}。每题字段：\n' +
     '- q_no: 题号字符串(如 "1"、"8"、"21")\n' +
     '- type: "选择"|"填空"|"解答"\n' +
     '- title: 12字以内简短标题(如 "矩形折叠求AE")\n' +
     '- stem: 完整题干文字(保留关键数字与几何条件)\n' +
+    '- mark_status: 根据卷面批改与作答痕迹判定，只能是："wrong"(红叉/扣分/错改/整题划掉) | "partial"(半对/部分扣分) | "blank"(空白未做) | "starred"(有星号/圈画重点标记) | "correct"(明确打勾或满分) | "clean"(干净未作答的新卷)\n' +
+    '- student_attempt: 若学生在答题区有作答/选项/手写式子（尤其错题），简明转写其作答或卡壳位置；若空白或新卷则填 ""\n' +
     '- primary_ch: 最核心归属章节整数序号(从给定目录中选)\n' +
     '- related_chs: 交叉关联章节整数数组\n' +
     '- concept_ids: 最匹配的知识点 ID 数组(可选 1~3 个，必须从给定知识点目录中选)\n' +
@@ -345,17 +452,94 @@ async function extractPaperQuestions({ model, paperId, pageNo, pageText, curricu
   const parsed = JSON.parse(extractJson(raw));
   const arr = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.questions) ? parsed.questions : []);
   const validCids = new Set(((window.KG_BASE && window.KG_BASE.concepts) || []).map(c => c.id));
+  const validMarks = new Set(['wrong', 'partial', 'blank', 'starred', 'correct', 'clean']);
   return arr.map(x => ({
     q_no: String(x.q_no || ''),
     type: String(x.type || ''),
     title: String(x.title || x.q_no || '题目'),
     stem: String(x.stem || ''),
+    mark_status: validMarks.has(String(x.mark_status || '')) ? String(x.mark_status) : 'clean',
+    student_attempt: String(x.student_attempt || ''),
     primary_ch: Number.isInteger(x.primary_ch) ? x.primary_ch : null,
     related_chs: Array.isArray(x.related_chs) ? x.related_chs.filter(Number.isInteger) : [],
     concept_ids: Array.isArray(x.concept_ids) ? x.concept_ids.map(String).filter(id => !validCids.size || validCids.has(id)) : [],
     tags: Array.isArray(x.tags) ? x.tags.map(String) : [],
     need_demo: x.need_demo !== false,
   }));
+}
+
+async function diagnoseBatchQuestions({ model, questions, conceptIndex, pitfallsText, includeImages, signal }) {
+  if (!model) throw new Error('尚未配置可用模型，请先在「⚙ 设置」接入并启用一个模型');
+  if (!questions || !questions.length) throw new Error('当前范围内没有待分析的错题');
+  const sys = '你是苏科版初中数学错题诊断专家。请一次性对提供的错题集合进行整体学情诊断与逐题归因（不要泛泛而谈“粗心”，必须精确落到知识点 ID 与前置漏洞）。\n' +
+    '严格输出 JSON 对象：\n' +
+    '{\n' +
+    '  "overall_summary": "100字以内整体失分规律与共性原因",\n' +
+    '  "top_weak_points": [{"concept_id": "必须来自给定知识点白名单", "reason": "为何反复在此处丢分", "count": 整数}],\n' +
+    '  "study_plan": ["第1步优先复习什么(具体到章节/小节)", "第2步怎么练"],\n' +
+    '  "items": [\n' +
+    '    {\n' +
+    '      "id": "原题id字符串(必须原样对应)",\n' +
+    '      "error_type": "概念混淆|公式记错|条件漏看|辅助线断层|分类漏解|计算失误",\n' +
+    '      "error_step": "具体卡壳/犯错的步骤或思维盲区(40字以内)",\n' +
+    '      "weak_concept_id": "主未掌握知识点ID(必须出自白名单)",\n' +
+    '      "root_prereq_id": "前置基础漏洞ID(若无则空串，必须出自白名单)",\n' +
+    '      "remedy": "一句话针对性补救建议"\n' +
+    '    }\n' +
+    '  ]\n' +
+    '}\n只输出 JSON，不要输出其它解释或代码围栏。';
+
+  const qLines = questions.slice(0, 30).map((q, idx) =>
+    (idx + 1) + '. id=' + q.id + ' | 题名=' + (q.title || '') +
+    (q.exam ? ' | 来源=' + q.exam : '') +
+    ' | 章节索引=' + (q.primary_ch != null ? q.primary_ch : '未知') +
+    ' | 批改状态=' + (q.mark_status || 'wrong') +
+    ' | 重复错次=' + (q.wrong_count || 1) +
+    (q.student_attempt ? '\n   学生错误作答=' + q.student_attempt : '') +
+    '\n   题干=' + (q.text || q.problem || '').slice(0, 400)
+  ).join('\n');
+
+  const userParts = [];
+  if (includeImages) {
+    const seenImg = new Set();
+    questions.forEach(q => {
+      if (q.paper_id && q.page_no) {
+        const k = q.paper_id + ':' + q.page_no;
+        if (!seenImg.has(k) && seenImg.size < 4) {
+          seenImg.add(k);
+          userParts.push({ type: 'image_ref', paper_id: q.paper_id, page_no: q.page_no });
+        }
+      }
+    });
+  }
+  userParts.push({
+    type: 'text',
+    text: '【待诊断错题清单（共 ' + Math.min(questions.length, 30) + ' 题）】\n' + qLines +
+      '\n\n【候选知识点白名单（id | ch | name）】\n' + conceptIndex +
+      (pitfallsText ? '\n\n【相关小节高频易错点参考】\n' + pitfallsText.slice(0, 2500) : ''),
+  });
+
+  const raw = await sendChat({ model, system: sys, usage_app: 'diagnose', max_tokens: 4096, signal, messages: [{ role: 'user', content: userParts }] });
+  const parsed = JSON.parse(extractJson(raw));
+  const validCids = new Set(((window.KG_BASE && window.KG_BASE.concepts) || []).map(c => c.id));
+  const cleanCid = v => { const s = String(v || '').trim(); return validCids.has(s) ? s : ''; };
+  return {
+    ts: new Date().toISOString(),
+    model_name: model.label || model.model_id,
+    overall_summary: String(parsed.overall_summary || ''),
+    top_weak_points: (Array.isArray(parsed.top_weak_points) ? parsed.top_weak_points : [])
+      .map(w => ({ concept_id: cleanCid(w.concept_id), reason: String(w.reason || ''), count: +w.count || 1 }))
+      .filter(w => w.concept_id),
+    study_plan: Array.isArray(parsed.study_plan) ? parsed.study_plan.map(String) : [],
+    items: (Array.isArray(parsed.items) ? parsed.items : []).map(it => ({
+      id: String(it.id || ''),
+      error_type: String(it.error_type || '概念混淆'),
+      error_step: String(it.error_step || ''),
+      weak_concept_id: cleanCid(it.weak_concept_id),
+      root_prereq_id: cleanCid(it.root_prereq_id),
+      remedy: String(it.remedy || ''),
+    })).filter(it => it.id),
+  };
 }
 
 function compressImage(file, maxSide = 1280) {
@@ -379,8 +563,8 @@ function compressImage(file, maxSide = 1280) {
 }
 
 window.LLM = {
-  PROVIDER_PRESETS, normalizeBaseUrl, detectProtocol, maskKey,
-  loadPool, savePool, getActiveModel, importModels,
-  discoverModels, chat, testModel, generateScene, extractPaperQuestions, compressImage,
+  PROVIDER_PRESETS, normalizeBaseUrl, detectProtocol, maskKey, findPresetByUrl, isLikelyVisionModel,
+  loadPool, savePool, getActiveModel, getConfiguredModel, setSingleModel, pickRecommendedModel, importModels,
+  discoverModels, chat, testModel, generateScene, extractPaperQuestions, diagnoseBatchQuestions, compressImage,
 };
 })();
