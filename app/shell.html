@@ -38,6 +38,19 @@ button{font-family:inherit;cursor:pointer}
 .nav-ch.my{padding:4px 8px 4px 14px;font-size:12.5px}
 .nav-ch.my .del{border:none;background:none;color:var(--ink-faint);font-size:13px;padding:0 4px;line-height:1}.nav-ch.my .del:hover{color:var(--danger)}
 .nav-vol{font-size:11.5px;color:var(--ink-faint);padding:6px 10px 2px;letter-spacing:.06em}
+.nav-secs{margin:2px 0 6px 12px;border-left:1.5px solid var(--rule);padding-left:6px;display:grid;gap:2px}
+.nav-sec{display:flex;align-items:center;gap:6px;padding:4px 8px;border-radius:7px;font-size:12.5px;color:var(--ink-soft);cursor:pointer;line-height:1.35}
+.nav-sec:hover{background:var(--paper2);color:var(--ink)}
+.nav-sec.on{background:var(--teal-tint);color:var(--teal);font-weight:600}
+.nav-sec .st{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nav-sec .sn{font-size:10.5px;color:var(--ochre);flex:0 0 auto}
+.sec-strip{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:14px;padding:8px 10px;background:var(--card);border:1px solid var(--rule);border-radius:12px}
+.sec-pill{border:1px solid var(--rule-2);background:var(--paper);color:var(--ink-soft);border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:600}
+.sec-pill:hover{border-color:var(--teal);color:var(--teal)}
+.sec-pill.on{background:var(--teal);border-color:var(--teal);color:#fff}
+[data-theme=dark] .sec-pill.on{color:#06201c}
+.sec-pager{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px;padding-top:14px;border-top:1px solid var(--rule)}
+.ex-var{background:var(--paper2);border-radius:8px;padding:7px 11px;font-size:13px;color:var(--ink-soft);border-left:2px solid var(--teal)}
 /* 主区 */
 .crumb{font-size:12.5px;color:var(--teal);letter-spacing:.04em;font-weight:600}
 h1.title{font-family:var(--serif);font-size:1.7rem;line-height:1.3;margin:2px 0 16px}
@@ -149,18 +162,6 @@ table.kt th,table.kt td{border:1px solid var(--rule);padding:5px 10px;text-align
 .m-chip.added{background:var(--teal-tint);color:var(--teal);font-weight:600}
 .m-chip-test{border:none;border-left:1px solid var(--rule-2);background:var(--card);padding:4px 8px;font-size:11.5px;color:var(--ink-soft)}
 .m-chip-test.ok{color:var(--teal);font-weight:700}.m-chip-test.fail{color:var(--danger);font-weight:700}
-/* 运行日志抽屉 */
-.log-drawer{position:fixed;right:12px;bottom:12px;z-index:95;width:min(580px,94vw);max-height:64vh;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--rule);border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,.18);overflow:hidden}
-.log-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-bottom:1px solid var(--rule);font-size:13px}
-.log-tools{display:flex;gap:6px}
-.log-list{overflow:auto;padding:6px 10px;font-size:12.3px;font-family:ui-monospace,Consolas,monospace}
-.log-line{padding:4px 2px;border-bottom:1px dashed var(--rule-2);cursor:pointer}
-.log-t{color:var(--ink-faint);margin-right:6px}
-.log-lv{font-weight:700;margin-right:6px}.log-lv.err{color:var(--danger)}.log-lv.ok{color:var(--teal)}.log-lv.info{color:var(--ink-soft)}
-.log-tag{color:var(--ink-soft);margin-right:6px}
-.log-detail{display:none;margin:4px 0 2px;padding:6px 8px;background:var(--paper2);border-radius:6px;white-space:pre-wrap;word-break:break-all;color:var(--ink-soft);font-size:11.5px}
-.log-line.open .log-detail{display:block}
-.log-empty{color:var(--ink-faint);padding:14px 4px}
 /* 章节脉络条与全宽知识精讲 */
 .ch-top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
 .ch-top h1.title{margin:2px 0 0}
@@ -184,7 +185,7 @@ table.kt th,table.kt td{border:1px solid var(--rule);padding:5px 10px;text-align
 .ex-key{background:var(--ochre-tint);color:var(--ink);padding:7px 12px;border-radius:8px;font-size:13.5px}
 .ex-a{padding-top:4px;color:var(--ink-soft);font-size:13.5px}
 /* 知识图谱总览 */
-.atlas-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.atlas-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
 .strand-sec{margin-bottom:26px}
 .strand-h{font-family:var(--serif);font-size:1.2rem;font-weight:700;padding-left:12px;border-left:4px solid var(--teal);margin-bottom:12px;display:flex;align-items:baseline;gap:10px}
 .strand-h.geo{border-color:var(--ochre)}.strand-h.stat{border-color:#3B6FA5}
@@ -210,9 +211,12 @@ table.kt th,table.kt td{border:1px solid var(--rule);padding:5px 10px;text-align
 .exam-txt{font-size:13px;color:var(--ink-soft);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .exam-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:4px}
 .rel-pills{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
-.kg-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.kg-layout{display:grid;grid-template-columns:minmax(0,1.65fr) 360px;gap:16px;align-items:start}
-.kg-canvas-wrap{overflow:hidden;padding:0}
+.kg-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.kg-layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;align-items:stretch}
+.kg-canvas-wrap{display:flex;flex-direction:column;overflow:hidden;padding:0;height:clamp(540px,calc(100vh - 228px),780px)}
+.kg-canvas-wrap svg{flex:1;min-height:0;width:100%;display:block}
+.kg-insp-card{display:flex;flex-direction:column;height:clamp(540px,calc(100vh - 228px),780px);overflow:hidden}
+.kg-insp-pane{flex:1;overflow-y:auto;padding:14px 16px}
 .rel-pill{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;padding:2px 8px;border-radius:999px;background:var(--teal-tint);color:var(--teal);font-weight:600}
 .rel-pill button{border:none;background:none;color:inherit;font-size:13px;line-height:1;padding:0 2px}
 /* 试卷原卷双栏伴读 */
@@ -245,7 +249,7 @@ table.kt th,table.kt td{border:1px solid var(--rule);padding:5px 10px;text-align
 .ai-in{flex:1;min-height:40px;max-height:110px;border:1px solid var(--rule-2);border-radius:10px;background:var(--paper);color:var(--ink);padding:8px 10px;font:inherit;font-size:13px;resize:vertical;outline:none}
 .ai-in:focus{border-color:var(--teal)}
 .ex-ask-bar{display:flex;justify-content:flex-end;padding-top:4px}
-@media (max-width:1180px){.bench,.paper-split,.hub-grid,.kg-layout{grid-template-columns:minmax(0,1fr)}.side,.hub-side{position:static;max-height:none}.pane{max-height:none}}
+@media (max-width:1180px){.bench,.paper-split,.hub-grid,.kg-layout{grid-template-columns:minmax(0,1fr)}.side,.hub-side{position:static;max-height:none}.pane{max-height:none}.kg-insp-card{height:auto;max-height:none}}
 @media (max-width:900px){.app{grid-template-columns:minmax(0,1fr);padding:14px}.set-grid,.kb-grid,.set-shell{grid-template-columns:1fr}.set-nav{position:static;flex-direction:row;flex-wrap:wrap}.stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   #menu-btn{display:inline-block}.nav{position:fixed;z-index:80;left:0;top:52px;bottom:0;width:290px;max-height:none;background:var(--paper);padding:14px;border-right:1px solid var(--rule);transform:translateX(-100%);transition:transform .25s}
   .nav.open{transform:none;box-shadow:0 0 40px rgba(0,0,0,.25)}.sl-row{grid-template-columns:96px 1fr 52px}}
@@ -258,7 +262,6 @@ table.kt th,table.kt td{border:1px solid var(--rule);padding:5px 10px;text-align
   <button class="icon-btn" id="atlas-btn">🗺 知识图谱</button>
   <button class="icon-btn" id="papers-btn">📥 试卷与拍照生题</button>
   <button class="icon-btn" id="settings-btn">⚙ 设置</button>
-  <button class="icon-btn" id="log-btn">📜 日志</button>
   <button class="icon-btn" id="theme">深色</button>
 </header>
 <div class="app">
@@ -270,10 +273,6 @@ table.kt th,table.kt td{border:1px solid var(--rule);padding:5px 10px;text-align
   </main>
 </div>
 <aside class="ai-drawer" id="ai-drawer" aria-label="AI 助教"></aside>
-<aside class="log-drawer" id="log-drawer" style="display:none">
-  <div class="log-head"><b>📜 运行日志</b><span class="log-tools"><button class="icon-btn" id="log-copy">复制诊断信息</button><button class="icon-btn" id="log-clear">清空</button><button class="icon-btn" id="log-close">✕</button></span></div>
-  <div class="log-list"></div>
-</aside>
 <script>
 /*__DATA__*/
 /*__PROMPT__*/
@@ -298,40 +297,85 @@ $('#atlas-btn').onclick = () => { location.hash = '#atlas'; };
 $('#papers-btn').onclick = () => { location.hash = '#papers'; };
 $('#settings-btn').onclick = () => { location.hash = '#settings'; };
 
-/* ═════════ 运行日志(内存 + localStorage 持久化,含全局异常捕获) ═════════ */
+/* ═════════ 运行日志 → 本地日志文件(File System Access:设置里授权一次,之后静默追加写入) ═════════ */
 const AppLog = (() => {
-  const KEY = 'mv2-applog', MAX = 300;
-  let buf = [];
-  try { buf = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) {}
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(buf.slice(-MAX))); } catch (e) {} };
+  const LogFile = (() => {
+    const DB = 'mv2-logfile';
+    const race3s = p => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('idb-timeout')), 3000))]);
+    const tx = action => new Promise((res, rej) => {
+      const o = indexedDB.open(DB, 1);
+      o.onupgradeneeded = () => o.result.createObjectStore('h');
+      o.onsuccess = () => { try { action(o.result, res, rej); } catch (e) { try { o.result.close(); } catch (x) {} rej(e); } };
+      o.onerror = () => rej(o.error);
+      o.onblocked = () => rej(new Error('idb-blocked'));
+    });
+    // 某些内嵌浏览器 IndexedDB put 会永久挂起:一律加 3s 超时兜底,失败降级为会话内日志
+    const idb = {
+      get: async () => { try { return await race3s(tx((db, res, rej) => { const t = db.transaction('h').objectStore('h').get('h'); t.onsuccess = () => { res(t.result); try { db.close(); } catch (x) {} }; t.onerror = () => rej(t.error); })); } catch (e) { return null; } },
+      set: async h => { try { return await race3s(tx((db, res, rej) => { const t = db.transaction('h').objectStore('h'); h ? t.put(h, 'h') : t.delete('h'); t.oncomplete = () => { res(); try { db.close(); } catch (x) {} }; t.onerror = () => rej(t.error); })); } catch (e) { return false; } },
+    };
+    let handle = null, size = 0, pending = '', timer = null, on = false;
+    async function flush() {
+      if (!handle || !pending) return;
+      const txt = pending; pending = '';
+      try {
+        const w = await handle.createWritable({ keepExistingData: true });
+        await w.seek(size); await w.write(txt); await w.close();
+        size += txt.length;
+      } catch (e) { pending = txt + pending; }
+    }
+    const queue = s => { pending += s; clearTimeout(timer); timer = setTimeout(flush, 1200); };
+    async function perm() {
+      if (!handle || !handle.queryPermission) return false;
+      const q = await handle.queryPermission({ mode: 'readwrite' });
+      if (q === 'granted') return true;
+      return (await handle.requestPermission({ mode: 'readwrite' })) === 'granted';
+    }
+    async function init() {
+      handle = await idb.get();
+      if (!handle || !handle.queryPermission) return '未启用(需 Chrome/Edge,在「设置 → 运行日志文件」开启)';
+      if (await perm()) { on = true; size = (await handle.getFile()).size; queue('── 会话开始 ' + new Date().toLocaleString() + ' ──\n'); return '已启用,追加写入 ' + handle.name; }
+      return '已选过文件,待页面交互后自动恢复写入';
+    }
+    async function pick() {
+      if (!window.showSaveFilePicker) return '此浏览器不支持(需 Chrome/Edge)';
+      try {
+        handle = await showSaveFilePicker({ suggestedName: 'math-graph-runtime.log', types: [{ description: '运行日志', accept: { 'text/plain': ['.log'] } }] });
+        const saved = await idb.set(handle); on = true; size = 0;
+        queue('── 日志启用 ' + new Date().toLocaleString() + ' ──\n'); await flush();
+        return saved ? '已启用:' + handle.name : '已启用(本次会话有效;该浏览器无法记住文件句柄)';
+      } catch (e) { return e && e.name === 'AbortError' ? '已取消' : String((e && e.message) || e); }
+    }
+    async function disable() { await flush(); on = false; handle = null; await idb.set(null); return '已停用'; }
+    document.addEventListener('click', async () => {
+      if (handle && handle.queryPermission && !on && await perm()) { on = true; size = (await handle.getFile()).size; queue('── 会话恢复 ' + new Date().toLocaleString() + ' ──\n'); }
+    }, { capture: true });
+    return { init, pick, disable, append: line => { if (on) queue(line); } };
+  })();
+
+  try { localStorage.removeItem('mv2-applog'); } catch (e) {}   // 清理旧版页面日志残留
+  const buf = [];
   const push = (level, tag, msg, detail) => {
-    buf.push({ t: Date.now(), level, tag, msg: String(msg == null ? '' : msg).slice(0, 400), detail: detail == null ? '' : String(detail).slice(0, 2500) });
-    if (buf.length > MAX) buf = buf.slice(-MAX);
-    save();
-    const d = $('#log-drawer');
-    if (d && d.style.display !== 'none') renderLog();
+    buf.push({ t: Date.now(), level, tag, msg: String(msg == null ? '' : msg), detail: detail == null ? '' : String(detail) });
+    if (buf.length > 500) buf.splice(0, buf.length - 500);
+    const e = buf[buf.length - 1];
+    LogFile.append(new Date().toLocaleTimeString() + ' [' + level.toUpperCase() + '][' + tag + '] ' + e.msg + (e.detail ? '\n    ' + e.detail.replace(/\n/g, '\n    ') : '') + '\n');
   };
-  const renderLog = () => {
-    const d = $('#log-drawer'); if (!d) return;
-    d.querySelector('.log-list').innerHTML = buf.slice(-200).reverse().map(e =>
-      '<div class="log-line"><span class="log-t">' + new Date(e.t).toTimeString().slice(0, 8) + '</span>' +
-      '<span class="log-lv ' + e.level + '">' + (e.level === 'err' ? '✗' : e.level === 'ok' ? '✓' : '·') + '</span>' +
-      '<span class="log-tag">[' + esc(e.tag) + ']</span><span class="log-msg">' + esc(e.msg) + '</span>' +
-      (e.detail ? '<pre class="log-detail">' + esc(e.detail) + '</pre>' : '') + '</div>'
-    ).join('') || '<div class="log-empty">暂无日志。使用「模型测试 / 拍照生题」后，这里会记录每次请求的地址、耗时、状态码与响应摘录；点击条目可展开详情。</div>';
-  };
-  $('#log-btn').onclick = () => { const d = $('#log-drawer'); if (d.style.display === 'none') { renderLog(); d.style.display = 'flex'; } else d.style.display = 'none'; };
-  $('#log-close').onclick = () => $('#log-drawer').style.display = 'none';
-  $('#log-clear').onclick = () => AppLog.clear();
-  $('#log-copy').onclick = () => {
-    const txt = AppLog.all().slice(-200).map(e => new Date(e.t).toLocaleString() + ' [' + e.level + '] [' + e.tag + '] ' + e.msg + (e.detail ? '\n  ' + e.detail.replace(/\n/g, '\n  ') : '')).join('\n');
-    const done = () => { $('#log-copy').textContent = '已复制'; setTimeout(() => { $('#log-copy').textContent = '复制诊断信息'; }, 1200); };
-    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(done, () => {}); else done();
-  };
-  $('#log-drawer').addEventListener('click', e => { const l = e.target.closest('.log-line'); if (l) l.classList.toggle('open'); });
   window.addEventListener('error', e => push('err', 'JS异常', e.message, (e.filename || '') + ':' + (e.lineno || '?')));
   window.addEventListener('unhandledrejection', e => push('err', '未处理Promise', String((e.reason && e.reason.message) || e.reason)));
-  window.AppLog = { push, all: () => buf.slice(), clear: () => { buf = []; save(); renderLog(); } };
+  LogFile.init().then(s => push('info', '日志文件', s));
+  document.addEventListener('click', async e => {
+    if (e.target.id === 'logf-btn') {
+      const b = e.target; b.textContent = '处理中…';
+      b.textContent = await window.AppLog.pickLogFile();
+      setTimeout(() => { b.textContent = '启用 / 选择日志文件'; }, 2500);
+    }
+    if (e.target.id === 'logf-off') {
+      const b = e.target; b.textContent = await window.AppLog.disableLogFile();
+      setTimeout(() => { b.textContent = '停用'; }, 1500);
+    }
+  });
+  window.AppLog = { push, all: () => buf.slice(), pickLogFile: () => LogFile.pick(), disableLogFile: () => LogFile.disable() };
   return window.AppLog;
 })();
 AppLog.push('info', '应用', '启动完成 · ' + CHAPTERS.length + ' 章 / ' + CHAPTERS.reduce((n, c) => n + c.demos.length, 0) + ' 个演示');
@@ -355,24 +399,42 @@ function syncTopNav() {
   $('#settings-btn').classList.toggle('on', cur.i === -3);
 }
 
-/* 目录:纯粹的教材章节导航 */
+/* 目录:年级 → 册 → 章 → 节（四级展开导航） */
 function renderNav(q) {
   q = (q || '').trim();
   const groups = {};
-  CHAPTERS.forEach((c, i) => { if (q && c.name.indexOf(q) < 0) return; ((groups[c.grade] = groups[c.grade] || {})[c.vol] = groups[c.grade][c.vol] || []).push(i); });
+  CHAPTERS.forEach((c, i) => {
+    const secs = c.sections || [];
+    const hitCh = !q || c.name.includes(q) || secs.some(s => s.title.includes(q));
+    if (!hitCh) return;
+    ((groups[c.grade] = groups[c.grade] || {})[c.vol] = groups[c.grade][c.vol] || []).push(i);
+  });
   $('#nav-list').innerHTML = Object.keys(groups).map(g => '<details class="nav-g" open><summary>' + esc(g) + '</summary>' +
-    Object.keys(groups[g]).map(v => '<div class="nav-vol">' + esc(v) + '</div>' + groups[g][v].map(i =>
-      '<div class="nav-ch' + (i === cur.i ? ' on' : '') + '" data-i="' + i + '"><span class="t">' + esc(CHAPTERS[i].name) + '</span>' +
-      (CHAPTERS[i].demos.length ? '<span class="n">▶' + CHAPTERS[i].demos.length + '</span>' : '') + '</div>').join('')).join('') + '</details>').join('') || '<div class="empty">无匹配章节</div>';
-  document.querySelectorAll('.nav-ch[data-i]').forEach(e => e.onclick = () => go(+e.dataset.i, 0));
+    Object.keys(groups[g]).map(v => '<div class="nav-vol">' + esc(v) + '</div>' + groups[g][v].map(i => {
+      const c = CHAPTERS[i], secs = c.sections || [];
+      const showSecs = secs.length && (i === cur.i || (q && secs.some(s => s.title.includes(q))));
+      const secHtml = showSecs ? '<div class="nav-secs">' + secs.map((sec, si) => {
+        if (q && !c.name.includes(q) && !sec.title.includes(q)) return '';
+        const act = i === cur.i && cur.s === si;
+        return '<div class="nav-sec' + (act ? ' on' : '') + '" data-i="' + i + '" data-s="' + si + '"><span class="st">' + esc(sec.title) + '</span>' +
+          (sec.demo_ks && sec.demo_ks.length ? '<span class="sn">▶</span>' : '') + '</div>';
+      }).join('') + '</div>' : '';
+      return '<div class="nav-ch' + (i === cur.i && cur.s < 0 ? ' on' : '') + '" data-i="' + i + '"><span class="t">' + esc(c.name) + '</span>' +
+        '<span class="n">' + (secs.length ? secs.length + '节' : '') + (c.demos.length ? ' ▶' + c.demos.length : '') + '</span></div>' + secHtml;
+    }).join('')).join('') + '</details>').join('') || '<div class="empty">无匹配章节/小节</div>';
+  document.querySelectorAll('.nav-ch[data-i]').forEach(e => e.onclick = () => go(+e.dataset.i, 0, -1));
+  document.querySelectorAll('.nav-sec[data-s]').forEach(e => e.onclick = () => go(+e.dataset.i, null, +e.dataset.s));
   syncTopNav();
 }
-$('#nav').innerHTML = '<input class="search" id="q" placeholder="搜索章节…"><div id="nav-list"></div>';
+$('#nav').innerHTML = '<input class="search" id="q" placeholder="搜索章节 / 小节知识点…"><div id="nav-list"></div>';
 $('#q').oninput = e => renderNav(e.target.value);
 
 /* 路由 */
-let cur = { i: 0, k: 0 }, inst = null, labImg = '', labBusy = null, viewMode = 'all', atlasView = 'graph', atlasGrade = '全部', atlasOnlyTodo = false, bankFilter = 'all';
-function go(i, k) { location.hash = '#' + i + '-' + (k || 0); }
+let cur = { i: 0, k: 0, s: -1 }, inst = null, labImg = '', labBusy = null, viewMode = 'all', atlasView = 'graph', atlasGrade = '全部', atlasOnlyTodo = false, bankFilter = 'all';
+function go(i, k, s) {
+  if (s != null && s >= 0 && k == null) { location.hash = '#' + i + '-s' + s; return; }
+  location.hash = '#' + i + '-' + (k || 0) + (s != null && s >= 0 ? '-s' + s : '');
+}
 window.onhashchange = () => {
   const h = location.hash;
   if (!h || h === '#' || h === '#atlas') return showAtlas();
@@ -384,7 +446,10 @@ window.onhashchange = () => {
   if (h.startsWith('#my-')) return showLab(h.slice(4));
   if (h === '#settings' || h.startsWith('#settings-')) return showSettings(h === '#settings' ? 'pool' : h.slice(10));
   if (h === '#selftest') return showSelf();
-  const m = h.match(/#(\d+)-(\d+)/); show(m ? +m[1] : 0, m ? +m[2] : 0);
+  const ms = h.match(/^#(\d+)-s(\d+)$/);
+  if (ms) return show(+ms[1], 0, +ms[2], true);
+  const m = h.match(/^#(\d+)-(\d+)(?:-s(\d+))?$/);
+  show(m ? +m[1] : 0, m ? +m[2] : 0, m && m[3] != null ? +m[3] : -1);
 };
 
 function demoBriefPane(d) {
@@ -744,6 +809,7 @@ function showSettings(subTab) {
       const b = setState.budget;
       const presets = [1, 2, 5, 10, 20, 50, 0];
       body = '<div class="card"><div class="pane">' +
+        '<div class="set-head"><div><div class="h">运行日志文件</div><div style="font-size:12.5px;color:var(--ink-soft)">将运行日志(每次模型请求的地址、耗时、状态码、响应摘录与页面异常)自动追加写入本地 .log 文件,用于定位大模型连接等问题;Chrome/Edge 授权一次即可,之后静默写入</div></div><div class="btns"><button class="btn sm" id="logf-btn">启用 / 选择日志文件</button><button class="btn ghost sm" id="logf-off">停用</button></div></div>' +
         '<div class="set-head"><div><div class="h">每日预算上限</div><div style="font-size:12.5px;color:var(--ink-soft)">防止误触或连续识图造成超额开销；连通性测试不计入预算阻断</div></div></div>' +
         (!b ? '<div class="empty">正在读取预算配置…</div>' :
           renderBudgetBar(b, true) +
@@ -978,10 +1044,10 @@ function showAtlas() {
     const modeSw = '<div class="mode-sw"><button class="' + (atlasView === 'graph' ? 'on' : '') + '" data-av="graph">🕸 关系图谱</button><button class="' + (atlasView === 'cards' ? 'on' : '') + '" data-av="cards">📇 学科卡片</button></div>';
     if (atlasView === 'graph' && window.KGView) {
       V.innerHTML = '<div class="atlas-bar">' + modeSw +
-        '<span style="margin-left:auto;font-size:12.5px;color:var(--ink-soft)">共 ' + CHAPTERS.length + ' 章 · ' + ((window.KG_BASE && KG_BASE.concepts.length) || 0) + ' 个核心概念 · ' + CHAPTERS.reduce((a, c) => a + c.demos.length, 0) + ' 个交互演示' + (my.length ? ' · 已沉淀 ' + my.length + ' 道真题' : '') + '</span></div>' +
+        '<span style="margin-left:auto;font-size:12.5px;color:var(--ink-soft)">共 ' + CHAPTERS.length + ' 章 · ' + CHAPTERS.reduce((a, c) => a + ((c.sections && c.sections.length) || 0), 0) + ' 个教材小节 · ' + ((window.KG_BASE && KG_BASE.concepts.length) || 0) + ' 个核心概念 · ' + CHAPTERS.reduce((a, c) => a + c.demos.length, 0) + ' 个交互演示' + (my.length ? ' · 已沉淀 ' + my.length + ' 道真题' : '') + '</span></div>' +
         '<div id="kg-host"></div>';
       V.querySelectorAll('[data-av]').forEach(b => b.onclick = () => { atlasView = b.dataset.av; drawAtlas(); });
-      KGView.render($('#kg-host'), { onOpenDemo: (ch, k) => go(ch, k), onAskAI: openAskAI });
+      KGView.render($('#kg-host'), { onOpenDemo: (ch, k, s) => go(ch, k, s), onAskAI: openAskAI });
       return;
     }
     const bar = '<div class="atlas-bar">' + modeSw + grades.map(g => '<button class="chip' + (atlasGrade === g ? ' on' : '') + '" data-g="' + g + '">' + g + '</button>').join('') +
@@ -1008,17 +1074,49 @@ function showAtlas() {
   drawAtlas();
 }
 
-function show(i, k) {
-  if (!CHAPTERS[i]) i = 0; const c = CHAPTERS[i]; if (!c.demos[k]) k = 0;
+function renderSectionBody(c, i, secs, sIdx) {
+  const sec = secs[sIdx];
+  const cp = (window.KG_BASE && KG_BASE.concepts || []).find(x => x.id === sec.concept_id);
+  const conceptsCard = (sec.concepts && sec.concepts.length) ? '<div class="kb-card"><div class="sec-h def">核心概念与定理</div><ul>' +
+    sec.concepts.map(([t, desc]) => '<li><b>' + esc(t) + '</b>：' + desc + '</li>').join('') + '</ul></div>' : '';
+  const methodsCard = (sec.methods && sec.methods.length) ? '<div class="kb-card"><div class="sec-h method">解题通法与几何模型</div><ul>' +
+    sec.methods.map(([t, desc]) => '<li><b>' + esc(t) + '</b>：' + desc + '</li>').join('') + '</ul></div>' : '';
+  const examplesCard = (sec.examples && sec.examples.length) ? '<div class="kb-card full"><div class="sec-h formula">本节典型例题与举一反三（' + sec.examples.length + '）</div>' +
+    sec.examples.map(ex => '<div class="ex-card"><div class="ex-q"><b>【例题】</b>' + ex.q + '</div>' +
+      '<div class="ex-key"><b>【破题关键】</b>' + ex.key + '</div>' +
+      '<div class="ex-a"><b>【规范解答】</b>' + ex.a + '</div>' +
+      (ex.variant ? '<div class="ex-var"><b>【举一反三变式】</b>' + ex.variant + '</div>' : '') + '</div>').join('') + '</div>' : '';
+  const pitfallsCard = (sec.pitfalls && sec.pitfalls.length) ? '<div class="kb-card full"><div class="sec-h warn">本节易错避坑对照</div><table class="kt"><tr><th>常见错法</th><th>正确做法与原因</th></tr>' +
+    sec.pitfalls.map(([w, r]) => '<tr><td>' + w + '</td><td>' + r + '</td></tr>').join('') + '</table></div>' : '';
+  const prevBtn = sIdx > 0
+    ? '<button class="btn ghost sm" id="sec-prev">← 上一节：' + esc(secs[sIdx - 1].title) + '</button>'
+    : '<button class="btn ghost sm" id="sec-prev">← 返回全章概览</button>';
+  const nextBtn = sIdx + 1 < secs.length
+    ? '<button class="btn sm" id="sec-next">下一节：' + esc(secs[sIdx + 1].title) + ' →</button>'
+    : (c.next && c.next.length && CHAPTERS[c.next[0]] ? '<button class="btn sm" id="sec-nextch">下一衔接章：' + esc(CHAPTERS[c.next[0]].name) + ' →</button>' : '');
+  return '<section class="kb-section"><div class="kb-head"><div><h2>📖 ' + esc(sec.title) + '</h2>' +
+    '<div style="font-size:13px;color:var(--ink-soft);margin-top:2px">' + esc(sec.summary || '') + '</div></div>' +
+    (cp ? '<button class="btn ghost sm" id="sec-kg-go" data-cid="' + esc(cp.id) + '">🕸 图谱关联：' + esc(cp.name) + ' →</button>' : '') + '</div>' +
+    '<div class="kb-grid">' + conceptsCard + methodsCard + examplesCard + pitfallsCard + '</div>' +
+    '<div class="sec-pager">' + prevBtn + '<span style="font-size:12px;color:var(--ink-faint)">第 ' + (sIdx + 1) + ' / ' + secs.length + ' 节</span>' + nextBtn + '</div></section>';
+}
+
+function show(i, k, s = -1, autoSecDemo = false) {
+  if (!CHAPTERS[i]) i = 0; const c = CHAPTERS[i];
+  const secs = c.sections || [];
+  if (s >= secs.length) s = -1;
+  const curSec = s >= 0 ? secs[s] : null;
+  if (autoSecDemo && curSec && curSec.demo_ks && curSec.demo_ks.length) k = curSec.demo_ks[0];
+  if (!c.demos[k]) k = 0;
   if (inst) { inst.destroy && inst.destroy(); inst = null; }
-  cur = { i, k }; const d = c.demos[k];
+  cur = { i, k, s }; const d = c.demos[k];
   $('#crumb').textContent = ''; $('#title').textContent = '';
-  document.title = c.name + ' · 初中数学全一册';
+  document.title = (curSec ? curSec.title + ' · ' : '') + c.name + ' · 初中数学全一册';
   renderNav($('#q').value); $('#nav').classList.remove('open');
 
   const V = $('#view');
   const modes = [['all', '演示 + 精讲'], ['demo', '专注演示'], ['kb', '专注精讲']];
-  const topHtml = '<div class="ch-top"><div><div class="crumb">' + esc(c.grade + ' · ' + c.vol + (c.strand ? ' · ' + c.strand : '')) + '</div><h1 class="title">' + esc(c.name) + '</h1></div>' +
+  const topHtml = '<div class="ch-top"><div><div class="crumb">' + esc(c.grade + ' · ' + c.vol + (c.strand ? ' · ' + c.strand : '')) + '</div><h1 class="title">' + esc(c.name) + (curSec ? ' <span style="font-size:1.1rem;font-weight:500;color:var(--teal)">/ ' + esc(curSec.title) + '</span>' : '') + '</h1></div>' +
     '<div class="mode-sw">' + modes.map(([m, lb]) => '<button data-m="' + m + '"' + (viewMode === m ? ' class="on"' : '') + '>' + lb + '</button>').join('') + '</div></div>';
 
   const prevs = (c.prev || []).filter(idx => CHAPTERS[idx]).map(idx => '<button class="flow-chip" data-ch="' + idx + '">← ' + esc(CHAPTERS[idx].name) + '</button>').join('');
@@ -1027,8 +1125,15 @@ function show(i, k) {
     (prevs ? '<div class="flow-grp"><span>前置基础：</span>' + prevs + '</div>' : '') +
     (nexts ? '<div class="flow-grp"><span>后续衔接：</span>' + nexts + '</div>' : '') + '</div>' : '';
 
-  const chips = c.demos.map((x, j) => '<button class="chip' + (j === k ? ' on' : '') + '" data-k="' + j + '">' + esc(x.t) + '</button>').join('');
-  const benchHtml = (d && viewMode !== 'kb') ? '<div class="bench"><div class="card"><div class="stage-top" id="st-top">' + chips + '<span class="tag">原生演示</span><button class="btn ghost sm" id="demo-ask">💬 问大模型</button></div>' +
+  const secStrip = secs.length ? '<div class="sec-strip">' +
+    '<button class="sec-pill' + (s < 0 ? ' on' : '') + '" data-sec="-1">📋 全章概览</button>' +
+    secs.map((sc, idx) => '<button class="sec-pill' + (s === idx ? ' on' : '') + '" data-sec="' + idx + '">' + esc(sc.title) + (sc.demo_ks && sc.demo_ks.length ? ' ▶' : '') + '</button>').join('') +
+    '</div>' : '';
+
+  const boundSet = new Set(curSec && curSec.demo_ks ? curSec.demo_ks : []);
+  const chips = c.demos.map((x, j) => '<button class="chip' + (j === k ? ' on' : '') + '" data-k="' + j + '">' + (boundSet.has(j) ? '★ ' : '') + esc(x.t) + '</button>').join('');
+  const showBench = d && viewMode !== 'kb' && (s < 0 || !curSec || !curSec.demo_ks || curSec.demo_ks.length > 0 || viewMode === 'demo');
+  const benchHtml = showBench ? '<div class="bench"><div class="card"><div class="stage-top" id="st-top">' + chips + '<span class="tag">原生演示</span><button class="btn ghost sm" id="demo-ask">💬 问大模型</button></div>' +
     '<div class="stage"><div id="stage"></div></div></div>' +
     '<div class="card side"><div class="tabs"><button class="tab on" data-t="0">动手任务</button><button class="tab" data-t="1">思维引导</button><button class="tab" data-t="2">参考答案</button></div>' +
     '<div class="pane" id="p-task">' + demoBriefPane(d) + '</div><div class="pane" id="p-soc" hidden>' + socPane(d.socratic || []) + '</div><div class="pane" id="p-ans" hidden>' + ansPane(d.answer) + '</div></div></div>' : '';
@@ -1038,8 +1143,9 @@ function show(i, k) {
     '<button class="btn ghost sm" id="ch-add-exam">+ 拍照录入本题到本章 →</button></div>' +
   (myList.length ? '<div class="exam-grid">' + myList.map(x => {
       const isPri = x.primary_ch === i, hasScene = x.scene && x.scene.view;
+      const matchSec = curSec && curSec.concept_id && (x.concept_ids || []).includes(curSec.concept_id);
       return '<div class="exam-card' + (isPri ? '' : ' rel') + '" data-ex="' + esc(x.id) + '">' +
-        '<div class="exam-top"><span class="pill ' + (isPri ? 'ok' : 'warn') + '">' + (isPri ? '主考点' : '交叉关联') + '</span>' +
+        '<div class="exam-top"><span class="pill ' + (isPri ? 'ok' : 'warn') + '">' + (matchSec ? '本节直考' : (isPri ? '主考点' : '交叉关联')) + '</span>' +
         (x.exam ? '<span class="pill">' + esc(x.exam) + '</span>' : '') +
         (x.tags || []).slice(0, 3).map(t => '<span class="pill">' + esc(t) + '</span>').join('') + '</div>' +
         '<div class="exam-title">' + esc(x.title) + '</div>' +
@@ -1051,24 +1157,38 @@ function show(i, k) {
     }).join('') + '</div>' : '<div class="kb-card full" style="color:var(--ink-soft);font-size:13.5px">还没有归属到本章的月考/期中真题。点击右上角「+ 拍照录入本题到本章」或去「📄 试卷库」整卷导入。</div>') +
     '</section>' : '';
 
-  const kbHtml = viewMode !== 'demo' ? '<section class="kb-section"><div class="kb-head"><h2>📚 本章知识精讲与母题</h2>' +
-    '<div class="kb-demos">' + c.demos.map((x, j) => '<button class="chip' + (j === k && viewMode !== 'kb' ? ' on' : '') + '" data-jump="' + j + '">▶ ' + esc(x.t) + '</button>').join('') + '</div></div>' +
-    (c.kbhtml || '<div class="kb-card full"><div class="empty">本章内容整理中…</div></div>') + '</section>' : '';
+  const secDirCards = (s < 0 && secs.length) ? '<div class="kb-card full" style="margin-bottom:16px"><div class="sec-h">本章全部小节精讲（共 ' + secs.length + ' 节 · 点击进入独立精讲页）</div>' +
+    '<div class="atlas-grid" style="margin-top:10px">' + secs.map((sc, idx) =>
+      '<div class="atlas-card" style="padding:11px 14px"><div class="atlas-meta"><span>第 ' + (idx + 1) + ' 节</span><span>' + ((sc.examples && sc.examples.length) || 0) + ' 例题' + (sc.demo_ks && sc.demo_ks.length ? ' · ▶演示' : '') + '</span></div>' +
+      '<button class="atlas-title" data-sec="' + idx + '">' + esc(sc.title) + '</button>' +
+      '<div class="atlas-sum">' + esc(sc.summary || '') + '</div></div>'
+    ).join('') + '</div></div>' : '';
 
-  V.innerHTML = topHtml + flowHtml + benchHtml + kbHtml + examHtml;
+  const kbHtml = viewMode === 'demo' ? ''
+    : (curSec ? renderSectionBody(c, i, secs, s)
+      : '<section class="kb-section"><div class="kb-head"><h2>📚 全章知识总览与母题</h2>' +
+        '<div class="kb-demos">' + c.demos.map((x, j) => '<button class="chip' + (j === k && viewMode !== 'kb' ? ' on' : '') + '" data-jump="' + j + '">▶ ' + esc(x.t) + '</button>').join('') + '</div></div>' +
+        secDirCards + (c.kbhtml || '<div class="kb-card full"><div class="empty">本章内容整理中…</div></div>') + '</section>');
 
-  V.querySelectorAll('.mode-sw button').forEach(b => b.onclick = () => { viewMode = b.dataset.m; show(i, k); });
-  V.querySelectorAll('.flow-chip').forEach(b => b.onclick = () => go(+b.dataset.ch, 0));
-  const bindStageChips = () => V.querySelectorAll('#st-top .chip').forEach(b => b.onclick = () => go(i, +b.dataset.k));
+  V.innerHTML = topHtml + flowHtml + secStrip + benchHtml + kbHtml + examHtml;
+
+  V.querySelectorAll('.mode-sw button').forEach(b => b.onclick = () => { viewMode = b.dataset.m; show(i, k, s); });
+  V.querySelectorAll('.flow-chip').forEach(b => b.onclick = () => go(+b.dataset.ch, 0, -1));
+  V.querySelectorAll('[data-sec]').forEach(b => b.onclick = () => { const ns = +b.dataset.sec; ns >= 0 ? go(i, null, ns) : go(i, k, -1); });
+  const sp = $('#sec-prev'); if (sp) sp.onclick = () => s > 0 ? go(i, null, s - 1) : go(i, k, -1);
+  const sn = $('#sec-next'); if (sn) sn.onclick = () => go(i, null, s + 1);
+  const snc = $('#sec-nextch'); if (snc && c.next && c.next.length) snc.onclick = () => go(c.next[0], null, 0);
+  const skg = $('#sec-kg-go'); if (skg) skg.onclick = () => { window.KG_TARGET = skg.dataset.cid; location.hash = '#atlas'; };
+  const bindStageChips = () => V.querySelectorAll('#st-top .chip').forEach(b => b.onclick = () => go(i, +b.dataset.k, s));
   bindStageChips();
-  V.querySelectorAll('[data-jump]').forEach(b => b.onclick = () => { if (viewMode === 'kb') viewMode = 'all'; go(i, +b.dataset.jump); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  V.querySelectorAll('[data-jump]').forEach(b => b.onclick = () => { if (viewMode === 'kb') viewMode = 'all'; go(i, +b.dataset.jump, s); window.scrollTo({ top: 0, behavior: 'smooth' }); });
 
   const demoAsk = $('#demo-ask');
   if (demoAsk && d) demoAsk.onclick = () => openAskAI({ id: 'demo:' + i + '-' + k, title: d.t, chapterIdx: i, stem: (d.knowledge || '') + '\n' + (d.problem || ''), answer: d.answer || '' });
   V.querySelectorAll('.ex-card').forEach((card, idx) => {
     const bar = document.createElement('div'); bar.className = 'ex-ask-bar';
     bar.innerHTML = '<button class="btn ghost sm">💬 问大模型</button>';
-    bar.firstChild.onclick = () => openAskAI({ id: 'ex:' + i + '-' + idx, title: c.name + ' · 典型母题', chapterIdx: i, stem: card.innerText.replace('💬 问大模型', '').trim() });
+    bar.firstChild.onclick = () => openAskAI({ id: 'ex:' + i + '-' + s + '-' + idx, title: (curSec ? curSec.title : c.name) + ' · 典型母题', chapterIdx: i, stem: card.innerText.replace('💬 问大模型', '').trim() });
     card.appendChild(bar);
   });
   V.querySelectorAll('.ex-askq').forEach(b => b.onclick = () => {
@@ -1084,12 +1204,12 @@ function show(i, k) {
   });
   V.querySelectorAll('.ex-open').forEach(b => b.onclick = () => {
     const item = loadMyDemos().find(x => x.id === b.dataset.id); if (!item) return;
-    if (viewMode === 'kb') { viewMode = 'all'; show(i, k); }
+    if (viewMode === 'kb' || !$('#stage')) { viewMode = viewMode === 'kb' ? 'all' : 'demo'; show(i, k, s); }
     if (inst) { inst.destroy && inst.destroy(); inst = null; }
     inst = mountSpec(makeSpec(item.scene), $('#stage'));
     $('#st-top').innerHTML = '<span class="chip on">真题：' + esc(item.title) + '</span><button class="btn ghost sm" id="ex-ask-cur" style="margin-left:auto">💬 问大模型</button><button class="btn ghost sm" id="ex-back">返回教材演示</button>';
     $('#ex-ask-cur').onclick = () => openAskAI({ id: 'q:' + item.id, title: item.title, chapterIdx: i, stem: item.text || item.problem || item.title, answer: item.answer || '', imageRef: item.paper_id && item.page_no ? { paper_id: item.paper_id, page_no: item.page_no } : null });
-    $('#ex-back').onclick = () => show(i, k);
+    $('#ex-back').onclick = () => show(i, k, s);
     $('#p-task').innerHTML = (item.exam ? '<div class="pill warn" style="display:inline-block;margin-bottom:8px">' + esc(item.exam) + '</div>' : '') +
       '<div class="h">题目内容</div><div class="lead">' + esc(item.problem || item.text || item.title) + '</div>' +
       ((item.tags && item.tags.length) ? '<div class="h">考点标签</div><div class="rel-pills">' + item.tags.map(t => '<span class="rel-pill">' + esc(t) + '</span>').join('') + '</div>' : '');
@@ -1100,7 +1220,7 @@ function show(i, k) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 
-  if (d && viewMode !== 'kb') {
+  if (showBench) {
     const panes = V.querySelectorAll('.side .pane');
     V.querySelectorAll('.side .tab').forEach(t => t.onclick = () => { V.querySelectorAll('.side .tab').forEach(x => x.classList.toggle('on', x === t)); panes.forEach((p, n) => p.hidden = n !== +t.dataset.t); });
     initSoc(d.socratic || []);
