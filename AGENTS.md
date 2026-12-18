@@ -29,7 +29,7 @@ python3 app/build.py
 - 演示 = 纯 JSON 场景(view / params / pts / draw / read),表达式跑在**白名单解释器**里,无 eval;模型输出的场景必须先过 `scene.js` 的 validateScene。
 - 题设约束(中点、对称、垂足、交点)写成表达式,由推导保证,拖动时恒成立。
 - 拍照生题流水线必须**人工确认**后才入库;API Key 只存浏览器 localStorage。
-- 运行日志:`shell.html` 内置 AppLog + LogFile 模块——设置「运行日志文件」经 File System Access API 授权一次后,日志(请求端点/耗时/状态码/响应摘录/全局异常,Key 打码)静默追加写入本地 .log;IndexedDB 不可用时 3s 超时降级为会话内写入,不卡页面。`llm.js` 的 fetchJson/chat/discoverModels/testModel/generateScene 全链路埋点。诊断大模型连接问题先看日志文件。
+- 运行日志:默认落盘。`serve.py`(静态服务 + `POST /__log` 接收器)把 `shell.html` AppLog 的日志(请求端点/耗时/状态码/响应摘录/全局异常,Key 打码)自动追加写入 `logs/runtime.log`;App 端 fetch 失败(file:// 或服务器未开)静默跳过。`llm.js` 的 fetchJson/chat/discoverModels/testModel/generateScene 全链路埋点。诊断大模型连接问题先看 `logs/runtime.log`。开发/自托管一律用 `python3 serve.py [端口]`(等效并取代 http.server)。
 
 ## 仓库约定
 

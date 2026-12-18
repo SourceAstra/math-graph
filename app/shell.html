@@ -172,18 +172,23 @@ table.kt th,table.kt td{border:1px solid var(--rule);padding:5px 10px;text-align
 .flow-grp{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .flow-chip{border:1px solid var(--rule-2);background:var(--paper);color:var(--ink);border-radius:999px;padding:2px 10px;font-size:12px}
 .flow-chip:hover{border-color:var(--teal);color:var(--teal);background:var(--teal-tint)}
-.kb-section{margin-top:22px;max-width:1180px}
-.kb-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.kb-section{margin-top:8px;max-width:1080px}
+.kb-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .kb-head h2{font-family:var(--serif);font-size:1.25rem;color:var(--ink)}
 .kb-demos{display:flex;gap:6px;flex-wrap:wrap}
 .kb-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.kb-card{background:var(--card);border:1px solid var(--rule);border-radius:var(--r);padding:16px 20px;box-shadow:var(--shadow);font-size:14px}
+.kb-card{background:var(--card);border:1px solid var(--rule);border-radius:var(--r);padding:18px 22px;box-shadow:var(--shadow);font-size:14.5px;line-height:1.8}
 .kb-card.full{grid-column:1/-1}
 .kb-card .sec-h:first-child{margin-top:0}
-.kb-card ul{padding-left:1.3em;margin:6px 0}.kb-card li{margin:4px 0}.kb-card b{color:var(--teal)}
-.ex-card{background:var(--paper);border:1px solid var(--rule);border-left:3px solid var(--ochre);border-radius:10px;padding:12px 16px;margin-top:8px;display:grid;gap:8px}
-.ex-key{background:var(--ochre-tint);color:var(--ink);padding:7px 12px;border-radius:8px;font-size:13.5px}
-.ex-a{padding-top:4px;color:var(--ink-soft);font-size:13.5px}
+.kb-card ul{padding-left:1.35em;margin:8px 0}.kb-card li{margin:7px 0}.kb-card b{color:var(--teal)}
+.demo-cta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;border-radius:12px;background:var(--teal-tint);border:1px solid color-mix(in srgb,var(--teal) 24%,transparent);margin-bottom:14px;font-size:13px}
+.demo-cta b{color:var(--teal)}
+.ex-card{background:var(--paper);border:1px solid var(--rule);border-left:3px solid var(--ochre);border-radius:12px;padding:14px 18px;margin-top:10px;display:grid;gap:10px}
+.ex-key{background:var(--ochre-tint);color:var(--ink);padding:8px 13px;border-radius:8px;font-size:13.5px}
+.ans-fold{border:1px dashed var(--rule-2);border-radius:9px;padding:7px 12px;background:var(--card)}
+.ans-fold>summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--teal);list-style:none}
+.ans-fold>summary::-webkit-details-marker{display:none}
+.ex-a{padding-top:6px;color:var(--ink-soft);font-size:13.5px;line-height:1.75}
 /* 知识图谱总览 */
 .atlas-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
 .strand-sec{margin-bottom:26px}
@@ -227,7 +232,10 @@ table.kt th,table.kt td{border:1px solid var(--rule);padding:5px 10px;text-align
 .paper-img-box img{max-width:100%;height:auto;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.08);transition:max-width .2s}
 .paper-img-box.zoom img{max-width:none;width:160%}
 .pq-card{border:1px solid var(--rule);border-left:3px solid var(--teal);border-radius:12px;padding:12px 14px;background:var(--paper);margin-bottom:10px;display:grid;gap:8px}
-.pq-card.nodemo{border-left-color:var(--rule-2)}
+.pq-card.nodemo{border-left-color:var(--rule-2)}.pq-card.wrong{border-left-color:var(--danger)}
+.attempt-box{font-size:12.5px;padding:5px 9px;border-radius:7px;background:var(--paper2);border-left:2px solid var(--ochre);color:var(--ink-soft)}
+.diag-weak-bar{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:12px 14px;margin-bottom:14px;display:grid;gap:8px}
+.diag-box{border:1px solid color-mix(in srgb,var(--danger) 28%,transparent);background:color-mix(in srgb,var(--danger) 6%,var(--card));border-radius:10px;padding:8px 11px;font-size:12.5px;display:grid;gap:4px}
 .search-res{margin-top:12px;display:grid;gap:8px}
 .sr-item{border:1px solid var(--rule);border-radius:10px;padding:10px 14px;background:var(--paper);display:flex;justify-content:space-between;align-items:center;gap:10px}
 /* AI 助教抽屉 (全局问大模型) */
@@ -297,85 +305,33 @@ $('#atlas-btn').onclick = () => { location.hash = '#atlas'; };
 $('#papers-btn').onclick = () => { location.hash = '#papers'; };
 $('#settings-btn').onclick = () => { location.hash = '#settings'; };
 
-/* ═════════ 运行日志 → 本地日志文件(File System Access:设置里授权一次,之后静默追加写入) ═════════ */
+/* ═════════ 运行日志:自动追加写入 logs/runtime.log(经 serve.py 的 /__log;file:// 打开时静默跳过) ═════════ */
 const AppLog = (() => {
-  const LogFile = (() => {
-    const DB = 'mv2-logfile';
-    const race3s = p => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('idb-timeout')), 3000))]);
-    const tx = action => new Promise((res, rej) => {
-      const o = indexedDB.open(DB, 1);
-      o.onupgradeneeded = () => o.result.createObjectStore('h');
-      o.onsuccess = () => { try { action(o.result, res, rej); } catch (e) { try { o.result.close(); } catch (x) {} rej(e); } };
-      o.onerror = () => rej(o.error);
-      o.onblocked = () => rej(new Error('idb-blocked'));
-    });
-    // 某些内嵌浏览器 IndexedDB put 会永久挂起:一律加 3s 超时兜底,失败降级为会话内日志
-    const idb = {
-      get: async () => { try { return await race3s(tx((db, res, rej) => { const t = db.transaction('h').objectStore('h').get('h'); t.onsuccess = () => { res(t.result); try { db.close(); } catch (x) {} }; t.onerror = () => rej(t.error); })); } catch (e) { return null; } },
-      set: async h => { try { return await race3s(tx((db, res, rej) => { const t = db.transaction('h').objectStore('h'); h ? t.put(h, 'h') : t.delete('h'); t.oncomplete = () => { res(); try { db.close(); } catch (x) {} }; t.onerror = () => rej(t.error); })); } catch (e) { return false; } },
-    };
-    let handle = null, size = 0, pending = '', timer = null, on = false;
-    async function flush() {
-      if (!handle || !pending) return;
-      const txt = pending; pending = '';
-      try {
-        const w = await handle.createWritable({ keepExistingData: true });
-        await w.seek(size); await w.write(txt); await w.close();
-        size += txt.length;
-      } catch (e) { pending = txt + pending; }
+  const Sink = (() => {
+    let pending = [], timer = null;
+    async function send() {
+      if (!pending.length) return;
+      const body = pending.join('');
+      pending = [];
+      try { await fetch('/__log', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body, keepalive: true }); }
+      catch (e) { pending = pending.concat(lines2(body)).slice(-200); }   // file:// 或服务器未开时静默
     }
-    const queue = s => { pending += s; clearTimeout(timer); timer = setTimeout(flush, 1200); };
-    async function perm() {
-      if (!handle || !handle.queryPermission) return false;
-      const q = await handle.queryPermission({ mode: 'readwrite' });
-      if (q === 'granted') return true;
-      return (await handle.requestPermission({ mode: 'readwrite' })) === 'granted';
-    }
-    async function init() {
-      handle = await idb.get();
-      if (!handle || !handle.queryPermission) return '未启用(需 Chrome/Edge,在「设置 → 运行日志文件」开启)';
-      if (await perm()) { on = true; size = (await handle.getFile()).size; queue('── 会话开始 ' + new Date().toLocaleString() + ' ──\n'); return '已启用,追加写入 ' + handle.name; }
-      return '已选过文件,待页面交互后自动恢复写入';
-    }
-    async function pick() {
-      if (!window.showSaveFilePicker) return '此浏览器不支持(需 Chrome/Edge)';
-      try {
-        handle = await showSaveFilePicker({ suggestedName: 'math-graph-runtime.log', types: [{ description: '运行日志', accept: { 'text/plain': ['.log'] } }] });
-        const saved = await idb.set(handle); on = true; size = 0;
-        queue('── 日志启用 ' + new Date().toLocaleString() + ' ──\n'); await flush();
-        return saved ? '已启用:' + handle.name : '已启用(本次会话有效;该浏览器无法记住文件句柄)';
-      } catch (e) { return e && e.name === 'AbortError' ? '已取消' : String((e && e.message) || e); }
-    }
-    async function disable() { await flush(); on = false; handle = null; await idb.set(null); return '已停用'; }
-    document.addEventListener('click', async () => {
-      if (handle && handle.queryPermission && !on && await perm()) { on = true; size = (await handle.getFile()).size; queue('── 会话恢复 ' + new Date().toLocaleString() + ' ──\n'); }
-    }, { capture: true });
-    return { init, pick, disable, append: line => { if (on) queue(line); } };
+    const lines2 = b => b.endsWith('\n') ? [b] : [b + '\n'];
+    const flush = () => { clearTimeout(timer); return send(); };
+    const append = line => { pending.push(line); clearTimeout(timer); timer = setTimeout(send, 1500); };
+    return { append };
   })();
 
-  try { localStorage.removeItem('mv2-applog'); } catch (e) {}   // 清理旧版页面日志残留
   const buf = [];
   const push = (level, tag, msg, detail) => {
     buf.push({ t: Date.now(), level, tag, msg: String(msg == null ? '' : msg), detail: detail == null ? '' : String(detail) });
     if (buf.length > 500) buf.splice(0, buf.length - 500);
     const e = buf[buf.length - 1];
-    LogFile.append(new Date().toLocaleTimeString() + ' [' + level.toUpperCase() + '][' + tag + '] ' + e.msg + (e.detail ? '\n    ' + e.detail.replace(/\n/g, '\n    ') : '') + '\n');
+    Sink.append(new Date().toLocaleTimeString() + ' [' + level.toUpperCase() + '][' + tag + '] ' + e.msg + (e.detail ? '\n    ' + e.detail.replace(/\n/g, '\n    ') : '') + '\n');
   };
   window.addEventListener('error', e => push('err', 'JS异常', e.message, (e.filename || '') + ':' + (e.lineno || '?')));
   window.addEventListener('unhandledrejection', e => push('err', '未处理Promise', String((e.reason && e.reason.message) || e.reason)));
-  LogFile.init().then(s => push('info', '日志文件', s));
-  document.addEventListener('click', async e => {
-    if (e.target.id === 'logf-btn') {
-      const b = e.target; b.textContent = '处理中…';
-      b.textContent = await window.AppLog.pickLogFile();
-      setTimeout(() => { b.textContent = '启用 / 选择日志文件'; }, 2500);
-    }
-    if (e.target.id === 'logf-off') {
-      const b = e.target; b.textContent = await window.AppLog.disableLogFile();
-      setTimeout(() => { b.textContent = '停用'; }, 1500);
-    }
-  });
-  window.AppLog = { push, all: () => buf.slice(), pickLogFile: () => LogFile.pick(), disableLogFile: () => LogFile.disable() };
+  window.AppLog = { push, all: () => buf.slice() };
   return window.AppLog;
 })();
 AppLog.push('info', '应用', '启动完成 · ' + CHAPTERS.length + ' 章 / ' + CHAPTERS.reduce((n, c) => n + c.demos.length, 0) + ' 个演示');
@@ -395,8 +351,41 @@ function buildConceptIndex() {
 
 function syncTopNav() {
   $('#atlas-btn').classList.toggle('on', cur.i === -5);
-  $('#papers-btn').classList.toggle('on', cur.i === -1 || cur.i === -2 || cur.i === -6 || cur.i === -7);
+  $('#papers-btn').classList.toggle('on', cur.i === -1 || cur.i === -2 || cur.i === -6 || cur.i === -7 || cur.i === -8);
   $('#settings-btn').classList.toggle('on', cur.i === -3);
+}
+const MARK_META = {
+  wrong: { lb: '✗ 错题', cls: 'fail', isWrong: true },
+  partial: { lb: '◐ 半对', cls: 'warn', isWrong: true },
+  blank: { lb: '□ 空白未做', cls: 'warn', isWrong: true },
+  starred: { lb: '★ 重点标注', cls: 'warn', isWrong: true },
+  correct: { lb: '✓ 已做对', cls: 'ok', isWrong: false },
+  clean: { lb: '○ 新卷未做', cls: '', isWrong: false },
+};
+function conceptInfo(cid) {
+  return ((window.KG_BASE && KG_BASE.concepts) || []).find(x => x.id === cid) || null;
+}
+function jumpToConceptSec(cid) {
+  const cp = conceptInfo(cid);
+  if (!cp) return;
+  const secs = (CHAPTERS[cp.ch] && CHAPTERS[cp.ch].sections) || [];
+  const si = secs.findIndex(s => s.concept_id === cid);
+  go(cp.ch, null, si >= 0 ? si : -1, 'kb');
+}
+function buildPitfallsFor(questions) {
+  const chSet = new Set();
+  questions.forEach(q => {
+    if (q.primary_ch != null) chSet.add(q.primary_ch);
+    (q.related_chs || []).forEach(c => chSet.add(c));
+  });
+  const lines = [];
+  chSet.forEach(ci => {
+    const ch = CHAPTERS[ci]; if (!ch) return;
+    (ch.sections || []).forEach(sec => {
+      if (sec.pitfalls && sec.pitfalls.length) lines.push(sec.title + '：' + sec.pitfalls.map(p => p[0] + '→' + p[1]).join('；'));
+    });
+  });
+  return lines.join('\n');
 }
 
 /* 目录:年级 → 册 → 章 → 节（四级展开导航） */
@@ -430,8 +419,9 @@ $('#nav').innerHTML = '<input class="search" id="q" placeholder="搜索章节 / 
 $('#q').oninput = e => renderNav(e.target.value);
 
 /* 路由 */
-let cur = { i: 0, k: 0, s: -1 }, inst = null, labImg = '', labBusy = null, viewMode = 'all', atlasView = 'graph', atlasGrade = '全部', atlasOnlyTodo = false, bankFilter = 'all';
-function go(i, k, s) {
+let cur = { i: 0, k: 0, s: -1 }, inst = null, labImg = '', labBusy = null, viewMode = 'kb', atlasView = 'graph', atlasGrade = '全部', atlasOnlyTodo = false, bankFilter = 'all';
+function go(i, k, s, mode) {
+  if (mode) viewMode = mode;
   if (s != null && s >= 0 && k == null) { location.hash = '#' + i + '-s' + s; return; }
   location.hash = '#' + i + '-' + (k || 0) + (s != null && s >= 0 ? '-s' + s : '');
 }
@@ -440,6 +430,7 @@ window.onhashchange = () => {
   if (!h || h === '#' || h === '#atlas') return showAtlas();
   if (h === '#papers') return showPapers();
   if (h === '#bank') return showBank();
+  if (h === '#diagnosis') return showDiagnosis();
   if (h.startsWith('#paper-')) { const m = h.match(/^#paper-([^-]+)-(\d+)$/); if (m) return showPaperReader(m[1], +m[2]); }
   if (h === '#lab') return showLab();
   if (h.startsWith('#lab-ch-')) return showLab(null, +h.slice(8));
@@ -474,18 +465,20 @@ function ansPane(a) {
 }
 
 function hubTabs(active) {
-  const cnt = loadMyDemos().length;
+  const all = loadMyDemos(), todoCnt = all.filter(x => x.mastery !== 'ok').length;
   return '<div class="set-tabs" style="margin-bottom:14px">' +
-    '<button class="set-tab' + (active === 'papers' ? ' on' : '') + '" id="hb-papers">📄 试卷库 (PDF / DOCX)</button>' +
+    '<button class="set-tab' + (active === 'papers' ? ' on' : '') + '" id="hb-papers">📄 试卷库</button>' +
     '<button class="set-tab' + (active === 'lab' ? ' on' : '') + '" id="hb-lab">✨ 拍照 / 单题生题</button>' +
-    '<button class="set-tab' + (active === 'bank' ? ' on' : '') + '" id="hb-bank">📒 我的错题本 (' + cnt + ')</button>' +
+    '<button class="set-tab' + (active === 'bank' ? ' on' : '') + '" id="hb-bank">📒 我的错题本 (' + todoCnt + '/' + all.length + ')</button>' +
+    '<button class="set-tab' + (active === 'diag' ? ' on' : '') + '" id="hb-diag">🧠 错题综合分析</button>' +
     '</div>';
 }
 function bindHubTabs() {
-  const a = $('#hb-papers'), b = $('#hb-lab'), c = $('#hb-bank');
+  const a = $('#hb-papers'), b = $('#hb-lab'), c = $('#hb-bank'), d = $('#hb-diag');
   if (a) a.onclick = () => { location.hash = '#papers'; };
   if (b) b.onclick = () => { location.hash = '#lab'; };
   if (c) c.onclick = () => { location.hash = '#bank'; };
+  if (d) d.onclick = () => { location.hash = '#diagnosis'; };
 }
 
 /* ═════════ 自定义题目实验室 (拍照 / 文本 → 自动归属章节 → 校验入库) ═════════ */
@@ -671,7 +664,7 @@ function showSettings(subTab) {
 
   let pool = Store.getPoolSync();
   const V = $('#view');
-  const APP_NAMES = { tutor: '题目 AI 助教', paper_extract: '试卷 AI 拆解', scene_gen: '动态演示生成', connection_test: '连通性测试' };
+  const APP_NAMES = { tutor: '题目 AI 助教', paper_extract: '试卷 AI 拆解', scene_gen: '动态演示生成', diagnose: '错题综合分析', connection_test: '连通性测试' };
 
   const loadUsage = async (force) => {
     if (!force && (setState.usage || setState.usageLoading)) return;
@@ -809,7 +802,6 @@ function showSettings(subTab) {
       const b = setState.budget;
       const presets = [1, 2, 5, 10, 20, 50, 0];
       body = '<div class="card"><div class="pane">' +
-        '<div class="set-head"><div><div class="h">运行日志文件</div><div style="font-size:12.5px;color:var(--ink-soft)">将运行日志(每次模型请求的地址、耗时、状态码、响应摘录与页面异常)自动追加写入本地 .log 文件,用于定位大模型连接等问题;Chrome/Edge 授权一次即可,之后静默写入</div></div><div class="btns"><button class="btn sm" id="logf-btn">启用 / 选择日志文件</button><button class="btn ghost sm" id="logf-off">停用</button></div></div>' +
         '<div class="set-head"><div><div class="h">每日预算上限</div><div style="font-size:12.5px;color:var(--ink-soft)">防止误触或连续识图造成超额开销；连通性测试不计入预算阻断</div></div></div>' +
         (!b ? '<div class="empty">正在读取预算配置…</div>' :
           renderBudgetBar(b, true) +
@@ -1047,7 +1039,7 @@ function showAtlas() {
         '<span style="margin-left:auto;font-size:12.5px;color:var(--ink-soft)">共 ' + CHAPTERS.length + ' 章 · ' + CHAPTERS.reduce((a, c) => a + ((c.sections && c.sections.length) || 0), 0) + ' 个教材小节 · ' + ((window.KG_BASE && KG_BASE.concepts.length) || 0) + ' 个核心概念 · ' + CHAPTERS.reduce((a, c) => a + c.demos.length, 0) + ' 个交互演示' + (my.length ? ' · 已沉淀 ' + my.length + ' 道真题' : '') + '</span></div>' +
         '<div id="kg-host"></div>';
       V.querySelectorAll('[data-av]').forEach(b => b.onclick = () => { atlasView = b.dataset.av; drawAtlas(); });
-      KGView.render($('#kg-host'), { onOpenDemo: (ch, k, s) => go(ch, k, s), onAskAI: openAskAI });
+      KGView.render($('#kg-host'), { onOpenDemo: (ch, k, s) => go(ch, k, s, 'kb'), onAskAI: openAskAI });
       return;
     }
     const bar = '<div class="atlas-bar">' + modeSw + grades.map(g => '<button class="chip' + (atlasGrade === g ? ' on' : '') + '" data-g="' + g + '">' + g + '</button>').join('') +
@@ -1069,34 +1061,35 @@ function showAtlas() {
     V.querySelectorAll('[data-av]').forEach(b => b.onclick = () => { atlasView = b.dataset.av; drawAtlas(); });
     V.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { atlasGrade = b.dataset.g; drawAtlas(); });
     const td = $('#at-todo'); if (td) td.onclick = () => { atlasOnlyTodo = !atlasOnlyTodo; drawAtlas(); };
-    V.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(+b.dataset.go, +(b.dataset.k || 0)));
+    V.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(+b.dataset.go, +(b.dataset.k || 0), -1, b.dataset.k != null ? 'demo' : 'kb'));
   };
   drawAtlas();
 }
 
-function renderSectionBody(c, i, secs, sIdx) {
+function renderSectionBody(c, i, secs, sIdx, demoBanner) {
   const sec = secs[sIdx];
   const cp = (window.KG_BASE && KG_BASE.concepts || []).find(x => x.id === sec.concept_id);
-  const conceptsCard = (sec.concepts && sec.concepts.length) ? '<div class="kb-card"><div class="sec-h def">核心概念与定理</div><ul>' +
+  const conceptsCard = (sec.concepts && sec.concepts.length) ? '<div class="kb-card"><div class="sec-h def">💡 核心概念（记准这几条）</div><ul>' +
     sec.concepts.map(([t, desc]) => '<li><b>' + esc(t) + '</b>：' + desc + '</li>').join('') + '</ul></div>' : '';
-  const methodsCard = (sec.methods && sec.methods.length) ? '<div class="kb-card"><div class="sec-h method">解题通法与几何模型</div><ul>' +
+  const methodsCard = (sec.methods && sec.methods.length) ? '<div class="kb-card"><div class="sec-h method">🧭 解题思路与几何模型</div><ul>' +
     sec.methods.map(([t, desc]) => '<li><b>' + esc(t) + '</b>：' + desc + '</li>').join('') + '</ul></div>' : '';
-  const examplesCard = (sec.examples && sec.examples.length) ? '<div class="kb-card full"><div class="sec-h formula">本节典型例题与举一反三（' + sec.examples.length + '）</div>' +
-    sec.examples.map(ex => '<div class="ex-card"><div class="ex-q"><b>【例题】</b>' + ex.q + '</div>' +
-      '<div class="ex-key"><b>【破题关键】</b>' + ex.key + '</div>' +
-      '<div class="ex-a"><b>【规范解答】</b>' + ex.a + '</div>' +
-      (ex.variant ? '<div class="ex-var"><b>【举一反三变式】</b>' + ex.variant + '</div>' : '') + '</div>').join('') + '</div>' : '';
-  const pitfallsCard = (sec.pitfalls && sec.pitfalls.length) ? '<div class="kb-card full"><div class="sec-h warn">本节易错避坑对照</div><table class="kt"><tr><th>常见错法</th><th>正确做法与原因</th></tr>' +
+  const examplesCard = (sec.examples && sec.examples.length) ? '<div class="kb-card full"><div class="sec-h formula">✏️ 典型母题练一练（' + sec.examples.length + '）</div>' +
+    sec.examples.map(ex => '<div class="ex-card"><div class="ex-q"><b>【题目】</b>' + ex.q + '</div>' +
+      '<div class="ex-key"><b>【思路点拨】</b>' + ex.key + '</div>' +
+      '<details class="ans-fold"><summary>👁 先自己想一想，点击查看规范解答</summary><div class="ex-a">' + ex.a + '</div></details>' +
+      (ex.variant ? '<div class="ex-var"><b>【举一反三】</b>' + ex.variant + '</div>' : '') + '</div>').join('') + '</div>' : '';
+  const pitfallsCard = (sec.pitfalls && sec.pitfalls.length) ? '<div class="kb-card full"><div class="sec-h warn">⚠️ 容易踩的坑（避坑对照）</div><table class="kt"><tr><th>常见错法</th><th>正确理解与原因</th></tr>' +
     sec.pitfalls.map(([w, r]) => '<tr><td>' + w + '</td><td>' + r + '</td></tr>').join('') + '</table></div>' : '';
   const prevBtn = sIdx > 0
     ? '<button class="btn ghost sm" id="sec-prev">← 上一节：' + esc(secs[sIdx - 1].title) + '</button>'
-    : '<button class="btn ghost sm" id="sec-prev">← 返回全章概览</button>';
+    : '<button class="btn ghost sm" id="sec-prev">← 返回全章知识点概览</button>';
   const nextBtn = sIdx + 1 < secs.length
     ? '<button class="btn sm" id="sec-next">下一节：' + esc(secs[sIdx + 1].title) + ' →</button>'
     : (c.next && c.next.length && CHAPTERS[c.next[0]] ? '<button class="btn sm" id="sec-nextch">下一衔接章：' + esc(CHAPTERS[c.next[0]].name) + ' →</button>' : '');
   return '<section class="kb-section"><div class="kb-head"><div><h2>📖 ' + esc(sec.title) + '</h2>' +
-    '<div style="font-size:13px;color:var(--ink-soft);margin-top:2px">' + esc(sec.summary || '') + '</div></div>' +
+    '<div style="font-size:13.5px;color:var(--ink-soft);margin-top:3px">' + esc(sec.summary || '') + '</div></div>' +
     (cp ? '<button class="btn ghost sm" id="sec-kg-go" data-cid="' + esc(cp.id) + '">🕸 图谱关联：' + esc(cp.name) + ' →</button>' : '') + '</div>' +
+    (demoBanner || '') +
     '<div class="kb-grid">' + conceptsCard + methodsCard + examplesCard + pitfallsCard + '</div>' +
     '<div class="sec-pager">' + prevBtn + '<span style="font-size:12px;color:var(--ink-faint)">第 ' + (sIdx + 1) + ' / ' + secs.length + ' 节</span>' + nextBtn + '</div></section>';
 }
@@ -1108,6 +1101,8 @@ function show(i, k, s = -1, autoSecDemo = false) {
   const curSec = s >= 0 ? secs[s] : null;
   if (autoSecDemo && curSec && curSec.demo_ks && curSec.demo_ks.length) k = curSec.demo_ks[0];
   if (!c.demos[k]) k = 0;
+  if (!['kb', 'demo', 'exam'].includes(viewMode)) viewMode = 'kb';
+  if (viewMode === 'demo' && !c.demos.length) viewMode = 'kb';
   if (inst) { inst.destroy && inst.destroy(); inst = null; }
   cur = { i, k, s }; const d = c.demos[k];
   $('#crumb').textContent = ''; $('#title').textContent = '';
@@ -1115,7 +1110,8 @@ function show(i, k, s = -1, autoSecDemo = false) {
   renderNav($('#q').value); $('#nav').classList.remove('open');
 
   const V = $('#view');
-  const modes = [['all', '演示 + 精讲'], ['demo', '专注演示'], ['kb', '专注精讲']];
+  const myList = loadMyDemos().filter(x => x.primary_ch === i || (x.related_chs || []).includes(i));
+  const modes = [['kb', '📖 知识点'], ['demo', '🎛 交互演示' + (c.demos.length ? ' (' + c.demos.length + ')' : '')], ['exam', '📝 真题练习' + (myList.length ? ' (' + myList.length + ')' : '')]];
   const topHtml = '<div class="ch-top"><div><div class="crumb">' + esc(c.grade + ' · ' + c.vol + (c.strand ? ' · ' + c.strand : '')) + '</div><h1 class="title">' + esc(c.name) + (curSec ? ' <span style="font-size:1.1rem;font-weight:500;color:var(--teal)">/ ' + esc(curSec.title) + '</span>' : '') + '</h1></div>' +
     '<div class="mode-sw">' + modes.map(([m, lb]) => '<button data-m="' + m + '"' + (viewMode === m ? ' class="on"' : '') + '>' + lb + '</button>').join('') + '</div></div>';
 
@@ -1125,21 +1121,21 @@ function show(i, k, s = -1, autoSecDemo = false) {
     (prevs ? '<div class="flow-grp"><span>前置基础：</span>' + prevs + '</div>' : '') +
     (nexts ? '<div class="flow-grp"><span>后续衔接：</span>' + nexts + '</div>' : '') + '</div>' : '';
 
-  const secStrip = secs.length ? '<div class="sec-strip">' +
-    '<button class="sec-pill' + (s < 0 ? ' on' : '') + '" data-sec="-1">📋 全章概览</button>' +
+  const secStrip = (secs.length && viewMode === 'kb') ? '<div class="sec-strip">' +
+    '<button class="sec-pill' + (s < 0 ? ' on' : '') + '" data-sec="-1">📋 全章知识点概览</button>' +
     secs.map((sc, idx) => '<button class="sec-pill' + (s === idx ? ' on' : '') + '" data-sec="' + idx + '">' + esc(sc.title) + (sc.demo_ks && sc.demo_ks.length ? ' ▶' : '') + '</button>').join('') +
     '</div>' : '';
 
   const boundSet = new Set(curSec && curSec.demo_ks ? curSec.demo_ks : []);
   const chips = c.demos.map((x, j) => '<button class="chip' + (j === k ? ' on' : '') + '" data-k="' + j + '">' + (boundSet.has(j) ? '★ ' : '') + esc(x.t) + '</button>').join('');
-  const showBench = d && viewMode !== 'kb' && (s < 0 || !curSec || !curSec.demo_ks || curSec.demo_ks.length > 0 || viewMode === 'demo');
-  const benchHtml = showBench ? '<div class="bench"><div class="card"><div class="stage-top" id="st-top">' + chips + '<span class="tag">原生演示</span><button class="btn ghost sm" id="demo-ask">💬 问大模型</button></div>' +
+  const showBench = !!(d && viewMode === 'demo');
+  const benchHtml = showBench ? '<div class="bench"><div class="card"><div class="stage-top" id="st-top">' + chips +
+    '<span class="tag">原生演示</span><button class="btn ghost sm" id="demo-ask">💬 问大模型</button><button class="btn ghost sm" id="demo-back-kb">📖 回到知识点</button></div>' +
     '<div class="stage"><div id="stage"></div></div></div>' +
     '<div class="card side"><div class="tabs"><button class="tab on" data-t="0">动手任务</button><button class="tab" data-t="1">思维引导</button><button class="tab" data-t="2">参考答案</button></div>' +
     '<div class="pane" id="p-task">' + demoBriefPane(d) + '</div><div class="pane" id="p-soc" hidden>' + socPane(d.socratic || []) + '</div><div class="pane" id="p-ans" hidden>' + ansPane(d.answer) + '</div></div></div>' : '';
 
-  const myList = loadMyDemos().filter(x => x.primary_ch === i || (x.related_chs || []).includes(i));
-  const examHtml = viewMode !== 'demo' ? '<section class="kb-section exam-sec"><div class="kb-head"><h2>📝 本章关联真题与错题（' + myList.length + '）</h2>' +
+  const examHtml = viewMode === 'exam' ? '<section class="kb-section exam-sec"><div class="kb-head"><h2>📝 本章关联真题与错题（' + myList.length + '）</h2>' +
     '<button class="btn ghost sm" id="ch-add-exam">+ 拍照录入本题到本章 →</button></div>' +
   (myList.length ? '<div class="exam-grid">' + myList.map(x => {
       const isPri = x.primary_ch === i, hasScene = x.scene && x.scene.view;
@@ -1157,31 +1153,35 @@ function show(i, k, s = -1, autoSecDemo = false) {
     }).join('') + '</div>' : '<div class="kb-card full" style="color:var(--ink-soft);font-size:13.5px">还没有归属到本章的月考/期中真题。点击右上角「+ 拍照录入本题到本章」或去「📄 试卷库」整卷导入。</div>') +
     '</section>' : '';
 
-  const secDirCards = (s < 0 && secs.length) ? '<div class="kb-card full" style="margin-bottom:16px"><div class="sec-h">本章全部小节精讲（共 ' + secs.length + ' 节 · 点击进入独立精讲页）</div>' +
+  const secDemoIds = curSec && curSec.demo_ks && curSec.demo_ks.length ? curSec.demo_ks : (s < 0 ? c.demos.map((_, j) => j) : []);
+  const demoBanner = secDemoIds.length ? '<div class="demo-cta"><b>🎛 配套交互演示（边拖图边理解）：</b>' +
+    secDemoIds.map(j => '<button class="btn sm" data-jump="' + j + '">▶ ' + esc(c.demos[j].t) + '</button>').join('') + '</div>' : '';
+
+  const secDirCards = (s < 0 && secs.length) ? '<div class="kb-card full" style="margin-bottom:16px"><div class="sec-h">本章知识点目录（共 ' + secs.length + ' 节 · 点击直达每节知识点）</div>' +
     '<div class="atlas-grid" style="margin-top:10px">' + secs.map((sc, idx) =>
       '<div class="atlas-card" style="padding:11px 14px"><div class="atlas-meta"><span>第 ' + (idx + 1) + ' 节</span><span>' + ((sc.examples && sc.examples.length) || 0) + ' 例题' + (sc.demo_ks && sc.demo_ks.length ? ' · ▶演示' : '') + '</span></div>' +
       '<button class="atlas-title" data-sec="' + idx + '">' + esc(sc.title) + '</button>' +
       '<div class="atlas-sum">' + esc(sc.summary || '') + '</div></div>'
     ).join('') + '</div></div>' : '';
 
-  const kbHtml = viewMode === 'demo' ? ''
-    : (curSec ? renderSectionBody(c, i, secs, s)
-      : '<section class="kb-section"><div class="kb-head"><h2>📚 全章知识总览与母题</h2>' +
-        '<div class="kb-demos">' + c.demos.map((x, j) => '<button class="chip' + (j === k && viewMode !== 'kb' ? ' on' : '') + '" data-jump="' + j + '">▶ ' + esc(x.t) + '</button>').join('') + '</div></div>' +
-        secDirCards + (c.kbhtml || '<div class="kb-card full"><div class="empty">本章内容整理中…</div></div>') + '</section>');
+  const kbHtml = viewMode !== 'kb' ? ''
+    : (curSec ? renderSectionBody(c, i, secs, s, demoBanner)
+      : '<section class="kb-section"><div class="kb-head"><h2>📚 全章知识点总览</h2></div>' +
+        demoBanner + secDirCards + (c.kbhtml || '<div class="kb-card full"><div class="empty">本章内容整理中…</div></div>') + '</section>');
 
   V.innerHTML = topHtml + flowHtml + secStrip + benchHtml + kbHtml + examHtml;
 
   V.querySelectorAll('.mode-sw button').forEach(b => b.onclick = () => { viewMode = b.dataset.m; show(i, k, s); });
-  V.querySelectorAll('.flow-chip').forEach(b => b.onclick = () => go(+b.dataset.ch, 0, -1));
-  V.querySelectorAll('[data-sec]').forEach(b => b.onclick = () => { const ns = +b.dataset.sec; ns >= 0 ? go(i, null, ns) : go(i, k, -1); });
-  const sp = $('#sec-prev'); if (sp) sp.onclick = () => s > 0 ? go(i, null, s - 1) : go(i, k, -1);
-  const sn = $('#sec-next'); if (sn) sn.onclick = () => go(i, null, s + 1);
-  const snc = $('#sec-nextch'); if (snc && c.next && c.next.length) snc.onclick = () => go(c.next[0], null, 0);
+  V.querySelectorAll('.flow-chip').forEach(b => b.onclick = () => go(+b.dataset.ch, 0, -1, 'kb'));
+  V.querySelectorAll('[data-sec]').forEach(b => b.onclick = () => { const ns = +b.dataset.sec; viewMode = 'kb'; ns >= 0 ? go(i, null, ns, 'kb') : go(i, k, -1, 'kb'); });
+  const sp = $('#sec-prev'); if (sp) sp.onclick = () => s > 0 ? go(i, null, s - 1, 'kb') : go(i, k, -1, 'kb');
+  const sn = $('#sec-next'); if (sn) sn.onclick = () => go(i, null, s + 1, 'kb');
+  const snc = $('#sec-nextch'); if (snc && c.next && c.next.length) snc.onclick = () => go(c.next[0], null, 0, 'kb');
   const skg = $('#sec-kg-go'); if (skg) skg.onclick = () => { window.KG_TARGET = skg.dataset.cid; location.hash = '#atlas'; };
-  const bindStageChips = () => V.querySelectorAll('#st-top .chip').forEach(b => b.onclick = () => go(i, +b.dataset.k, s));
+  const bindStageChips = () => V.querySelectorAll('#st-top .chip').forEach(b => b.onclick = () => go(i, +b.dataset.k, s, 'demo'));
   bindStageChips();
-  V.querySelectorAll('[data-jump]').forEach(b => b.onclick = () => { if (viewMode === 'kb') viewMode = 'all'; go(i, +b.dataset.jump, s); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  V.querySelectorAll('[data-jump]').forEach(b => b.onclick = () => { viewMode = 'demo'; show(i, +b.dataset.jump, s); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  const backKb = $('#demo-back-kb'); if (backKb) backKb.onclick = () => { viewMode = 'kb'; show(i, k, s); };
 
   const demoAsk = $('#demo-ask');
   if (demoAsk && d) demoAsk.onclick = () => openAskAI({ id: 'demo:' + i + '-' + k, title: d.t, chapterIdx: i, stem: (d.knowledge || '') + '\n' + (d.problem || ''), answer: d.answer || '' });
@@ -1204,7 +1204,7 @@ function show(i, k, s = -1, autoSecDemo = false) {
   });
   V.querySelectorAll('.ex-open').forEach(b => b.onclick = () => {
     const item = loadMyDemos().find(x => x.id === b.dataset.id); if (!item) return;
-    if (viewMode === 'kb' || !$('#stage')) { viewMode = viewMode === 'kb' ? 'all' : 'demo'; show(i, k, s); }
+    if (viewMode !== 'demo' || !$('#stage')) { viewMode = 'demo'; show(i, k, s); }
     if (inst) { inst.destroy && inst.destroy(); inst = null; }
     inst = mountSpec(makeSpec(item.scene), $('#stage'));
     $('#st-top').innerHTML = '<span class="chip on">真题：' + esc(item.title) + '</span><button class="btn ghost sm" id="ex-ask-cur" style="margin-left:auto">💬 问大模型</button><button class="btn ghost sm" id="ex-back">返回教材演示</button>';
@@ -1230,121 +1230,174 @@ function show(i, k, s = -1, autoSecDemo = false) {
   }
 }
 /* ═════════ 试卷与错题中心: 试卷库 + 我的错题本 + 双栏原卷伴读 ═════════ */
+let paperGradeFlt = '全部', paperTypeFlt = '全部', bankChFlt = '', bankCidFlt = '', prMarkFlt = 'all';
+let diagState = { scope: 'todo', exam: '', ch: '', includeImages: true, busy: false, err: '' };
+let diagOp = null;
+
 async function showPapers() {
   if (inst) { inst.destroy && inst.destroy(); inst = null; }
   cur = { i: -6, k: 0 };
   $('#crumb').textContent = '试卷与错题中心';
-  $('#title').textContent = '试卷导入 · 拍照生题 · 错题沉淀';
+  $('#title').textContent = '真题试卷库 · 错题攻坚本 · AI 综合诊断';
   renderNav($('#q').value); $('#nav').classList.remove('open');
 
   const V = $('#view');
   const papers = await Store.listPapers();
-  V.innerHTML = hubTabs('papers') +
-    (!Store.isDesktop() ? '<div class="kb-card full" style="border-left:4px solid var(--ochre);margin-bottom:14px"><div class="h">当前为纯单文件浏览模式</div><div style="font-size:13.5px;color:var(--ink-soft)">PDF / DOCX 整卷解析与全文检索需连接本地后端，请在项目根目录运行：<code style="padding:2px 8px;background:var(--paper2);border-radius:6px">python3 desktop/server.py</code>；单题拍照可直接切到「✨ 拍照 / 单题生题」。</div></div>' : '') +
-    '<div class="hub-grid">' +
-      '<div style="display:flex;flex-direction:column;gap:16px">' +
-        '<div class="card"><div class="pane">' +
-          '<div class="h">🔍 检索全库原卷与错题</div>' +
-          '<div class="key-row" style="margin-top:8px"><input class="set-in" id="pk-q" placeholder="输入题干关键词、考点或试卷名，如 矩形折叠 / 将军饮马 / 台风…"><button class="btn" id="pk-go">检索</button></div>' +
-          '<div id="pk-res"></div>' +
-        '</div></div>' +
-        '<div class="card"><div class="pane"><div class="h">📚 已入库试卷（' + papers.length + '）</div>' +
-          (papers.length ? '<div class="exam-grid">' + papers.map(p => '<div class="exam-card"><div class="exam-top"><span class="pill ok">' + esc(p.file_type.toUpperCase()) + '</span>' +
-            (p.grade ? '<span class="pill">' + esc(p.grade) + '</span>' : '') + (p.exam_type ? '<span class="pill warn">' + esc(p.exam_type) + '</span>' : '') +
-            '<span class="pill">' + p.page_count + ' 页 · ' + (p.q_count || 0) + ' 题</span></div>' +
-            '<div class="exam-title">' + esc(p.title) + '</div>' +
-            '<div class="exam-foot"><button class="link pk-del" data-id="' + esc(p.id) + '" style="color:var(--danger)">删除</button>' +
-            '<button class="btn sm pk-open" data-id="' + esc(p.id) + '">📖 双栏伴读</button></div></div>').join('') + '</div>'
-            : '<div class="empty">还没有导入试卷，可在右侧拖入 PDF / DOCX 整卷导入</div>') +
-        '</div></div>' +
-      '</div>' +
-      '<div class="card hub-side"><div class="pane">' +
-        '<div class="h">📤 导入新试卷</div>' +
-        '<div style="font-size:12.5px;color:var(--ink-soft);margin-bottom:10px">支持 PDF / Word(.docx) / 图片。上传后自动保留原卷、逐页生成高清图并支持 AI 拆题入库。</div>' +
-        '<input type="file" id="pk-file" accept=".pdf,.docx,image/*" hidden>' +
-        '<div class="dropzone" id="pk-drop">📄 点击选择或拖拽 PDF / DOCX / 图片到此处</div>' +
-        '<div id="pk-fname" style="font-size:12.5px;color:var(--teal);margin:-4px 0 8px;font-weight:600"></div>' +
-        '<div style="display:grid;gap:10px">' +
-          '<label class="set-field">试卷标题<input class="set-in" id="pk-title" placeholder="留空自动使用文件名"></label>' +
-          '<div class="set-grid" style="margin:0">' +
-            '<label class="set-field">考试类型<select class="set-in" id="pk-type"><option>月考</option><option>期中</option><option>期末</option><option>周测</option><option>真题模拟</option></select></label>' +
-            '<label class="set-field">年级<select class="set-in" id="pk-grade"><option>八年级</option><option>七年级</option><option>九年级</option></select></label>' +
-          '</div>' +
-          '<button class="btn" id="pk-up"' + (Store.isDesktop() ? '' : ' disabled') + '>上传并解析原卷</button>' +
-          '<div id="pk-up-msg" style="font-size:12.5px;color:var(--ink-soft)"></div>' +
+  const drawPapers = () => {
+    const filtered = papers.filter(p => (paperGradeFlt === '全部' || p.grade === paperGradeFlt) && (paperTypeFlt === '全部' || p.exam_type === paperTypeFlt));
+    V.innerHTML = hubTabs('papers') +
+      (!Store.isDesktop() ? '<div class="kb-card full" style="border-left:4px solid var(--ochre);margin-bottom:14px"><div class="h">当前为纯单文件浏览模式</div><div style="font-size:13.5px;color:var(--ink-soft)">PDF / DOCX 整卷解析与全文检索需连接本地后端，请在项目根目录运行：<code style="padding:2px 8px;background:var(--paper2);border-radius:6px">python3 desktop/server.py</code>；单题拍照可直接切到「✨ 拍照 / 单题生题」。</div></div>' : '') +
+      '<div class="hub-grid">' +
+        '<div style="display:flex;flex-direction:column;gap:16px">' +
+          '<div class="card"><div class="pane">' +
+            '<div class="h">🔍 检索全库原卷与错题</div>' +
+            '<div class="key-row" style="margin-top:8px"><input class="set-in" id="pk-q" placeholder="输入题干关键词、考点或试卷名，如 矩形折叠 / 将军饮马 / 台风…"><button class="btn" id="pk-go">检索</button></div>' +
+            '<div id="pk-res"></div>' +
+          '</div></div>' +
+          '<div class="card"><div class="pane">' +
+            '<div class="set-head" style="margin-bottom:10px"><div class="h" style="margin:0">📚 已入库试卷（' + filtered.length + ' / ' + papers.length + '）</div>' +
+            '<div class="btns">' +
+              ['全部', '七年级', '八年级', '九年级'].map(g => '<button class="chip' + (paperGradeFlt === g ? ' on' : '') + '" data-pg-flt="' + g + '">' + g + '</button>').join('') +
+              '<select class="set-in" id="pk-tf" style="height:28px;font-size:12px;width:auto"><option value="全部">全部类型</option>' +
+              ['月考', '期中', '期末', '周测', '真题模拟'].map(t => '<option value="' + t + '"' + (paperTypeFlt === t ? ' selected' : '') + '>' + t + '</option>').join('') +
+              '</select></div></div>' +
+            (filtered.length ? '<div class="exam-grid">' + filtered.map(p => '<div class="exam-card"><div class="exam-top"><span class="pill ok">' + esc(p.file_type.toUpperCase()) + '</span>' +
+              (p.grade ? '<span class="pill">' + esc(p.grade) + '</span>' : '') + (p.exam_type ? '<span class="pill warn">' + esc(p.exam_type) + '</span>' : '') +
+              '<span class="pill">' + p.page_count + ' 页 · ' + (p.q_count || 0) + ' 题</span>' +
+              (p.todo_count ? '<span class="pill fail">⚠ ' + p.todo_count + ' 错题</span>' : '') + '</div>' +
+              '<div class="exam-title">' + esc(p.title) + '</div>' +
+              '<div class="exam-foot"><button class="link pk-del" data-id="' + esc(p.id) + '" style="color:var(--danger)">删除</button>' +
+              '<button class="btn sm pk-open" data-id="' + esc(p.id) + '">📖 双栏伴读 / 识错</button></div></div>').join('') + '</div>'
+              : '<div class="empty">当前筛选下暂无试卷，可在右侧拖入 PDF / DOCX 整卷导入</div>') +
+          '</div></div>' +
         '</div>' +
-      '</div></div>' +
-    '</div>';
+        '<div class="card hub-side"><div class="pane">' +
+          '<div class="h">📤 导入新试卷</div>' +
+          '<div style="font-size:12.5px;color:var(--ink-soft);margin-bottom:10px">支持 PDF / Word(.docx) / 已批改试卷拍照。保留原卷并支持自动识别错题与作答痕迹。</div>' +
+          '<input type="file" id="pk-file" accept=".pdf,.docx,image/*" hidden>' +
+          '<div class="dropzone" id="pk-drop">📄 点击选择或拖拽 PDF / DOCX / 图片到此处</div>' +
+          '<div id="pk-fname" style="font-size:12.5px;color:var(--teal);margin:-4px 0 8px;font-weight:600"></div>' +
+          '<div style="display:grid;gap:10px">' +
+            '<label class="set-field">试卷标题<input class="set-in" id="pk-title" placeholder="留空自动使用文件名"></label>' +
+            '<div class="set-grid" style="margin:0">' +
+              '<label class="set-field">考试类型<select class="set-in" id="pk-type"><option>月考</option><option>期中</option><option>期末</option><option>周测</option><option>真题模拟</option></select></label>' +
+              '<label class="set-field">年级<select class="set-in" id="pk-grade"><option>八年级</option><option>七年级</option><option>九年级</option></select></label>' +
+            '</div>' +
+            '<button class="btn" id="pk-up"' + (Store.isDesktop() ? '' : ' disabled') + '>上传并解析原卷</button>' +
+            '<div id="pk-up-msg" style="font-size:12.5px;color:var(--ink-soft)"></div>' +
+          '</div>' +
+        '</div></div>' +
+      '</div>';
 
-  bindHubTabs();
-  let pickedFile = null;
-  const pickFile = f => {
-    if (!f) return;
-    pickedFile = f;
-    $('#pk-fname').textContent = '已选：' + f.name;
-    if (!$('#pk-title').value.trim()) $('#pk-title').value = f.name.replace(/\.[^.]+$/, '');
-  };
-  $('#pk-drop').onclick = () => $('#pk-file').click();
-  $('#pk-file').onchange = e => pickFile(e.target.files[0]);
-  $('#pk-drop').ondragover = e => { e.preventDefault(); $('#pk-drop').classList.add('drag'); };
-  $('#pk-drop').ondragleave = () => $('#pk-drop').classList.remove('drag');
-  $('#pk-drop').ondrop = e => { e.preventDefault(); $('#pk-drop').classList.remove('drag'); pickFile(e.dataTransfer.files[0]); };
+    bindHubTabs();
+    V.querySelectorAll('[data-pg-flt]').forEach(b => b.onclick = () => { paperGradeFlt = b.dataset.pgFlt; drawPapers(); });
+    $('#pk-tf').onchange = e => { paperTypeFlt = e.target.value; drawPapers(); };
+    let pickedFile = null;
+    const pickFile = f => {
+      if (!f) return;
+      pickedFile = f;
+      $('#pk-fname').textContent = '已选：' + f.name;
+      if (!$('#pk-title').value.trim()) $('#pk-title').value = f.name.replace(/\.[^.]+$/, '');
+    };
+    $('#pk-drop').onclick = () => $('#pk-file').click();
+    $('#pk-file').onchange = e => pickFile(e.target.files[0]);
+    $('#pk-drop').ondragover = e => { e.preventDefault(); $('#pk-drop').classList.add('drag'); };
+    $('#pk-drop').ondragleave = () => $('#pk-drop').classList.remove('drag');
+    $('#pk-drop').ondrop = e => { e.preventDefault(); $('#pk-drop').classList.remove('drag'); pickFile(e.dataTransfer.files[0]); };
 
-  const doSearch = async () => {
-    const q = $('#pk-q').value.trim(); if (!q) return;
-    const r = await Store.searchAll(q), box = $('#pk-res');
-    const qh = (r.questions || []).map(x => '<div class="sr-item"><div><b>' + esc(x.title) + '</b> <span class="pill">' + esc(x.exam || '题库') + '</span>' +
-      '<div style="font-size:12.5px;color:var(--ink-soft)">' + esc((x.text || '').slice(0, 90)) + '</div></div>' +
-      '<div class="btns">' + (x.paper_id ? '<button class="btn ghost sm sr-pg" data-p="' + esc(x.paper_id) + '" data-pg="' + (x.page_no || 1) + '">原卷P' + (x.page_no || 1) + '</button>' : '') +
-      (x.primary_ch != null ? '<button class="btn sm sr-ch" data-ch="' + x.primary_ch + '">去第' + (x.primary_ch + 1) + '章</button>' : '') + '</div></div>').join('');
-    const ph = (r.pages || []).map(pg => '<div class="sr-item"><div><b>' + esc(pg.title) + ' · 第 ' + pg.page_no + ' 页</b>' +
-      '<div style="font-size:12.5px;color:var(--ink-soft)">' + esc((pg.excerpt || '').replace(/\s+/g, ' ')) + '</div></div>' +
-      '<button class="btn sm sr-pg" data-p="' + esc(pg.paper_id) + '" data-pg="' + pg.page_no + '">查看原卷 →</button></div>').join('');
-    box.innerHTML = (qh || ph) ? '<div class="search-res">' + qh + ph + '</div>' : '<div class="empty" style="padding:14px">未命中匹配内容</div>';
-    box.querySelectorAll('.sr-pg').forEach(b => b.onclick = () => { location.hash = '#paper-' + b.dataset.p + '-' + b.dataset.pg; });
-    box.querySelectorAll('.sr-ch').forEach(b => b.onclick = () => go(+b.dataset.ch, 0));
-  };
-  $('#pk-go').onclick = doSearch;
-  $('#pk-q').onkeydown = e => { if (e.key === 'Enter') doSearch(); };
-  V.querySelectorAll('.pk-open').forEach(b => b.onclick = () => { location.hash = '#paper-' + b.dataset.id + '-1'; });
-  V.querySelectorAll('.pk-del').forEach(b => b.onclick = async () => { if (confirm('删除该试卷及其关联题目？')) { await Store.deletePaper(b.dataset.id); showPapers(); } });
+    const doSearch = async () => {
+      const q = $('#pk-q').value.trim(); if (!q) return;
+      const r = await Store.searchAll(q), box = $('#pk-res');
+      const qh = (r.questions || []).map(x => '<div class="sr-item"><div><b>' + esc(x.title) + '</b> <span class="pill">' + esc(x.exam || '题库') + '</span>' +
+        '<div style="font-size:12.5px;color:var(--ink-soft)">' + esc((x.text || '').slice(0, 90)) + '</div></div>' +
+        '<div class="btns">' + (x.paper_id ? '<button class="btn ghost sm sr-pg" data-p="' + esc(x.paper_id) + '" data-pg="' + (x.page_no || 1) + '">原卷P' + (x.page_no || 1) + '</button>' : '') +
+        (x.primary_ch != null ? '<button class="btn sm sr-ch" data-ch="' + x.primary_ch + '">去章' + (x.primary_ch + 1) + '</button>' : '') + '</div></div>').join('');
+      const ph = (r.pages || []).map(pg => '<div class="sr-item"><div><b>' + esc(pg.title) + ' · 第 ' + pg.page_no + ' 页</b>' +
+        '<div style="font-size:12.5px;color:var(--ink-soft)">' + esc((pg.excerpt || '').replace(/\s+/g, ' ')) + '</div></div>' +
+        '<button class="btn sm sr-pg" data-p="' + esc(pg.paper_id) + '" data-pg="' + pg.page_no + '">查看原卷 →</button></div>').join('');
+      box.innerHTML = (qh || ph) ? '<div class="search-res">' + qh + ph + '</div>' : '<div class="empty" style="padding:14px">未命中匹配内容</div>';
+      box.querySelectorAll('.sr-pg').forEach(b => b.onclick = () => { location.hash = '#paper-' + b.dataset.p + '-' + b.dataset.pg; });
+      box.querySelectorAll('.sr-ch').forEach(b => b.onclick = () => go(+b.dataset.ch, 0, -1, 'kb'));
+    };
+    $('#pk-go').onclick = doSearch;
+    $('#pk-q').onkeydown = e => { if (e.key === 'Enter') doSearch(); };
+    V.querySelectorAll('.pk-open').forEach(b => b.onclick = () => { location.hash = '#paper-' + b.dataset.id + '-1'; });
+    V.querySelectorAll('.pk-del').forEach(b => b.onclick = async () => { if (confirm('删除该试卷及其关联题目？')) { await Store.deletePaper(b.dataset.id); showPapers(); } });
 
-  const upBtn = $('#pk-up');
-  if (upBtn) upBtn.onclick = async () => {
-    if (!pickedFile) { $('#pk-up-msg').textContent = '请先选择 PDF / DOCX / 图片文件'; return; }
-    upBtn.disabled = true; $('#pk-up-msg').textContent = '正在渲染原卷每页并建立索引…';
-    try {
-      const p = await Store.uploadPaper(pickedFile, { title: $('#pk-title').value.trim(), exam_type: $('#pk-type').value, grade: $('#pk-grade').value });
-      location.hash = '#paper-' + p.id + '-1';
-    } catch (err) { $('#pk-up-msg').textContent = '失败：' + err.message; upBtn.disabled = false; }
+    const upBtn = $('#pk-up');
+    if (upBtn) upBtn.onclick = async () => {
+      if (!pickedFile) { $('#pk-up-msg').textContent = '请先选择 PDF / DOCX / 图片文件'; return; }
+      upBtn.disabled = true; $('#pk-up-msg').textContent = '正在渲染原卷每页并建立索引…';
+      try {
+        const p = await Store.uploadPaper(pickedFile, { title: $('#pk-title').value.trim(), exam_type: $('#pk-type').value, grade: $('#pk-grade').value });
+        location.hash = '#paper-' + p.id + '-1';
+      } catch (err) { $('#pk-up-msg').textContent = '失败：' + err.message; upBtn.disabled = false; }
+    };
   };
+  drawPapers();
 }
 
 function showBank() {
   if (inst) { inst.destroy && inst.destroy(); inst = null; }
   cur = { i: -7, k: 0 };
+  if (bankFilter === 'all' && loadMyDemos().some(x => x.mastery !== 'ok')) bankFilter = 'todo';
   $('#crumb').textContent = '试卷与错题中心';
-  $('#title').textContent = '试卷导入 · 拍照生题 · 错题沉淀';
+  $('#title').textContent = '真题试卷库 · 错题攻坚本 · AI 综合诊断';
   renderNav($('#q').value); $('#nav').classList.remove('open');
 
   const V = $('#view');
   const drawBank = () => {
     const all = loadMyDemos();
-    const list = bankFilter === 'todo' ? all.filter(x => x.mastery !== 'ok') : bankFilter === 'ok' ? all.filter(x => x.mastery === 'ok') : all;
+    const todoList = all.filter(x => x.mastery !== 'ok');
+    const cidCounts = {};
+    todoList.forEach(x => {
+      const cids = new Set(x.concept_ids || []);
+      if (x.diagnosis && x.diagnosis.weak_concept_id) cids.add(x.diagnosis.weak_concept_id);
+      cids.forEach(cid => { cidCounts[cid] = (cidCounts[cid] || 0) + 1; });
+    });
+    const topWeak = Object.entries(cidCounts).sort((a, b) => b[1] - a[1]).slice(0, 8);
+
+    let list = bankFilter === 'todo' ? todoList
+      : bankFilter === 'repeat' ? all.filter(x => (x.wrong_count || 0) >= 2 && x.mastery !== 'ok')
+      : bankFilter === 'ok' ? all.filter(x => x.mastery === 'ok') : all;
+    if (bankChFlt !== '') list = list.filter(x => x.primary_ch === +bankChFlt || (x.related_chs || []).includes(+bankChFlt));
+    if (bankCidFlt) list = list.filter(x => (x.concept_ids || []).includes(bankCidFlt) || (x.diagnosis && (x.diagnosis.weak_concept_id === bankCidFlt || x.diagnosis.root_prereq_id === bankCidFlt)));
+
+    const chOpts = '<option value="">全部章节</option>' + CHAPTERS.map((c, idx) => '<option value="' + idx + '"' + (bankChFlt === String(idx) ? ' selected' : '') + '>' + esc(c.name) + '</option>').join('');
+    const weakBar = topWeak.length ? '<div class="diag-weak-bar"><div class="set-head"><b>🎯 当前未攻克错题 · 高频知识点聚合（点击按漏洞筛选）</b>' +
+      (bankCidFlt ? '<div class="btns"><button class="btn ghost sm" id="bk-cid-sec">📖 复习该知识点小节</button><button class="btn ghost sm" id="bk-cid-kg">🕸 图谱溯源</button><button class="link" id="bk-cid-clr">清除筛选</button></div>' : '') +
+      '</div><div class="rel-pills">' + topWeak.map(([cid, cnt]) => {
+        const cp = conceptInfo(cid);
+        return '<button class="chip' + (bankCidFlt === cid ? ' on' : '') + ' bk-cid" data-cid="' + esc(cid) + '">⚠ ' + esc(cp ? cp.name : cid) + ' (' + cnt + ')</button>';
+      }).join('') + '</div></div>' : '';
+
     V.innerHTML = hubTabs('bank') +
       '<div class="atlas-bar">' +
-        [['all', '全部 (' + all.length + ')'], ['todo', '⚠ 待巩固 (' + all.filter(x => x.mastery !== 'ok').length + ')'], ['ok', '✓ 已掌握 (' + all.filter(x => x.mastery === 'ok').length + ')']].map(([k, lb]) =>
+        [['todo', '⚠ 待巩固 (' + todoList.length + ')'], ['repeat', '🔥 高频重错 (' + all.filter(x => (x.wrong_count || 0) >= 2 && x.mastery !== 'ok').length + ')'], ['ok', '✓ 已掌握 (' + all.filter(x => x.mastery === 'ok').length + ')'], ['all', '全部 (' + all.length + ')']].map(([k, lb]) =>
           '<button class="chip' + (bankFilter === k ? ' on' : '') + '" data-bf="' + k + '">' + lb + '</button>').join('') +
-        '<div class="btns" style="margin-left:auto"><button class="btn ghost sm" id="bk-exp">📤 导出题库</button><button class="btn ghost sm" id="bk-imp">📥 导入题库</button><input type="file" id="bk-imp-f" accept="application/json" hidden></div>' +
-      '</div>' +
+        '<select class="set-in" id="bk-ch" style="height:30px;font-size:12.5px;width:auto;max-width:190px">' + chOpts + '</select>' +
+        '<div class="btns" style="margin-left:auto"><button class="btn sm" id="bk-diag">🧠 错题综合分析</button><button class="btn ghost sm" id="bk-exp">📤 导出</button><button class="btn ghost sm" id="bk-imp">📥 导入</button><input type="file" id="bk-imp-f" accept="application/json" hidden></div>' +
+      '</div>' + weakBar +
       (list.length ? '<div class="exam-grid">' + list.map(x => {
         const chName = x.primary_ch != null && CHAPTERS[x.primary_ch] ? CHAPTERS[x.primary_ch].name : '未归属章节';
+        const mm = MARK_META[x.mark_status || 'wrong'] || MARK_META.wrong;
+        const dg = x.diagnosis && (x.diagnosis.weak_concept_id || x.diagnosis.error_step) ? x.diagnosis : null;
+        const wCp = dg && dg.weak_concept_id ? conceptInfo(dg.weak_concept_id) : null;
+        const rCp = dg && dg.root_prereq_id ? conceptInfo(dg.root_prereq_id) : null;
         return '<div class="exam-card"><div class="exam-top"><span class="pill ok">' + esc(chName) + '</span>' +
-          (x.exam ? '<span class="pill">' + esc(x.exam) + '</span>' : '') +
-          (x.tags || []).slice(0, 3).map(t => '<span class="pill">' + esc(t) + '</span>').join('') + '</div>' +
+          '<span class="pill ' + mm.cls + '">' + mm.lb + ((x.wrong_count || 0) > 1 ? ' ×' + x.wrong_count : '') + '</span>' +
+          (dg && dg.error_type ? '<span class="pill warn">' + esc(dg.error_type) + '</span>' : '') +
+          (x.exam ? '<span class="pill">' + esc(x.exam) + '</span>' : '') + '</div>' +
           '<div class="exam-title">' + esc(x.title) + '</div>' +
           (x.text ? '<div class="exam-txt">' + esc(x.text) + '</div>' : '') +
-          '<div class="exam-foot"><button class="link bk-mast" data-id="' + esc(x.id) + '">' + (x.mastery === 'ok' ? '✓ 已掌握' : '⚠ 待巩固') + '</button>' +
+          (x.student_attempt ? '<div class="attempt-box"><b>卷面作答：</b>' + esc(x.student_attempt) + '</div>' : '') +
+          (dg ? '<div class="diag-box">' +
+            (dg.error_step ? '<div><b>卡壳/失分点：</b>' + esc(dg.error_step) + '</div>' : '') +
+            '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">' +
+            (wCp ? '<button class="link bk-jump-cid" data-cid="' + esc(wCp.id) + '" style="padding:0;color:var(--danger)">未掌握：' + esc(wCp.name) + ' →</button>' : '') +
+            (rCp ? '<button class="link bk-jump-cid" data-cid="' + esc(rCp.id) + '" style="padding:0">前置漏洞：' + esc(rCp.name) + ' →</button>' : '') +
+            '</div>' + (dg.remedy ? '<div style="color:var(--ink-soft)"><b>补救：</b>' + esc(dg.remedy) + '</div>' : '') + '</div>' : '') +
+          '<div class="exam-foot"><button class="link bk-mast" data-id="' + esc(x.id) + '">' + (x.mastery === 'ok' ? '✓ 已掌握' : '⚠ 标为已掌握') + '</button>' +
           '<div class="btns">' +
             (x.paper_id && x.page_no ? '<button class="btn ghost sm bk-orig" data-p="' + esc(x.paper_id) + '" data-pg="' + x.page_no + '">原卷P' + x.page_no + '</button>' : '') +
             '<button class="btn ghost sm bk-ask" data-id="' + esc(x.id) + '">💬 问大模型</button>' +
@@ -1352,10 +1405,17 @@ function showBank() {
             (x.primary_ch != null ? '<button class="btn sm bk-ch" data-ch="' + x.primary_ch + '">去章节</button>' : '') +
             '<button class="link bk-del" data-id="' + esc(x.id) + '" style="color:var(--danger)">删</button>' +
           '</div></div></div>';
-      }).join('') + '</div>' : '<div class="card"><div class="empty">当前筛选下暂无题目，可去「📄 试卷库」或「✨ 拍照 / 单题生题」录入</div></div>');
+      }).join('') + '</div>' : '<div class="card"><div class="empty">当前筛选下暂无错题，可在「📄 试卷库」识错收录或去「✨ 拍照 / 单题生题」录入</div></div>');
 
     bindHubTabs();
     V.querySelectorAll('[data-bf]').forEach(b => b.onclick = () => { bankFilter = b.dataset.bf; drawBank(); });
+    $('#bk-ch').onchange = e => { bankChFlt = e.target.value; drawBank(); };
+    $('#bk-diag').onclick = () => { location.hash = '#diagnosis'; };
+    V.querySelectorAll('.bk-cid').forEach(b => b.onclick = () => { bankCidFlt = bankCidFlt === b.dataset.cid ? '' : b.dataset.cid; drawBank(); });
+    const clrCid = $('#bk-cid-clr'); if (clrCid) clrCid.onclick = () => { bankCidFlt = ''; drawBank(); };
+    const secCid = $('#bk-cid-sec'); if (secCid) secCid.onclick = () => jumpToConceptSec(bankCidFlt);
+    const kgCid = $('#bk-cid-kg'); if (kgCid) kgCid.onclick = () => { window.KG_TARGET = bankCidFlt; location.hash = '#atlas'; };
+    V.querySelectorAll('.bk-jump-cid').forEach(b => b.onclick = () => jumpToConceptSec(b.dataset.cid));
     V.querySelectorAll('.bk-mast').forEach(b => b.onclick = async () => { await Store.toggleMastery(b.dataset.id); drawBank(); });
     V.querySelectorAll('.bk-orig').forEach(b => b.onclick = () => { location.hash = '#paper-' + b.dataset.p + '-' + b.dataset.pg; });
     V.querySelectorAll('.bk-ask').forEach(b => b.onclick = () => {
@@ -1363,7 +1423,7 @@ function showBank() {
       openAskAI({ id: 'q:' + x.id, title: x.title, chapterIdx: x.primary_ch, stem: x.text || x.problem || x.title, answer: x.answer || '', imageRef: x.paper_id && x.page_no ? { paper_id: x.paper_id, page_no: x.page_no } : null });
     });
     V.querySelectorAll('.bk-edit').forEach(b => b.onclick = () => { location.hash = '#my-' + b.dataset.id; });
-    V.querySelectorAll('.bk-ch').forEach(b => b.onclick = () => go(+b.dataset.ch, 0));
+    V.querySelectorAll('.bk-ch').forEach(b => b.onclick = () => go(+b.dataset.ch, 0, -1, 'kb'));
     V.querySelectorAll('.bk-del').forEach(b => b.onclick = async () => { if (confirm('删除该题？')) { await Store.deleteQuestion(b.dataset.id); drawBank(); } });
     $('#bk-exp').onclick = () => {
       const b = new Blob([JSON.stringify(loadMyDemos(), null, 2)], { type: 'application/json' });
@@ -1376,6 +1436,108 @@ function showBank() {
     };
   };
   drawBank();
+}
+
+const DIAG_RPT_KEY = 'mv2-diag-report';
+function showDiagnosis() {
+  if (inst) { inst.destroy && inst.destroy(); inst = null; }
+  cur = { i: -8, k: 0 };
+  $('#crumb').textContent = '试卷与错题中心';
+  $('#title').textContent = '真题试卷库 · 错题攻坚本 · AI 综合诊断';
+  renderNav($('#q').value); $('#nav').classList.remove('open');
+
+  const V = $('#view');
+  const readReport = () => { try { return JSON.parse(localStorage.getItem(DIAG_RPT_KEY) || 'null'); } catch (e) { return null; } };
+  const writeReport = r => { try { localStorage.setItem(DIAG_RPT_KEY, JSON.stringify(r)); } catch (e) {} };
+
+  const drawDiag = () => {
+    const all = loadMyDemos(), todoAll = all.filter(x => x.mastery !== 'ok');
+    const exams = [...new Set(todoAll.map(x => x.exam).filter(Boolean))];
+    let scopeList = todoAll;
+    if (diagState.scope === 'repeat') scopeList = todoAll.filter(x => (x.wrong_count || 0) >= 2);
+    else if (diagState.scope === 'exam' && diagState.exam) scopeList = todoAll.filter(x => x.exam === diagState.exam);
+    else if (diagState.scope === 'ch' && diagState.ch !== '') scopeList = todoAll.filter(x => x.primary_ch === +diagState.ch || (x.related_chs || []).includes(+diagState.ch));
+
+    const m = LLM.getActiveModel(), rpt = readReport();
+    const rptHtml = !rpt ? '<div class="card"><div class="empty">点击上方「🚀 开始大模型综合错题分析」，一次性整体诊断当前范围错题的丢分规律、未掌握知识点与前置漏洞</div></div>' :
+      '<div class="card"><div class="pane" style="display:grid;gap:14px">' +
+        '<div class="set-head"><div><div class="h" style="margin:0">📊 大模型错题综合诊断报告</div>' +
+        '<div style="font-size:12px;color:var(--ink-soft)">模型：' + esc(rpt.model_name || '—') + ' · 生成于 ' + esc((rpt.ts || '').slice(0, 16).replace('T', ' ')) + '</div></div>' +
+        '<button class="btn ghost sm" id="dg-clr">清空报告</button></div>' +
+        '<div style="padding:12px 14px;border-radius:12px;background:var(--teal-tint);border-left:3px solid var(--teal);font-size:14px">' +
+          '<b>整体丢分规律：</b>' + esc(rpt.overall_summary || '—') + '</div>' +
+        ((rpt.top_weak_points && rpt.top_weak_points.length) ? '<div><div class="h">🎯 核心未掌握知识点 Top 定位</div><div class="exam-grid">' +
+          rpt.top_weak_points.map(w => {
+            const cp = conceptInfo(w.concept_id);
+            return '<div class="exam-card" style="border-left-color:var(--danger)"><div class="exam-top"><span class="pill fail">薄弱点</span><span class="pill warn">关联 ' + w.count + ' 题</span></div>' +
+              '<div class="exam-title">' + esc(cp ? cp.name : w.concept_id) + '</div>' +
+              '<div style="font-size:13px;color:var(--ink-soft)">' + esc(w.reason) + '</div>' +
+              '<div class="btns" style="margin-top:auto"><button class="btn sm dg-sec" data-cid="' + esc(w.concept_id) + '">📖 复习该小节</button>' +
+              '<button class="btn ghost sm dg-kg" data-cid="' + esc(w.concept_id) + '">🕸 图谱查前置</button></div></div>';
+          }).join('') + '</div></div>' : '') +
+        ((rpt.study_plan && rpt.study_plan.length) ? '<div><div class="h">🧭 优先补救路线</div><ol style="padding-left:1.3em;margin:4px 0;font-size:13.5px;color:var(--ink-soft)">' +
+          rpt.study_plan.map(s => '<li style="margin:4px 0">' + esc(s) + '</li>').join('') + '</ol></div>' : '') +
+        ((rpt.items && rpt.items.length) ? '<div><div class="h">🔍 本批逐题归因明细（已同步写入错题本与知识图谱）</div>' +
+          '<table class="set-tbl"><thead><tr><th>题目</th><th>失误类型</th><th>卡壳/犯错点</th><th>主漏洞知识点</th><th>前置根因</th><th>补救建议</th></tr></thead><tbody>' +
+          rpt.items.map(it => {
+            const q = all.find(x => x.id === it.id);
+            const wCp = it.weak_concept_id ? conceptInfo(it.weak_concept_id) : null;
+            const rCp = it.root_prereq_id ? conceptInfo(it.root_prereq_id) : null;
+            return '<tr><td><b>' + esc(q ? q.title : it.id) + '</b></td>' +
+              '<td><span class="pill warn">' + esc(it.error_type) + '</span></td>' +
+              '<td>' + esc(it.error_step) + '</td>' +
+              '<td>' + (wCp ? '<button class="link dg-sec" data-cid="' + esc(wCp.id) + '" style="padding:0;color:var(--danger)">' + esc(wCp.name) + ' →</button>' : '—') + '</td>' +
+              '<td>' + (rCp ? '<button class="link dg-kg" data-cid="' + esc(rCp.id) + '" style="padding:0">' + esc(rCp.name) + ' →</button>' : '—') + '</td>' +
+              '<td style="color:var(--ink-soft)">' + esc(it.remedy) + '</td></tr>';
+          }).join('') + '</tbody></table></div>' : '') +
+      '</div></div>';
+
+    V.innerHTML = hubTabs('diag') +
+      '<div class="card" style="margin-bottom:16px"><div class="pane">' +
+        '<div class="set-head"><div><div class="h" style="margin:0">🧠 一键批量错题分析（主动触发大模型）</div>' +
+        '<div style="font-size:12.5px;color:var(--ink-soft)">选定待分析范围后点击右侧按钮，大模型将结合知识图谱与教材易错点一次性定位未掌握知识点（当前默认模型：<b>' + (m ? esc(m.label || m.model_id) : '未配置') + '</b>）</div></div>' +
+        '<button class="btn" id="dg-run"' + (!scopeList.length && !diagState.busy ? ' disabled' : '') + '>' + (diagState.busy ? '⏹ 停止分析' : '🚀 开始大模型错题分析（' + Math.min(scopeList.length, 30) + ' 题）') + '</button></div>' +
+        '<div class="atlas-bar" style="margin:12px 0 8px">' +
+          [['todo', '全部待巩固 (' + todoAll.length + ')'], ['repeat', '高频重错 (' + todoAll.filter(x => (x.wrong_count || 0) >= 2).length + ')'], ['exam', '按试卷'], ['ch', '按章节']].map(([k, lb]) =>
+            '<button class="chip' + (diagState.scope === k ? ' on' : '') + '" data-dgs="' + k + '">' + lb + '</button>').join('') +
+          (diagState.scope === 'exam' ? '<select class="set-in" id="dg-exam" style="height:30px;width:auto"><option value="">选择试卷…</option>' + exams.map(ex => '<option value="' + esc(ex) + '"' + (diagState.exam === ex ? ' selected' : '') + '>' + esc(ex) + '</option>').join('') + '</select>' : '') +
+          (diagState.scope === 'ch' ? '<select class="set-in" id="dg-ch" style="height:30px;width:auto"><option value="">选择章节…</option>' + CHAPTERS.map((c, idx) => '<option value="' + idx + '"' + (diagState.ch === String(idx) ? ' selected' : '') + '>' + esc(c.name) + '</option>').join('') + '</select>' : '') +
+          '<label style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink-soft);margin-left:auto"><input type="checkbox" id="dg-img"' + (diagState.includeImages ? ' checked' : '') + '> 附带原卷页图识别手写过程</label>' +
+        '</div>' +
+        (diagState.err ? '<div class="err">' + esc(diagState.err) + '</div>' : '') +
+        (scopeList.length ? '<div class="rel-pills">' + scopeList.slice(0, 30).map(q => '<span class="pill">' + esc(q.title) + (q.student_attempt ? ' ✎' : '') + '</span>').join('') + (scopeList.length > 30 ? '<span class="pill">仅取前30题</span>' : '') + '</div>'
+          : '<div style="font-size:13px;color:var(--ink-faint)">当前范围内没有待巩固错题（先去「📄 试卷库」识错收录，或「✨ 拍照生题」录入）。</div>') +
+      '</div></div>' + rptHtml;
+
+    bindHubTabs();
+    V.querySelectorAll('[data-dgs]').forEach(b => b.onclick = () => { diagState.scope = b.dataset.dgs; drawDiag(); });
+    const exSel = $('#dg-exam'); if (exSel) exSel.onchange = e => { diagState.exam = e.target.value; drawDiag(); };
+    const chSel = $('#dg-ch'); if (chSel) chSel.onchange = e => { diagState.ch = e.target.value; drawDiag(); };
+    $('#dg-img').onchange = e => { diagState.includeImages = e.target.checked; };
+    const clrBtn = $('#dg-clr'); if (clrBtn) clrBtn.onclick = () => { try { localStorage.removeItem(DIAG_RPT_KEY); } catch (e) {} drawDiag(); };
+    V.querySelectorAll('.dg-sec').forEach(b => b.onclick = () => jumpToConceptSec(b.dataset.cid));
+    V.querySelectorAll('.dg-kg').forEach(b => b.onclick = () => { window.KG_TARGET = b.dataset.cid; location.hash = '#atlas'; });
+
+    $('#dg-run').onclick = async () => {
+      if (diagOp && diagState.busy) { diagOp.abort(); diagOp = null; diagState.busy = false; return drawDiag(); }
+      const model = LLM.getActiveModel();
+      if (!model) { diagState.err = '请先在「⚙ 设置」接入并启用一个模型'; return drawDiag(); }
+      diagState.err = ''; diagState.busy = true; diagOp = new AbortController(); drawDiag();
+      try {
+        const batch = scopeList.slice(0, 30);
+        const res = await LLM.diagnoseBatchQuestions({
+          model, questions: batch, conceptIndex: buildConceptIndex(),
+          pitfallsText: buildPitfallsFor(batch), includeImages: diagState.includeImages, signal: diagOp.signal,
+        });
+        writeReport(res);
+        for (const it of res.items) {
+          await Store.saveDiagnosis(it.id, { error_type: it.error_type, error_step: it.error_step, weak_concept_id: it.weak_concept_id, root_prereq_id: it.root_prereq_id, remedy: it.remedy });
+        }
+      } catch (err) { diagState.err = String(err && err.message || err); }
+      finally { diagOp = null; diagState.busy = false; drawDiag(); }
+    };
+  };
+  drawDiag();
 }
 
 let paperExtracted = {};
@@ -1401,9 +1563,15 @@ async function showPaperReader(paperId, pageNo) {
     '<a class="link" href="/api/papers/' + esc(paperId) + '/raw" target="_blank" style="margin-left:auto">下载原件</a></div>' +
     '<div class="paper-img-box" id="pr-imgbox"><img src="/api/papers/' + esc(paperId) + '/pages/' + pageNo + '/image" alt="试卷第' + pageNo + '页"></div></div>' +
     '<div class="paper-pane"><div class="paper-bar">' +
-    '<button class="btn sm" id="pr-ai">🤖 AI 识别本页题目</button>' +
+    '<button class="btn sm" id="pr-ai">🤖 AI 识别本页题目与错题</button>' +
+    '<button class="btn ghost sm" id="pr-save-wrong">💾 一键收录本页错题</button>' +
+    '<button class="btn ghost sm" id="pr-go-diag">🧠 去错题分析</button>' +
     '<button class="btn ghost sm" id="pr-back" style="margin-left:auto">← 试卷列表</button></div>' +
     '<div class="pane" style="max-height:calc(100vh - 180px);overflow:auto">' +
+    '<div class="atlas-bar" id="pr-flt-bar" style="margin-bottom:10px">' +
+      [['all', '全部'], ['wrong', '⚠ 仅错题/半对/空白'], ['correct', '✓ 已做对']].map(([fk, flb]) =>
+        '<button class="chip' + (prMarkFlt === fk ? ' on' : '') + '" data-prf="' + fk + '">' + flb + '</button>').join('') +
+    '</div>' +
     '<div id="pr-ai-msg"></div>' +
     '<div class="card" id="pr-stage-card" hidden style="margin-bottom:12px"><div class="stage-top"><span class="chip on" id="pr-st-title">动态演示</span><button class="btn ghost sm" id="pr-st-close" style="margin-left:auto">收起</button></div><div class="stage"><div id="stage"></div></div></div>' +
     '<div id="pr-list"></div>' +
@@ -1416,27 +1584,54 @@ async function showPaperReader(paperId, pageNo) {
   $('#pr-zoom').onclick = () => { $('#pr-imgbox').classList.toggle('zoom'); };
   $('#pr-st-close').onclick = () => { if (inst) { inst.destroy(); inst = null; } $('#pr-stage-card').hidden = true; };
 
+  $('#pr-go-diag').onclick = () => { location.hash = '#diagnosis'; };
+  V.querySelectorAll('[data-prf]').forEach(b => b.onclick = () => {
+    prMarkFlt = b.dataset.prf;
+    V.querySelectorAll('[data-prf]').forEach(x => x.classList.toggle('on', x === b));
+    renderQs();
+  });
+
   const renderQs = () => {
     const savedOnPage = (paper.questions || []).filter(q => q.page_no === pageNo);
     const extracted = paperExtracted[key] || [];
-    const list = savedOnPage.concat(extracted.filter(e => !savedOnPage.some(s => s.q_no && s.q_no === e.q_no)));
+    const allPageQs = savedOnPage.concat(extracted.filter(e => !savedOnPage.some(s => s.q_no && s.q_no === e.q_no)));
+    const isWrongItem = q => { const m = MARK_META[q.mark_status || 'clean'] || MARK_META.clean; return m.isWrong || (q.id && q.mastery !== 'ok'); };
+    const list = prMarkFlt === 'wrong' ? allPageQs.filter(isWrongItem) : prMarkFlt === 'correct' ? allPageQs.filter(q => !isWrongItem(q)) : allPageQs;
+    const unsavedWrongs = allPageQs.filter(q => !q.id && isWrongItem(q));
+    $('#pr-save-wrong').textContent = '💾 一键收录本页错题 (' + unsavedWrongs.length + ')';
+    $('#pr-save-wrong').disabled = !unsavedWrongs.length;
+
     const box = $('#pr-list');
-    if (!list.length) { box.innerHTML = '<div class="empty">点击上方「🤖 AI 识别本页题目」，自动拆出本页所有考题并归属章节</div>'; return; }
+    if (!list.length) { box.innerHTML = '<div class="empty">' + (allPageQs.length ? '当前筛选下无题目' : '点击上方「🤖 AI 识别本页题目与错题」，自动识别题干与红笔错题标记') + '</div>'; return; }
+    const mkOpts = Object.entries(MARK_META).map(([k, v]) => '<option value="' + k + '">' + v.lb + '</option>').join('');
     box.innerHTML = list.map((q, idx) => {
       const saved = !!q.id, hasScene = q.scene && q.scene.view;
-      return '<div class="pq-card' + (q.need_demo === false && !hasScene ? ' nodemo' : '') + '">' +
+      const isW = isWrongItem(q);
+      return '<div class="pq-card' + (isW ? ' wrong' : (q.need_demo === false && !hasScene ? ' nodemo' : '')) + '">' +
         '<div class="exam-top"><b>' + esc(q.q_no ? '第 ' + q.q_no + ' 题' : '题目') + ' · ' + esc(q.title) + '</b>' +
         (q.type ? '<span class="pill">' + esc(q.type) + '</span>' : '') +
-        (saved ? '<span class="pill ok">已入库</span>' : '') +
+        (saved ? '<span class="pill ok">' + (q.mastery === 'ok' ? '已掌握' : '已入错题本') + '</span>' : '') +
         (q.tags || []).slice(0, 3).map(t => '<span class="pill">' + esc(t) + '</span>').join('') + '</div>' +
         '<div style="font-size:13px;color:var(--ink-soft)">' + esc(q.stem || q.text || '') + '</div>' +
+        (q.student_attempt ? '<div class="attempt-box"><b>卷面作答：</b>' + esc(q.student_attempt) + '</div>' : '') +
         '<div class="btns" style="align-items:center">' +
-        '<select class="set-in pq-ch" data-idx="' + idx + '" style="height:28px;font-size:12px;width:auto;max-width:190px">' + chOpts + '</select>' +
+        '<select class="set-in pq-mk" data-idx="' + idx + '" style="height:28px;font-size:12px;width:auto">' + mkOpts + '</select>' +
+        '<select class="set-in pq-ch" data-idx="' + idx + '" style="height:28px;font-size:12px;width:auto;max-width:175px">' + chOpts + '</select>' +
         '<button class="btn ghost sm pq-ask" data-idx="' + idx + '">💬 问大模型</button>' +
-        (!hasScene ? '<button class="btn sm pq-gen" data-idx="' + idx + '">✨ 生成演示并入库</button><button class="btn ghost sm pq-arc" data-idx="' + idx + '">💾 仅归档</button>'
+        (!hasScene ? '<button class="btn sm pq-gen" data-idx="' + idx + '">✨ 生成演示</button><button class="btn ghost sm pq-arc" data-idx="' + idx + '">' + (saved ? '已入库' : '💾 收录') + '</button>'
           : '<button class="btn sm pq-play" data-idx="' + idx + '">▶ 运行演示</button>' + (q.primary_ch != null ? '<button class="link pq-go" data-ch="' + q.primary_ch + '">去章节 →</button>' : '')) +
         '</div></div>';
     }).join('');
+    box.querySelectorAll('.pq-mk').forEach(sel => {
+      const q = list[+sel.dataset.idx];
+      sel.value = q.mark_status || 'clean';
+      sel.onchange = async () => {
+        q.mark_status = sel.value;
+        q.mastery = sel.value === 'correct' ? 'ok' : 'todo';
+        if (q.id) { await Store.saveQuestion(q); }
+        renderQs();
+      };
+    });
     box.querySelectorAll('.pq-ch').forEach(sel => {
       const q = list[+sel.dataset.idx];
       if (q.primary_ch != null) sel.value = String(q.primary_ch);
@@ -1451,7 +1646,7 @@ async function showPaperReader(paperId, pageNo) {
       $('#pr-stage-card').hidden = false; $('#pr-st-title').textContent = q.title;
       inst = mountSpec(makeSpec(q.scene), $('#stage'));
     });
-    box.querySelectorAll('.pq-go').forEach(b => b.onclick = () => go(+b.dataset.ch, 0));
+    box.querySelectorAll('.pq-go').forEach(b => b.onclick = () => go(+b.dataset.ch, 0, -1, 'kb'));
     box.querySelectorAll('.pq-ask').forEach(b => b.onclick = () => {
       const q = list[+b.dataset.idx]; if (!q) return;
       openAskAI({ id: q.id ? 'q:' + q.id : 'pg:' + paperId + ':' + pageNo + ':' + (q.q_no || b.dataset.idx), title: (q.q_no ? '第' + q.q_no + '题 · ' : '') + q.title, chapterIdx: q.primary_ch, stem: q.stem || q.text || '', answer: q.answer || '', imageRef: { paper_id: paperId, page_no: pageNo } });
@@ -1461,7 +1656,9 @@ async function showPaperReader(paperId, pageNo) {
       const saved = await Store.saveQuestion({
         id: q.id, paper_id: paperId, page_no: pageNo, q_no: q.q_no, title: q.title,
         exam: paper.title, text: q.stem || q.text, primary_ch: q.primary_ch, related_chs: q.related_chs || [], concept_ids: q.concept_ids || [], tags: q.tags || [],
+        mark_status: q.mark_status || 'wrong', student_attempt: q.student_attempt || '', mastery: q.mark_status === 'correct' ? 'ok' : 'todo',
       });
+      paper.questions = (paper.questions || []).filter(x => x.id !== saved.id);
       paper.questions.push(saved); renderQs();
     });
     box.querySelectorAll('.pq-gen').forEach(b => b.onclick = async () => {
@@ -1474,13 +1671,13 @@ async function showPaperReader(paperId, pageNo) {
           systemPrompt: LLM_PROMPT, curriculumIndex: buildCurriculumIndex(),
           onStage: s => { $('#pr-ai-msg').innerHTML = '<div class="okmsg">' + esc(s) + '</div>'; },
         });
-        if (!res.ok) { $('#pr-ai-msg').innerHTML = '<div class="err">' + esc(res.error) + '</div>'; b.disabled = false; b.textContent = '✨ 生成演示并入库'; return; }
+        if (!res.ok) { $('#pr-ai-msg').innerHTML = '<div class="err">' + esc(res.error) + '</div>'; b.disabled = false; b.textContent = '✨ 生成演示'; return; }
         const S = res.scene;
         const pch = q.primary_ch != null ? q.primary_ch : (Number.isInteger(S.primary_ch) ? S.primary_ch : null);
         const saved = await Store.saveQuestion({
           id: q.id, paper_id: paperId, page_no: pageNo, q_no: q.q_no, title: q.title || S.title || '试卷题',
           exam: paper.title, text: q.stem || q.text, primary_ch: pch, related_chs: q.related_chs || S.related_chs || [],
-          concept_ids: q.concept_ids || [],
+          concept_ids: q.concept_ids || [], mark_status: q.mark_status || 'wrong', student_attempt: q.student_attempt || '',
           tags: q.tags && q.tags.length ? q.tags : (S.tags || []), scene: S, problem: S.problem || '', answer: S.answer || '', socratic: S.socratic || [],
         });
         paper.questions = (paper.questions || []).filter(x => x.id !== saved.id);
@@ -1490,21 +1687,40 @@ async function showPaperReader(paperId, pageNo) {
         if (inst) { inst.destroy(); inst = null; }
         $('#pr-stage-card').hidden = false; $('#pr-st-title').textContent = saved.title;
         inst = mountSpec(makeSpec(saved.scene), $('#stage'));
-      } catch (err) { $('#pr-ai-msg').innerHTML = '<div class="err">' + esc(err.message) + '</div>'; b.disabled = false; b.textContent = '✨ 生成演示并入库'; }
+      } catch (err) { $('#pr-ai-msg').innerHTML = '<div class="err">' + esc(err.message) + '</div>'; b.disabled = false; b.textContent = '✨ 生成演示'; }
     });
+  };
+  $('#pr-save-wrong').onclick = async () => {
+    const savedOnPage = (paper.questions || []).filter(q => q.page_no === pageNo);
+    const extracted = paperExtracted[key] || [];
+    const allPageQs = savedOnPage.concat(extracted.filter(e => !savedOnPage.some(s => s.q_no && s.q_no === e.q_no)));
+    const targets = allPageQs.filter(q => !q.id && (MARK_META[q.mark_status || 'clean'] || MARK_META.clean).isWrong);
+    if (!targets.length) return;
+    for (const q of targets) {
+      const saved = await Store.saveQuestion({
+        paper_id: paperId, page_no: pageNo, q_no: q.q_no, title: q.title,
+        exam: paper.title, text: q.stem || q.text, primary_ch: q.primary_ch, related_chs: q.related_chs || [], concept_ids: q.concept_ids || [], tags: q.tags || [],
+        mark_status: q.mark_status || 'wrong', student_attempt: q.student_attempt || '', mastery: 'todo',
+      });
+      paper.questions.push(saved);
+    }
+    $('#pr-ai-msg').innerHTML = '<div class="okmsg">已一键收录 ' + targets.length + ' 道错题到错题本 ✓ <button class="link" id="pr-jump-diag">去错题综合分析 →</button></div>';
+    const jd = $('#pr-jump-diag'); if (jd) jd.onclick = () => { location.hash = '#diagnosis'; };
+    renderQs();
   };
   renderQs();
 
   $('#pr-ai').onclick = async () => {
     const model = LLM.getActiveModel();
     if (!model) { $('#pr-ai-msg').innerHTML = '<div class="err">请先在「⚙ 设置」启用一个视觉模型</div>'; return; }
-    $('#pr-ai').disabled = true; $('#pr-ai').textContent = '识别本页题目中…'; $('#pr-ai-msg').innerHTML = '';
+    $('#pr-ai').disabled = true; $('#pr-ai').textContent = '识别题目与批改痕迹中…'; $('#pr-ai-msg').innerHTML = '';
     try {
       paperExtracted[key] = await LLM.extractPaperQuestions({ model, paperId, pageNo, pageText: page.text, curriculumIndex: buildCurriculumIndex(), conceptIndex: buildConceptIndex() });
-      $('#pr-ai-msg').innerHTML = '<div class="okmsg">本页共识别 ' + paperExtracted[key].length + ' 道题目 ✓</div>';
+      const wCnt = paperExtracted[key].filter(x => (MARK_META[x.mark_status] || {}).isWrong).length;
+      $('#pr-ai-msg').innerHTML = '<div class="okmsg">本页共识别 ' + paperExtracted[key].length + ' 题（其中识别错题/未做 <b>' + wCnt + '</b> 题）✓</div>';
       renderQs();
     } catch (err) { $('#pr-ai-msg').innerHTML = '<div class="err">' + esc(err.message) + '</div>'; }
-    finally { $('#pr-ai').disabled = false; $('#pr-ai').textContent = '🤖 AI 识别本页题目'; }
+    finally { $('#pr-ai').disabled = false; $('#pr-ai').textContent = '🤖 AI 识别本页题目与错题'; }
   };
 }
 
