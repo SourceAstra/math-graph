@@ -41,7 +41,7 @@ async function init() {
   ready = true;
   if (location.protocol !== 'file:') {
     try {
-      const ctrl = new AbortController(), tm = setTimeout(() => ctrl.abort(), 900);
+      const ctrl = new AbortController(), tm = setTimeout(() => ctrl.abort(), 2500);
       const r = await fetch('/api/health', { signal: ctrl.signal });
       clearTimeout(tm);
       if (r.ok && (await r.json()).ok) desktop = true;
@@ -82,6 +82,11 @@ async function saveAuthSettings(payload) {
 }
 
 /* ── 题库与模型池 ── */
+async function redetect() {
+  ready = false; desktop = false; qCache = null; poolCache = null;
+  return init();
+}
+
 const getQuestionsSync = () => qCache;
 const getPoolSync = () => poolCache;
 async function refreshQuestions() {
@@ -296,7 +301,7 @@ window.Store = {
   saveQuestion, toggleMastery, saveDiagnosis, deleteQuestion, mergeQuestions, savePool,
   listPapers, peekPaperHeader, uploadPaper, getPaper, updatePaper, deletePaper, ocrPaperPage, ocrImage, paperCropUrl, paperExportUrl, questionsExportDocxUrl, searchAll,
   discoverModels, testModel, chat,
-  getBudgets, saveBudgets, getUsage, getAbout,
+  getBudgets, saveBudgets, getUsage, getAbout, redetect,
   getGraph, traceKg, addKgEdge, deleteKgEdge,
 };
 })();

@@ -1833,7 +1833,13 @@ function showSettings(subTab) {
   };
   const loadAbout = async () => {
     if (setState.about) return;
-    setState.about = await Store.getAbout();
+    try {
+      setState.about = await Store.getAbout();
+    } catch (e) {
+      // 页面加载撞上服务重启窗口时,后端探测会误判为单文件模式——强制重探一次
+      try { if (Store.redetect) await Store.redetect(); } catch (x) {}
+      setState.about = await Store.getAbout();
+    }
     if (cur.i === -3) drawSet();
   };
 
@@ -2027,6 +2033,7 @@ function showSettings(subTab) {
           (setState.authMsg ? '<div class="okmsg">' + esc(setState.authMsg) + '</div>' : '')) +
         '</div></div>';
     } else if (tab === 'about') {
+      if (!setState.about) loadAbout();   // 首次进入异步载入,完成后 drawSet 重入本分支渲染完整数据
       const a = setState.about || {};
       const v = a.version || APP_VERSION;
       const stat = (small, big) => '<div class="stat-box"><small>' + small + '</small><b style="font-size:14px">' + big + '</b></div>';
@@ -2294,8 +2301,6 @@ function showSettings(subTab) {
         };
         $('#au-logout').onclick = async () => { setState.authCfg = null; $('#ai-drawer').classList.remove('open'); await Store.logout(); location.hash = '#atlas'; syncAuthUi(); };
       }
-    } else if (tab === 'about') {
-      loadAbout();
     }
   };
   drawSet();

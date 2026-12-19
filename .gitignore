@@ -33,3 +33,6 @@ dist/
 
 # 内部架构文档(私有,不入库)
 docs/math_graph_v2_architecture_final.md
+
+# 内部升级补丁(不入库)
+/math-graph-upgrade.patch
