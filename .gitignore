@@ -30,3 +30,6 @@ android/*.keystore
 
 # 构建产物缓存(dist)
 dist/
+
+# 内部架构文档(私有,不入库)
+docs/math_graph_v2_architecture_final.md

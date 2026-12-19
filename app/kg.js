@@ -1,21 +1,21 @@
 /* ═════════ 原生 SVG 知识图谱画布与溯源面板 ═════════ */
 (function () {
 const REL_META = {
-  PREREQ: { label: '先修', color: '#0F6A62', dash: '' },
-  DEPENDS: { label: '依赖', color: '#2B6CB0', dash: '' },
-  APPLIES: { label: '应用', color: '#B45309', dash: '5 3' },
-  CONTRASTS: { label: '对比', color: '#7C3AED', dash: '3 3' },
-  ANALOGOUS: { label: '迁移', color: '#0D9488', dash: '6 3' },
-  TESTS_PRIMARY: { label: '主考', color: '#B91C1C', dash: '' },
-  TESTS_RELATED: { label: '关联考', color: '#D97706', dash: '4 3' },
-  TESTS_CONCEPT: { label: '考概念', color: '#B91C1C', dash: '3 2' },
-  BRIDGE: { label: '跨章关联', color: '#7C3AED', dash: '4 3' },
-  CUSTOM: { label: '自定义', color: '#475569', dash: '5 2' },
+  PREREQ: { label: '先修', color: 'var(--kg-e-prereq)', dash: '' },
+  DEPENDS: { label: '依赖', color: 'var(--kg-e-depends)', dash: '' },
+  APPLIES: { label: '应用', color: 'var(--kg-e-applies)', dash: '5 3' },
+  CONTRASTS: { label: '对比', color: 'var(--kg-e-contrast)', dash: '3 3' },
+  ANALOGOUS: { label: '迁移', color: 'var(--kg-e-analog)', dash: '6 3' },
+  TESTS_PRIMARY: { label: '主考', color: 'var(--kg-e-test)', dash: '' },
+  TESTS_RELATED: { label: '关联考', color: 'var(--kg-e-rel)', dash: '4 3' },
+  TESTS_CONCEPT: { label: '考概念', color: 'var(--kg-e-test)', dash: '3 2' },
+  BRIDGE: { label: '跨章关联', color: 'var(--kg-e-contrast)', dash: '4 3' },
+  CUSTOM: { label: '自定义', color: 'var(--kg-e-custom)', dash: '5 2' },
 };
 const STRAND_CFG = {
-  '数与代数': { color: '#0B6359', tint: 'rgba(14,110,99,.075)', row: 0 },
-  '图形与几何': { color: '#B45309', tint: 'rgba(180,83,9,.075)', row: 1 },
-  '统计与概率': { color: '#255890', tint: 'rgba(37,88,144,.075)', row: 2 },
+  '数与代数': { color: 'var(--kg-s-alg)', tint: 'var(--kg-s-alg-bg)', row: 0 },
+  '图形与几何': { color: 'var(--kg-s-geo)', tint: 'var(--kg-s-geo-bg)', row: 1 },
+  '统计与概率': { color: 'var(--kg-s-stat)', tint: 'var(--kg-s-stat-bg)', row: 2 },
 };
 const SEMESTERS = ['七年级上册', '七年级下册', '八年级上册', '八年级下册', '九年级上册', '九年级下册'];
 
@@ -177,44 +177,45 @@ async function renderKnowledgeGraph(host, callbacks) {
 
     const bandBg = !isFocus && lay.rowTop ? Object.keys(STRAND_CFG).map(st => {
       const cfg = STRAND_CFG[st], r = cfg.row;
-      return `<rect x="4" y="${lay.rowTop[r]}" width="${lay.width - 8}" height="${lay.rowHeights[r] - 8}" rx="12" fill="${cfg.tint}" stroke="${cfg.color}" stroke-opacity=".34" stroke-width="1.2"/>` +
-        `<text x="18" y="${lay.rowTop[r] + 22}" font-size="12.5" font-weight="800" fill="${cfg.color}">${esc(st)}</text>`;
+      return `<rect x="4" y="${lay.rowTop[r]}" width="${lay.width - 8}" height="${lay.rowHeights[r] - 8}" rx="12" fill="${cfg.tint}" stroke="${cfg.color}" stroke-opacity=".5" stroke-width="1.5"/>` +
+        `<text x="18" y="${lay.rowTop[r] + 22}" font-size="13.5" font-weight="800" fill="${cfg.color}">${esc(st)}</text>`;
     }).join('') + SEMESTERS.map((s, c) =>
-      `<text x="${lay.padX + c * lay.colW + 100}" y="24" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">${esc(s)}</text>` +
-      (c > 0 ? `<line x1="${lay.padX + c * lay.colW - 6}" y1="36" x2="${lay.padX + c * lay.colW - 6}" y2="${lay.height - 20}" stroke="var(--rule-2)" stroke-width="1" stroke-dasharray="4 4" opacity=".65"/>` : '')
-    ).join('') : (isFocus ? '<text x="165" y="26" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F6A62">← 前置基础 (Upstream)</text>' +
-      '<text x="490" y="26" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">焦点与章内概念 / 关联真题</text>' +
-      '<text x="815" y="26" text-anchor="middle" font-size="12.5" font-weight="700" fill="#B45309">后续延伸 / 迁移 (Downstream) →</text>' : '');
+      `<text x="${lay.padX + c * lay.colW + 100}" y="24" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)">${esc(s)}</text>` +
+      (c > 0 ? `<line x1="${lay.padX + c * lay.colW - 6}" y1="36" x2="${lay.padX + c * lay.colW - 6}" y2="${lay.height - 20}" stroke="var(--rule-2)" stroke-width="1.2" stroke-dasharray="4 4" opacity=".9"/>` : '')
+    ).join('') : (isFocus ? '<text x="165" y="26" text-anchor="middle" font-size="13" font-weight="800" fill="var(--kg-e-prereq)">← 前置基础 (Upstream)</text>' +
+      '<text x="490" y="26" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)">焦点与章内概念 / 关联真题</text>' +
+      '<text x="815" y="26" text-anchor="middle" font-size="13" font-weight="800" fill="var(--kg-e-applies)">后续延伸 / 迁移 (Downstream) →</text>' : '');
 
     const defs = '<defs>' +
-      '<filter id="kg-sh" x="-8%" y="-12%" width="116%" height="132%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f1e26" flood-opacity="0.09"/></filter>' +
-      '<filter id="kg-sh-sel" x="-14%" y="-18%" width="128%" height="145%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#0E6E63" flood-opacity="0.28"/></filter>' +
+      '<filter id="kg-sh" x="-8%" y="-12%" width="116%" height="132%"><feDropShadow dx="0" dy="2" stdDeviation="2.8" style="flood-color:var(--kg-sh-col);flood-opacity:var(--kg-sh-op)"/></filter>' +
+      '<filter id="kg-sh-sel" x="-14%" y="-18%" width="128%" height="145%"><feDropShadow dx="0" dy="4" stdDeviation="5.5" style="flood-color:var(--kg-sh-sel-col);flood-opacity:var(--kg-sh-sel-op)"/></filter>' +
       Object.entries(REL_META).map(([k, v]) =>
-        `<marker id="mk-${k}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="${v.color}"/></marker>`
+        `<marker id="mk-${k}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="${v.color}"/></marker>`
       ).join('') + '</defs>';
 
     const svgEdges = visibleEdges.map((e, idx) => {
       const p1 = lay.pos[e.src], p2 = lay.pos[e.dst]; if (!p1 || !p2) return '';
       const rm = REL_META[e.rel] || REL_META.CUSTOM;
       const touch = kgState.selectedId && (e.src === kgState.selectedId || e.dst === kgState.selectedId);
-      const op = touch ? 0.98 : (kgState.selectedId && !isFocus ? 0.34 : 0.68);
+      const op = touch ? 1 : (kgState.selectedId && !isFocus ? 0.22 : 0.84);
+      const sw = touch ? 2.8 : (kgState.selectedId && !isFocus ? 1.4 : 2.0);
       const { d, lx, ly } = edgePath(p1, p2, idx);
       const tip = e.pairs ? (e.pairs.slice(0, 4).join('；') + (e.pairs.length > 4 ? '…' : '')) : (e.note || rm.label);
-      return `<g class="kg-edge" opacity="${op}"><path d="${d}" fill="none" stroke="${rm.color}" stroke-width="${touch ? 2.6 : 1.6}" stroke-dasharray="${rm.dash}" marker-end="url(#mk-${e.rel})"><title>${esc(rm.label + (tip ? '：' + tip : ''))}</title></path>` +
-        (isFocus ? `<rect x="${lx - 18}" y="${ly - 8}" width="36" height="16" rx="8" fill="var(--card)" stroke="${rm.color}" stroke-opacity=".65"/><text x="${lx}" y="${ly + 3.5}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${rm.color}">${esc(rm.label)}</text>` : '') +
+      return `<g class="kg-edge" opacity="${op}"><path d="${d}" fill="none" stroke="${rm.color}" stroke-width="${sw}" stroke-dasharray="${rm.dash}" marker-end="url(#mk-${e.rel})"><title>${esc(rm.label + (tip ? '：' + tip : ''))}</title></path>` +
+        (isFocus ? `<rect x="${lx - 20}" y="${ly - 9}" width="40" height="18" rx="9" fill="var(--card)" stroke="${rm.color}" stroke-width="1.2" stroke-opacity=".85"/><text x="${lx}" y="${ly + 3.5}" text-anchor="middle" font-size="10" font-weight="800" fill="${rm.color}">${esc(rm.label)}</text>` : '') +
         '</g>';
     }).join('');
 
     const weakIds = new Set((trace.weak_prereqs || []).map(x => x.id));
     const svgNodes = lay.nodes.map(n => {
       const p = lay.pos[n.id]; if (!p) return '';
-      const stColor = (STRAND_CFG[n.strand] && STRAND_CFG[n.strand].color) || '#0B6359';
+      const stColor = (STRAND_CFG[n.strand] && STRAND_CFG[n.strand].color) || 'var(--kg-s-alg)';
       const isSel = n.id === kgState.selectedId, isNb = !kgState.selectedId || activeNb.has(n.id), isWeak = weakIds.has(n.id);
       const matchKw = !kw || n.label.toLowerCase().includes(kw) || (n.ch != null && CHAPTERS[n.ch] && CHAPTERS[n.ch].name.includes(kw));
-      const op = kw ? (matchKw ? 1 : 0.28) : (!isFocus && kgState.selectedId && !isNb ? 0.72 : 1);
+      const op = kw ? (matchKw ? 1 : 0.24) : (!isFocus && kgState.selectedId && !isNb ? 0.38 : 1);
       const cStat = stats.chStats[n.id];
       const hasTodo = stats.nodeTodo.has(n.id) || (cStat && cStat.qTodo > 0);
-      const borderCol = isSel ? '#0E6E63' : (isWeak || hasTodo ? '#DC2626' : (n.kind === 'question' ? ((n.meta && n.meta.mastery === 'ok') ? '#0F6A62' : '#DC2626') : stColor));
+      const borderCol = isSel ? 'var(--teal)' : (isWeak || hasTodo ? 'var(--kg-alert)' : (n.kind === 'question' ? ((n.meta && n.meta.mastery === 'ok') ? 'var(--kg-e-prereq)' : 'var(--kg-alert)') : stColor));
       const bgCol = isSel ? 'var(--teal-tint)' : (n.kind === 'question' ? 'var(--paper2)' : 'var(--card)');
       const subTxt = n.kind === 'chapter'
         ? `概念 ${cStat ? cStat.concepts : 0} · 演示 ${cStat ? cStat.demos : 0}` + (cStat && cStat.qTot ? ` · ${cStat.qTodo ? '⚠' + cStat.qTodo : '✓' + cStat.qTot}` : '')
@@ -222,10 +223,10 @@ async function renderKnowledgeGraph(host, callbacks) {
         : (n.meta && n.meta.mastery === 'ok' ? '✓ 已掌握' : '⚠ 待巩固');
       const titleTxt = n.kind === 'chapter' ? shortName(n.label) : n.label.slice(0, 13);
       return `<g class="kg-node" data-nid="${esc(n.id)}" transform="translate(${p.x - p.w / 2},${p.y - p.h / 2})" style="cursor:pointer" opacity="${op}" filter="url(#${isSel ? 'kg-sh-sel' : 'kg-sh'})">` +
-        `<rect width="${p.w}" height="${p.h}" rx="${n.kind === 'concept' ? 22 : 10}" fill="${bgCol}" stroke="${borderCol}" stroke-width="${isSel ? 2.8 : (hasTodo || isWeak ? 2.2 : (kgState.selectedId && isNb ? 2 : 1.6))}"/>` +
-        (n.kind === 'chapter' ? `<rect width="6" height="${p.h}" rx="3" fill="${isSel ? '#0E6E63' : stColor}"/>` : '') +
-        `<text x="${p.w / 2 + (n.kind === 'chapter' ? 2 : 0)}" y="${p.h / 2 - 4}" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">${esc(titleTxt)}</text>` +
-        `<text x="${p.w / 2 + (n.kind === 'chapter' ? 2 : 0)}" y="${p.h / 2 + 13}" text-anchor="middle" font-size="10.5" font-weight="600" fill="${hasTodo || isWeak ? '#DC2626' : 'var(--ink-soft)'}">${esc(subTxt)}</text>` +
+        `<rect width="${p.w}" height="${p.h}" rx="${n.kind === 'concept' ? 22 : 10}" fill="${bgCol}" stroke="${borderCol}" stroke-width="${isSel ? 3 : (hasTodo || isWeak ? 2.4 : (kgState.selectedId && isNb ? 2.3 : 2))}"/>` +
+        (n.kind === 'chapter' ? `<rect width="8" height="${p.h}" rx="3" fill="${isSel ? 'var(--teal)' : stColor}"/>` : '') +
+        `<text x="${p.w / 2 + (n.kind === 'chapter' ? 3 : 0)}" y="${p.h / 2 - 4}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">${esc(titleTxt)}</text>` +
+        `<text x="${p.w / 2 + (n.kind === 'chapter' ? 3 : 0)}" y="${p.h / 2 + 13}" text-anchor="middle" font-size="11" font-weight="600" fill="${hasTodo || isWeak ? 'var(--kg-alert)' : 'var(--kg-sub)'}">${esc(subTxt)}</text>` +
         '</g>';
     }).join('');
 
@@ -297,7 +298,7 @@ async function renderKnowledgeGraph(host, callbacks) {
           selBar +
           '<div style="padding:6px 12px;border-top:1px solid var(--rule);font-size:11.5px;color:var(--ink-soft);display:flex;gap:12px;flex-wrap:wrap;background:var(--paper2)">' +
             '<span>节点 ' + g.nodes.filter(n => n.kind !== 'demo').length + '（' + g.nodes.filter(n => n.kind === 'chapter').length + '章 / ' + g.nodes.filter(n => n.kind === 'concept').length + '概念 / ' + g.nodes.filter(n => n.kind === 'question').length + '真题） · 边 ' + g.edges.length + '</span>' +
-            '<span style="color:#0F6A62">━ 先修</span><span style="color:#2B6CB0">━ 依赖</span><span style="color:#7C3AED">┅ 对比/跨章</span><span style="color:#B45309">┅ 应用</span><span style="color:#DC2626">■ 待巩固</span>' +
+            '<span style="color:var(--kg-e-prereq);font-weight:700">━ 先修</span><span style="color:var(--kg-e-depends);font-weight:700">━ 依赖</span><span style="color:var(--kg-e-contrast);font-weight:700">┅ 对比/跨章</span><span style="color:var(--kg-e-applies);font-weight:700">┅ 应用</span><span style="color:var(--kg-alert);font-weight:700">■ 待巩固</span>' +
             '<span style="margin-left:auto">单击高亮链路 · 双击章下钻/双击概念读知识点</span>' +
           '</div>' +
         '</div>' +

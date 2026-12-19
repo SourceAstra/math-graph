@@ -8,9 +8,15 @@
 :root{--paper:#FBFAF7;--paper2:#F4F1EA;--card:#fff;--ink:#16232B;--ink-soft:#5A6A72;--ink-faint:#8C9AA1;--rule:#E6E1D6;--rule-2:#D8D2C4;
   --teal:#0E6E63;--teal-tint:#EAF2F0;--ochre:#B4692F;--ochre-tint:#F6EDE2;--danger:#B4472F;--r:14px;
   --sans:system-ui,-apple-system,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;--serif:Georgia,"Times New Roman","Songti SC",SimSun,serif;
-  --shadow:0 1px 2px rgba(22,35,43,.05),0 6px 20px rgba(22,35,43,.05)}
+  --shadow:0 1px 2px rgba(22,35,43,.05),0 6px 20px rgba(22,35,43,.05);
+  --kg-bg:#F1EDE4;--kg-dot:rgba(22,35,43,.10);--kg-sub:#3F5059;--kg-sh-op:.14;--kg-sh-sel-op:.34;--kg-sh-col:#0f1e26;--kg-sh-sel-col:#0E6E63;
+  --kg-s-alg:#0B5E54;--kg-s-alg-bg:rgba(11,94,84,.10);--kg-s-geo:#A34A08;--kg-s-geo-bg:rgba(163,74,8,.10);--kg-s-stat:#1E4E86;--kg-s-stat-bg:rgba(30,78,134,.10);
+  --kg-e-prereq:#0B5E54;--kg-e-depends:#1D56A0;--kg-e-applies:#A34A08;--kg-e-contrast:#6D28D9;--kg-e-analog:#0F766E;--kg-e-test:#B91C1C;--kg-e-rel:#B45309;--kg-e-custom:#334155;--kg-alert:#C81E1E}
 [data-theme=dark]{--paper:#0F1A20;--paper2:#16242C;--card:#172630;--ink:#E7ECEE;--ink-soft:#A3B2B9;--ink-faint:#74858D;--rule:#25363F;--rule-2:#33464F;
-  --teal:#4FC3B2;--teal-tint:#14332F;--ochre:#E0985A;--ochre-tint:#3A2A1B;--danger:#E77B62;--shadow:0 6px 20px rgba(0,0,0,.35)}
+  --teal:#4FC3B2;--teal-tint:#14332F;--ochre:#E0985A;--ochre-tint:#3A2A1B;--danger:#E77B62;--shadow:0 6px 20px rgba(0,0,0,.35);
+  --kg-bg:#0C161C;--kg-dot:rgba(231,236,238,.10);--kg-sub:#B8C7CE;--kg-sh-op:.48;--kg-sh-sel-op:.55;--kg-sh-col:#000;--kg-sh-sel-col:#4FC3B2;
+  --kg-s-alg:#4FD1C0;--kg-s-alg-bg:rgba(79,209,192,.12);--kg-s-geo:#F6AD55;--kg-s-geo-bg:rgba(246,173,85,.12);--kg-s-stat:#7CC4FA;--kg-s-stat-bg:rgba(124,196,250,.12);
+  --kg-e-prereq:#4FD1C0;--kg-e-depends:#7CC4FA;--kg-e-applies:#F6AD55;--kg-e-contrast:#C4B5FD;--kg-e-analog:#5EEAD4;--kg-e-test:#F87171;--kg-e-rel:#FBBF24;--kg-e-custom:#CBD5E1;--kg-alert:#F87171}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
 button{font-family:inherit;cursor:pointer}
@@ -207,7 +213,7 @@ table.kt th,table.kt td{border:1px solid var(--rule);padding:5px 10px;text-align
 .kg-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .kg-stage{position:relative;width:100%;height:clamp(560px,calc(100vh - 206px),840px)}
 .kg-canvas-wrap{display:flex;flex-direction:column;overflow:hidden;padding:0;width:100%;height:100%}
-.kg-canvas-wrap svg{flex:1;min-height:0;width:100%;display:block}
+.kg-canvas-wrap svg{flex:1;min-height:0;width:100%;display:block;background-color:var(--kg-bg);background-image:radial-gradient(var(--kg-dot) 1px,transparent 1px);background-size:20px 20px}
 .kg-drawer{position:absolute;top:10px;right:10px;bottom:42px;width:min(380px,calc(100% - 20px));background:color-mix(in srgb,var(--card) 97%,transparent);backdrop-filter:blur(8px);border:1px solid var(--rule);border-radius:12px;box-shadow:-10px 4px 28px rgba(0,0,0,.15);transform:translateX(calc(100% + 26px));opacity:0;pointer-events:none;transition:transform .24s ease,opacity .2s ease;z-index:15;display:flex;flex-direction:column;overflow:hidden}
 .kg-drawer.open{transform:none;opacity:1;pointer-events:auto}
 .kg-drawer-hd{padding:9px 14px;border-bottom:1px solid var(--rule);background:var(--paper2);display:flex;align-items:center;justify-content:space-between;gap:8px;flex:0 0 auto}
@@ -1759,6 +1765,18 @@ function showLab(savedId, prefillCh) {
   $('#lab-pr').onclick = () => navigator.clipboard.writeText(LLM_PROMPT).then(() => msg.innerHTML = '<div class="okmsg">已复制场景规范提示词</div>');
 }
 
+let setOp = null;
+const setState = {
+  inited: false,
+  preset: '', provider: '', protocol: 'openai', baseUrl: '', key: '', showKey: false,
+  filter: '', discovered: null, discovering: false, verifyingId: '', testing: '',
+  testRes: {}, err: '', okMsg: '',
+  profMsg: '',
+  usage: null, usageLoading: false,
+  budget: null, budgetMsg: '',
+  authCfg: null, authShowPwd: false, authMsg: '', authErr: '',
+  about: null,
+};
 function showSettings(subTab) {
   if (inst) { inst.destroy && inst.destroy(); inst = null; }
   const norm = (subTab === 'pool' || subTab === 'add' || subTab === 'model') ? 'model' : subTab;

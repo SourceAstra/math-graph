@@ -33,7 +33,7 @@ python3 app/build.py
 
 ## 仓库约定
 
-- 推送一律 `origin`(https://github.com/SourceAstra/stem-graph,main 分支)。
+- 推送一律 `origin`(https://github.com/SourceAstra/stem-graph,分支 **math-graph**)、`python3 desktop/server.py` 为唯一本地服务入口。
 - 许可证 MIT(见 `LICENSE`)。
 - `.gitignore` 排除试卷 PDF(`*.pdf`)、`.astramap/`、`/demo.html`、`*_v2.html`、`__pycache__/`——试卷 PDF 是第三方版权内容,**不得入库**。
 - 旧版 GeoGebra 内嵌课件(examples/starter-pack)与"拍照→ggb"技能线(references/、SKILL.md、pack_ggb.py)已退役,不要在当前工作树里重建它们。
