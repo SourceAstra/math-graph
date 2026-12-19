@@ -480,7 +480,7 @@ const Upd = (() => {
   function showModal(latest, current) {
     document.getElementById('upd-modal') && document.getElementById('upd-modal').remove();
     const el = document.createElement('div');
-    el.id = 'upd-modal';
+    el.id = 'upd-modal'; el.className = 'upd-modal';
     el.innerHTML = '<div class="upd-card"><div class="upd-hd">🚀 发现新版本 <b>v' + esc(latest.version) + '</b><span class="pill">当前 v' + esc(current) + '</span></div>' +
       '<div style="margin-top:10px;font-size:13px;color:var(--ink-soft)">新版本包含教材图谱更新、错题分析与交互实验增强,建议尽快升级。</div>' +
       '<div class="btns" style="justify-content:flex-end;margin-top:14px">' +
