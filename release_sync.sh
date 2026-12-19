@@ -60,10 +60,11 @@ for t, its in sections:
 # ---- 1) desktop/server.py APP_INFO.release_notes 块重写 ----
 srv = root / "desktop" / "server.py"
 s = srv.read_text(encoding="utf8")
-block = json.dumps({"title": f"v{version}（{date}）· {title_suffix}".strip(),
-                    "items": items}, ensure_ascii=False, indent=8)
-block = block.replace('\n', '\n        ')
-new_block = f'    "release_notes": [\n        {block}\n    ],'
+block_obj = {"title": f"v{version}（{date}）· {title_suffix}".strip(),
+             "items": items}
+dumped = json.dumps(block_obj, ensure_ascii=False, indent=4)
+indented = "\n".join(("    " + ln if ln.strip() else ln) for ln in dumped.split("\n"))
+new_block = f'    "release_notes": [\n{indented}\n    ],\n}}'
 s2, n = re.subn(r'"release_notes": \[.*?\],\n\}', new_block, s, count=1, flags=re.S)
 if n != 1:
     sys.exit("错误: 未能在 desktop/server.py 中定位 release_notes 块")
