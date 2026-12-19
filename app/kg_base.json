@@ -1,213 +1,1131 @@
 {
   "concepts": [
-    {"id": "c0_pattern", "ch": 0, "name": "图形递增规律与通项", "kind": "model", "demo_k": 0},
-    {"id": "c0_thought", "ch": 0, "name": "数形结合与分类思维", "kind": "method"},
-
-    {"id": "c1_axis", "ch": 1, "name": "数轴三要素与相反数", "kind": "concept"},
-    {"id": "c1_abs", "ch": 1, "name": "绝对值几何意义 |a-b|", "kind": "concept", "demo_k": 0},
-    {"id": "c1_absmax", "ch": 1, "name": "绝对值和最值(零点分段)", "kind": "model", "demo_k": 1},
-    {"id": "c1_abseq", "ch": 1, "name": "含绝对值方程对称解", "kind": "method", "demo_k": 2},
-
-    {"id": "c2_poly", "ch": 2, "name": "单项式次数与多项式", "kind": "concept"},
-    {"id": "c2_like", "ch": 2, "name": "同类项两同标准与合并", "kind": "method", "demo_k": 0},
-    {"id": "c2_sub", "ch": 2, "name": "整体代入与去括号变号", "kind": "method"},
-
-    {"id": "c3_eq", "ch": 3, "name": "一元一次方程与等式性质", "kind": "concept", "demo_k": 0},
-    {"id": "c3_model", "ch": 3, "name": "行程/利润/工程方程建模", "kind": "model"},
-
-    {"id": "c4_axiom", "ch": 4, "name": "直线公理与线段最短公理", "kind": "theorem", "demo_k": 0},
-    {"id": "c4_mid", "ch": 4, "name": "双中点与双角平分线模型", "kind": "model", "demo_k": 1},
-    {"id": "c4_comp", "ch": 4, "name": "余角、补角与对顶角", "kind": "concept"},
-
-    {"id": "c5_para", "ch": 5, "name": "三线八角与平行线判定性质", "kind": "theorem", "demo_k": 2},
-    {"id": "c5_turn", "ch": 5, "name": "平行线拐点模型(猪蹄/铅笔)", "kind": "model"},
-    {"id": "c5_trisum", "ch": 5, "name": "三角形三边关系与内角和180°", "kind": "theorem", "demo_k": 0},
-    {"id": "c5_shift", "ch": 5, "name": "图形平移全等与面积转化", "kind": "method", "demo_k": 1},
-
-    {"id": "c6_pow", "ch": 6, "name": "幂的四大核心运算法则", "kind": "theorem", "demo_k": 0},
-    {"id": "c6_negpow", "ch": 6, "name": "零指数与负整数指数幂", "kind": "concept", "demo_k": 0},
-    {"id": "c6_rev", "ch": 6, "name": "幂法则逆向拆解与换底", "kind": "method"},
-
-    {"id": "c7_sqsum", "ch": 7, "name": "完全平方公式几何面积模型", "kind": "theorem", "demo_k": 0},
-    {"id": "c7_sqdiff", "ch": 7, "name": "平方差公式割补证明", "kind": "theorem", "demo_k": 1},
-    {"id": "c7_factor", "ch": 7, "name": "提公因式与公式法因式分解", "kind": "method"},
-
-    {"id": "c8_elim", "ch": 8, "name": "代入消元与加减消元", "kind": "method"},
-    {"id": "c8_inter", "ch": 8, "name": "二元一次方程组与直线交点", "kind": "model", "demo_k": 0},
-
-    {"id": "c9_prop3", "ch": 9, "name": "不等式性质3(乘除负号变向)", "kind": "theorem"},
-    {"id": "c9_set", "ch": 9, "name": "不等式组解集与数轴边界", "kind": "method", "demo_k": 0},
-
-    {"id": "c10_crit", "ch": 10, "name": "全等判定(SSS/SAS/ASA/AAS/HL)", "kind": "theorem", "demo_k": 0},
-    {"id": "c10_bisec", "ch": 10, "name": "角平分线性质与截长补短", "kind": "model"},
-    {"id": "c10_k", "ch": 10, "name": "一线三垂直(K字形)全等", "kind": "model"},
-
-    {"id": "c11_iso", "ch": 11, "name": "等腰三角形三线合一与分类", "kind": "theorem", "demo_k": 0},
-    {"id": "c11_perp", "ch": 11, "name": "线段垂直平分线性质", "kind": "theorem"},
-    {"id": "c11_fold", "ch": 11, "name": "折叠问题(轴对称全等不变)", "kind": "model", "demo_k": 1},
-    {"id": "c11_horse", "ch": 11, "name": "将军饮马最短路径模型", "kind": "model", "demo_k": 2},
-
-    {"id": "c12_pyth", "ch": 12, "name": "勾股定理与逆定理", "kind": "theorem", "demo_k": 0},
-    {"id": "c12_foldeq", "ch": 12, "name": "折叠中的勾股方程思想", "kind": "method"},
-    {"id": "c12_surf", "ch": 12, "name": "立体表面展开最短路径", "kind": "model"},
-
-    {"id": "c13_root", "ch": 13, "name": "平方根、算术平方根与立方根", "kind": "concept"},
-    {"id": "c13_real", "ch": 13, "name": "无理数与数轴一一对应", "kind": "concept", "demo_k": 0},
-
-    {"id": "c14_coord", "ch": 14, "name": "象限符号、对称与平移坐标", "kind": "concept", "demo_k": 0},
-    {"id": "c14_dist", "ch": 14, "name": "坐标系距离与铅垂割补面积", "kind": "method"},
-    {"id": "c14_locus", "ch": 14, "name": "动点坐标与参数消元轨迹", "kind": "model", "demo_k": 1},
-
-    {"id": "c15_kb", "ch": 15, "name": "一次函数 y=kx+b 斜率与截距", "kind": "concept", "demo_k": 0},
-    {"id": "c15_fit", "ch": 15, "name": "待定系数法求函数解析式", "kind": "method"},
-    {"id": "c15_trinity", "ch": 15, "name": "一次函数/方程/不等式三合一", "kind": "model"},
-
-    {"id": "c16_birds", "ch": 16, "name": "高度差勾股与面积树模型", "kind": "model", "demo_k": 0},
-    {"id": "c16_horse2", "ch": 16, "name": "对称转直与等腰面积法", "kind": "model", "demo_k": 2},
-    {"id": "c16_typhoon", "ch": 16, "name": "台风运动圆域与弦长决策", "kind": "model", "demo_k": 3},
-
-    {"id": "c17_samp", "ch": 17, "name": "总体/样本容量与频数频率", "kind": "concept"},
-    {"id": "c17_chart", "ch": 17, "name": "条形/扇形/折线/直方图联动", "kind": "method", "demo_k": 0},
-
-    {"id": "c18_freq", "ch": 18, "name": "大数定律:频率估计概率", "kind": "theorem", "demo_k": 0},
-    {"id": "c18_tree", "ch": 18, "name": "放回/不放回列表法与树状图", "kind": "method"},
-
-    {"id": "c19_para", "ch": 19, "name": "平行四边形判定与中心对称", "kind": "theorem", "demo_k": 0},
-    {"id": "c19_rect", "ch": 19, "name": "矩形与直角三角形斜边中线", "kind": "theorem", "demo_k": 1},
-    {"id": "c19_rhom", "ch": 19, "name": "菱形垂直对角线与双面积公式", "kind": "theorem", "demo_k": 2},
-    {"id": "c19_mid", "ch": 19, "name": "三角形中位线与中点四边形", "kind": "model"},
-
-    {"id": "c20_frac", "ch": 20, "name": "分式有意义/值为0与渐近线", "kind": "concept", "demo_k": 0},
-    {"id": "c20_feq", "ch": 20, "name": "分式方程验根与含参增根无解", "kind": "method"},
-
-    {"id": "c21_inv", "ch": 21, "name": "反比例函数 y=k/x 对称性", "kind": "concept", "demo_k": 0},
-    {"id": "c21_area", "ch": 21, "name": "k 的几何意义(|k|矩形面积)", "kind": "model", "demo_k": 0},
-    {"id": "c21_mix", "ch": 21, "name": "一次与反比例交点及比大小", "kind": "model"},
-
-    {"id": "c22_nonneg", "ch": 22, "name": "二次根式双重非负与 √(a²)=|a|", "kind": "theorem", "demo_k": 0},
-    {"id": "c22_rat", "ch": 22, "name": "最简二次根式与分母有理化", "kind": "method"},
-
-    {"id": "c23_comp", "ch": 23, "name": "配方法几何拼图与求根公式", "kind": "method", "demo_k": 1},
-    {"id": "c23_disc", "ch": 23, "name": "根的判别式 Δ 与韦达定理", "kind": "theorem", "demo_k": 0},
-
-    {"id": "c24_chord", "ch": 24, "name": "垂径定理与弦心距直角构造", "kind": "theorem"},
-    {"id": "c24_angle", "ch": 24, "name": "圆周角定理与圆内接四边形", "kind": "theorem", "demo_k": 0},
-    {"id": "c24_tan", "ch": 24, "name": "切线判定(连半径证垂直)与切线长", "kind": "theorem", "demo_k": 1},
-    {"id": "c24_pos", "ch": 24, "name": "直线与圆/两圆位置关系判别", "kind": "concept", "demo_k": 2},
-    {"id": "c24_arc", "ch": 24, "name": "扇形弧长 ½lr 与圆锥侧面积", "kind": "theorem", "demo_k": 3},
-
-    {"id": "c25_stat", "ch": 25, "name": "平均数/中位数/众数选择策略", "kind": "concept"},
-    {"id": "c25_var", "ch": 25, "name": "方差波动与 ax+b 缩放平移律", "kind": "theorem", "demo_k": 0},
-
-    {"id": "c26_sim", "ch": 26, "name": "相似判定(AA/SAS/SSS)与位似", "kind": "theorem", "demo_k": 0},
-    {"id": "c26_smod", "ch": 26, "name": "A字/X字/射影子母/一线三等角", "kind": "model"},
-
-    {"id": "c27_abc", "ch": 27, "name": "二次函数三种解析式与a,b,c符号", "kind": "concept", "demo_k": 0},
-    {"id": "c27_rng", "ch": 27, "name": "二次函数定区间最值与铅垂面积", "kind": "model"},
-    {"id": "c27_zero", "ch": 27, "name": "抛物线交点与二次方程/不等式", "kind": "model"},
-
-    {"id": "c28_rot", "ch": 28, "name": "旋转全等与原点中心对称(-x,-y)", "kind": "concept", "demo_k": 0},
-    {"id": "c28_hand", "ch": 28, "name": "手拉手旋转全等与费马点聚拢", "kind": "model"},
-
-    {"id": "c29_trig", "ch": 29, "name": "sin/cos/tan定义与特殊角函数值", "kind": "concept", "demo_k": 0},
-    {"id": "c29_solve", "ch": 29, "name": "解直角三角形(仰俯角/坡比i)", "kind": "model"},
-
-    {"id": "c30_est", "ch": 30, "name": "样本估计总体与标志重捕法", "kind": "model", "demo_k": 0},
-    {"id": "c30_fair", "ch": 30, "name": "游戏公平性(期望与概率)修正", "kind": "method"}
+    {
+      "id": "c0_pattern",
+      "ch": 0,
+      "name": "图形递增规律与通项",
+      "kind": "model",
+      "demo_k": 0
+    },
+    {
+      "id": "c0_thought",
+      "ch": 0,
+      "name": "数形结合与分类思维",
+      "kind": "method"
+    },
+    {
+      "id": "c1_axis",
+      "ch": 1,
+      "name": "数轴三要素与相反数",
+      "kind": "concept"
+    },
+    {
+      "id": "c1_abs",
+      "ch": 1,
+      "name": "绝对值几何意义 |a-b|",
+      "kind": "concept",
+      "demo_k": 0
+    },
+    {
+      "id": "c1_absmax",
+      "ch": 1,
+      "name": "绝对值和最值(零点分段)",
+      "kind": "model",
+      "demo_k": 1
+    },
+    {
+      "id": "c1_abseq",
+      "ch": 1,
+      "name": "含绝对值方程对称解",
+      "kind": "method",
+      "demo_k": 2
+    },
+    {
+      "id": "c2_poly",
+      "ch": 2,
+      "name": "单项式次数与多项式",
+      "kind": "concept"
+    },
+    {
+      "id": "c2_like",
+      "ch": 2,
+      "name": "同类项两同标准与合并",
+      "kind": "method",
+      "demo_k": 0
+    },
+    {
+      "id": "c2_sub",
+      "ch": 2,
+      "name": "整体代入与去括号变号",
+      "kind": "method"
+    },
+    {
+      "id": "c3_eq",
+      "ch": 3,
+      "name": "一元一次方程与等式性质",
+      "kind": "concept",
+      "demo_k": 0
+    },
+    {
+      "id": "c3_model",
+      "ch": 3,
+      "name": "行程/利润/工程方程建模",
+      "kind": "model"
+    },
+    {
+      "id": "c4_axiom",
+      "ch": 5,
+      "name": "直线公理与线段最短公理",
+      "kind": "theorem",
+      "demo_k": 0
+    },
+    {
+      "id": "c4_mid",
+      "ch": 5,
+      "name": "双中点与双角平分线模型",
+      "kind": "model",
+      "demo_k": 1
+    },
+    {
+      "id": "c4_comp",
+      "ch": 5,
+      "name": "余角、补角与对顶角",
+      "kind": "concept"
+    },
+    {
+      "id": "c5_para",
+      "ch": 5,
+      "name": "三线八角与平行线判定性质",
+      "kind": "theorem",
+      "demo_k": 2
+    },
+    {
+      "id": "c5_turn",
+      "ch": 5,
+      "name": "平行线拐点模型(猪蹄/铅笔)",
+      "kind": "model",
+      "demo_k": 2
+    },
+    {
+      "id": "c5_trisum",
+      "ch": 5,
+      "name": "三角形三边关系与内角和180°",
+      "kind": "theorem",
+      "demo_k": 3
+    },
+    {
+      "id": "c5_shift",
+      "ch": 8,
+      "name": "图形平移全等与面积转化",
+      "kind": "method",
+      "demo_k": 0
+    },
+    {
+      "id": "c6_pow",
+      "ch": 6,
+      "name": "幂的四大核心运算法则",
+      "kind": "theorem",
+      "demo_k": 0
+    },
+    {
+      "id": "c6_negpow",
+      "ch": 6,
+      "name": "零指数与负整数指数幂",
+      "kind": "concept",
+      "demo_k": 0
+    },
+    {
+      "id": "c6_rev",
+      "ch": 6,
+      "name": "幂法则逆向拆解与换底",
+      "kind": "method"
+    },
+    {
+      "id": "c7_sqsum",
+      "ch": 7,
+      "name": "完全平方公式几何面积模型",
+      "kind": "theorem",
+      "demo_k": 0
+    },
+    {
+      "id": "c7_sqdiff",
+      "ch": 7,
+      "name": "平方差公式割补证明",
+      "kind": "theorem",
+      "demo_k": 1
+    },
+    {
+      "id": "c7_factor",
+      "ch": 21,
+      "name": "提公因式与公式法因式分解",
+      "kind": "method",
+      "demo_k": 0
+    },
+    {
+      "id": "c8_elim",
+      "ch": 9,
+      "name": "代入消元与加减消元",
+      "kind": "method"
+    },
+    {
+      "id": "c8_inter",
+      "ch": 9,
+      "name": "二元一次方程组与直线交点",
+      "kind": "model",
+      "demo_k": 0
+    },
+    {
+      "id": "c9_prop3",
+      "ch": 10,
+      "name": "不等式性质3(乘除负号变向)",
+      "kind": "theorem"
+    },
+    {
+      "id": "c9_set",
+      "ch": 10,
+      "name": "不等式组解集与数轴边界",
+      "kind": "method",
+      "demo_k": 0
+    },
+    {
+      "id": "c10_crit",
+      "ch": 12,
+      "name": "全等判定(SSS/SAS/ASA/AAS/HL)",
+      "kind": "theorem",
+      "demo_k": 0
+    },
+    {
+      "id": "c10_bisec",
+      "ch": 12,
+      "name": "角平分线性质与截长补短",
+      "kind": "model"
+    },
+    {
+      "id": "c10_k",
+      "ch": 12,
+      "name": "一线三垂直(K字形)全等",
+      "kind": "model"
+    },
+    {
+      "id": "c11_iso",
+      "ch": 12,
+      "name": "等腰三角形三线合一与分类",
+      "kind": "theorem",
+      "demo_k": 1
+    },
+    {
+      "id": "c11_perp",
+      "ch": 12,
+      "name": "线段垂直平分线性质",
+      "kind": "theorem"
+    },
+    {
+      "id": "c11_fold",
+      "ch": 8,
+      "name": "折叠问题(轴对称全等不变)",
+      "kind": "model",
+      "demo_k": 1
+    },
+    {
+      "id": "c11_horse",
+      "ch": 12,
+      "name": "将军饮马最短路径模型",
+      "kind": "model",
+      "demo_k": 2
+    },
+    {
+      "id": "c12_pyth",
+      "ch": 14,
+      "name": "勾股定理与逆定理",
+      "kind": "theorem",
+      "demo_k": 0
+    },
+    {
+      "id": "c12_foldeq",
+      "ch": 14,
+      "name": "折叠中的勾股方程思想",
+      "kind": "method"
+    },
+    {
+      "id": "c12_surf",
+      "ch": 14,
+      "name": "立体表面展开最短路径",
+      "kind": "model"
+    },
+    {
+      "id": "c13_root",
+      "ch": 13,
+      "name": "平方根、算术平方根与立方根",
+      "kind": "concept"
+    },
+    {
+      "id": "c13_real",
+      "ch": 13,
+      "name": "无理数与数轴一一对应",
+      "kind": "concept",
+      "demo_k": 0
+    },
+    {
+      "id": "c14_coord",
+      "ch": 15,
+      "name": "象限符号、对称与平移坐标",
+      "kind": "concept",
+      "demo_k": 0
+    },
+    {
+      "id": "c14_dist",
+      "ch": 15,
+      "name": "坐标系距离与铅垂割补面积",
+      "kind": "method"
+    },
+    {
+      "id": "c14_locus",
+      "ch": 15,
+      "name": "动点坐标与参数消元轨迹",
+      "kind": "model",
+      "demo_k": 1
+    },
+    {
+      "id": "c15_kb",
+      "ch": 16,
+      "name": "一次函数 y=kx+b 斜率与截距",
+      "kind": "concept",
+      "demo_k": 0
+    },
+    {
+      "id": "c15_fit",
+      "ch": 16,
+      "name": "待定系数法求函数解析式",
+      "kind": "method"
+    },
+    {
+      "id": "c15_trinity",
+      "ch": 16,
+      "name": "一次函数/方程/不等式三合一",
+      "kind": "model"
+    },
+    {
+      "id": "c16_birds",
+      "ch": 17,
+      "name": "高度差勾股与面积树模型",
+      "kind": "model",
+      "demo_k": 0
+    },
+    {
+      "id": "c16_horse2",
+      "ch": 17,
+      "name": "对称转直与等腰面积法",
+      "kind": "model",
+      "demo_k": 2
+    },
+    {
+      "id": "c16_typhoon",
+      "ch": 17,
+      "name": "台风运动圆域与弦长决策",
+      "kind": "model",
+      "demo_k": 3
+    },
+    {
+      "id": "c17_samp",
+      "ch": 18,
+      "name": "总体/样本容量与频数频率",
+      "kind": "concept"
+    },
+    {
+      "id": "c17_chart",
+      "ch": 18,
+      "name": "条形/扇形/折线/直方图联动",
+      "kind": "method",
+      "demo_k": 0
+    },
+    {
+      "id": "c18_freq",
+      "ch": 19,
+      "name": "大数定律:频率估计概率",
+      "kind": "theorem",
+      "demo_k": 0
+    },
+    {
+      "id": "c18_tree",
+      "ch": 19,
+      "name": "放回/不放回列表法与树状图",
+      "kind": "method"
+    },
+    {
+      "id": "c19_para",
+      "ch": 20,
+      "name": "平行四边形判定与中心对称",
+      "kind": "theorem",
+      "demo_k": 0
+    },
+    {
+      "id": "c19_rect",
+      "ch": 20,
+      "name": "矩形与直角三角形斜边中线",
+      "kind": "theorem",
+      "demo_k": 1
+    },
+    {
+      "id": "c19_rhom",
+      "ch": 20,
+      "name": "菱形垂直对角线与双面积公式",
+      "kind": "theorem",
+      "demo_k": 2
+    },
+    {
+      "id": "c19_mid",
+      "ch": 20,
+      "name": "三角形中位线与中点四边形",
+      "kind": "model"
+    },
+    {
+      "id": "c20_frac",
+      "ch": 22,
+      "name": "分式有意义/值为0与渐近线",
+      "kind": "concept",
+      "demo_k": 0
+    },
+    {
+      "id": "c20_feq",
+      "ch": 22,
+      "name": "分式方程验根与含参增根无解",
+      "kind": "method"
+    },
+    {
+      "id": "c21_inv",
+      "ch": 25,
+      "name": "反比例函数 y=k/x 对称性",
+      "kind": "concept",
+      "demo_k": 0
+    },
+    {
+      "id": "c21_area",
+      "ch": 25,
+      "name": "k 的几何意义(|k|矩形面积)",
+      "kind": "model",
+      "demo_k": 0
+    },
+    {
+      "id": "c21_mix",
+      "ch": 25,
+      "name": "一次与反比例交点及比大小",
+      "kind": "model"
+    },
+    {
+      "id": "c22_nonneg",
+      "ch": 23,
+      "name": "二次根式双重非负与 √(a²)=|a|",
+      "kind": "theorem",
+      "demo_k": 0
+    },
+    {
+      "id": "c22_rat",
+      "ch": 23,
+      "name": "最简二次根式与分母有理化",
+      "kind": "method"
+    },
+    {
+      "id": "c23_comp",
+      "ch": 24,
+      "name": "配方法几何拼图与求根公式",
+      "kind": "method",
+      "demo_k": 1
+    },
+    {
+      "id": "c23_disc",
+      "ch": 24,
+      "name": "根的判别式 Δ 与韦达定理",
+      "kind": "theorem",
+      "demo_k": 0
+    },
+    {
+      "id": "c24_chord",
+      "ch": 26,
+      "name": "垂径定理与弦心距直角构造",
+      "kind": "theorem"
+    },
+    {
+      "id": "c24_angle",
+      "ch": 26,
+      "name": "圆周角定理与圆内接四边形",
+      "kind": "theorem",
+      "demo_k": 0
+    },
+    {
+      "id": "c24_tan",
+      "ch": 26,
+      "name": "切线判定(连半径证垂直)与切线长",
+      "kind": "theorem",
+      "demo_k": 1
+    },
+    {
+      "id": "c24_pos",
+      "ch": 26,
+      "name": "直线与圆/两圆位置关系判别",
+      "kind": "concept",
+      "demo_k": 2
+    },
+    {
+      "id": "c24_arc",
+      "ch": 26,
+      "name": "扇形弧长 ½lr 与圆锥侧面积",
+      "kind": "theorem",
+      "demo_k": 3
+    },
+    {
+      "id": "c25_stat",
+      "ch": 27,
+      "name": "平均数/中位数/众数选择策略",
+      "kind": "concept"
+    },
+    {
+      "id": "c25_var",
+      "ch": 27,
+      "name": "方差波动与 ax+b 缩放平移律",
+      "kind": "theorem",
+      "demo_k": 0
+    },
+    {
+      "id": "c26_sim",
+      "ch": 30,
+      "name": "相似判定(AA/SAS/SSS)与位似",
+      "kind": "theorem",
+      "demo_k": 0
+    },
+    {
+      "id": "c26_smod",
+      "ch": 30,
+      "name": "A字/X字/射影子母/一线三等角",
+      "kind": "model"
+    },
+    {
+      "id": "c27_abc",
+      "ch": 29,
+      "name": "二次函数三种解析式与a,b,c符号",
+      "kind": "concept",
+      "demo_k": 0
+    },
+    {
+      "id": "c27_rng",
+      "ch": 29,
+      "name": "二次函数定区间最值与铅垂面积",
+      "kind": "model"
+    },
+    {
+      "id": "c27_zero",
+      "ch": 29,
+      "name": "抛物线交点与二次方程/不等式",
+      "kind": "model"
+    },
+    {
+      "id": "c28_rot",
+      "ch": 8,
+      "name": "旋转全等与原点中心对称(-x,-y)",
+      "kind": "concept",
+      "demo_k": 2
+    },
+    {
+      "id": "c28_hand",
+      "ch": 8,
+      "name": "手拉手旋转全等与费马点聚拢",
+      "kind": "model",
+      "demo_k": 2
+    },
+    {
+      "id": "c29_trig",
+      "ch": 31,
+      "name": "sin/cos/tan定义与特殊角函数值",
+      "kind": "concept",
+      "demo_k": 0
+    },
+    {
+      "id": "c29_solve",
+      "ch": 31,
+      "name": "解直角三角形(仰俯角/坡比i)",
+      "kind": "model"
+    },
+    {
+      "id": "c30_est",
+      "ch": 28,
+      "name": "样本估计总体与标志重捕法",
+      "kind": "model",
+      "demo_k": 0
+    },
+    {
+      "id": "c30_fair",
+      "ch": 28,
+      "name": "游戏公平性(期望与概率)修正",
+      "kind": "method",
+      "demo_k": 0
+    },
+    {
+      "id": "c_geo5_solid",
+      "ch": 4,
+      "name": "立体展开图与面动成体",
+      "kind": "concept",
+      "demo_k": 0
+    },
+    {
+      "id": "c_poly6",
+      "ch": 5,
+      "name": "多边形内角和(n-2)×180°与外角和",
+      "kind": "theorem",
+      "demo_k": 3
+    },
+    {
+      "id": "c_proof12",
+      "ch": 11,
+      "name": "定义/命题/反例与规范几何证明",
+      "kind": "method",
+      "demo_k": 0
+    },
+    {
+      "id": "c_trap8",
+      "ch": 20,
+      "name": "梯形性质、中位线与平移腰转化",
+      "kind": "model",
+      "demo_k": 3
+    },
+    {
+      "id": "c_box9",
+      "ch": 27,
+      "name": "四分位数(Q₁/Q₂/Q₃)与箱线图",
+      "kind": "concept",
+      "demo_k": 1
+    },
+    {
+      "id": "c_prob9",
+      "ch": 28,
+      "name": "等可能条件下的概率(列表/树状图)",
+      "kind": "method"
+    }
   ],
   "relations": [
-    {"src": "c0_pattern", "dst": "c2_poly", "rel": "APPLIES", "note": "图形规律抽象为代数通项式"},
-    {"src": "c1_axis", "dst": "c1_abs", "rel": "DEPENDS", "note": "距离解释绝对值"},
-    {"src": "c1_abs", "dst": "c1_absmax", "rel": "APPLIES", "note": "多绝对值和转化为数轴折返"},
-    {"src": "c1_abs", "dst": "c1_abseq", "rel": "APPLIES"},
-    {"src": "c4_axiom", "dst": "c1_absmax", "rel": "DEPENDS", "note": "两点之间线段最短支撑绝对值和最值"},
-    {"src": "c1_axis", "dst": "c9_set", "rel": "DEPENDS", "note": "数轴直观求不等式组公共部分"},
-    {"src": "c1_axis", "dst": "c13_real", "rel": "DEPENDS", "note": "有理数扩充为实数填满数轴"},
-    {"src": "c1_axis", "dst": "c14_coord", "rel": "DEPENDS", "note": "一维数轴正交拓展为二维平面直角坐标系"},
-    {"src": "c1_abs", "dst": "c22_nonneg", "rel": "DEPENDS", "note": "√(a²) = |a| 结合数轴去绝对值"},
-
-    {"src": "c2_like", "dst": "c3_eq", "rel": "DEPENDS", "note": "合并同类项用于方程移项化简"},
-    {"src": "c2_sub", "dst": "c8_elim", "rel": "APPLIES", "note": "整体思想加速二元一次方程组消元"},
-    {"src": "c3_eq", "dst": "c8_elim", "rel": "DEPENDS", "note": "消元把二元降为一元"},
-    {"src": "c3_eq", "dst": "c9_prop3", "rel": "CONTRASTS", "note": "等式性质对比不等式乘负变号"},
-    {"src": "c3_eq", "dst": "c15_trinity", "rel": "APPLIES", "note": "一元一次方程对应直线与 x 轴交点"},
-    {"src": "c8_inter", "dst": "c15_trinity", "rel": "APPLIES", "note": "两直线交点即二元一次方程组公共解"},
-    {"src": "c9_set", "dst": "c15_trinity", "rel": "APPLIES", "note": "直线上下位置关系解一元一次不等式"},
-
-    {"src": "c4_mid", "dst": "c11_perp", "rel": "DEPENDS", "note": "中点与垂直组合定义垂直平分线"},
-    {"src": "c4_comp", "dst": "c5_para", "rel": "DEPENDS", "note": "对顶角与互补推导同位/内错/同旁内角"},
-    {"src": "c5_para", "dst": "c5_trisum", "rel": "DEPENDS", "note": "过顶点作平行线证明内角和 180°"},
-    {"src": "c5_para", "dst": "c5_turn", "rel": "APPLIES", "note": "过拐点作平行线拆分角度"},
-    {"src": "c5_para", "dst": "c19_para", "rel": "DEPENDS", "note": "平行线性质与判定支撑平行四边形"},
-
-    {"src": "c6_pow", "dst": "c7_factor", "rel": "DEPENDS"},
-    {"src": "c6_negpow", "dst": "c20_frac", "rel": "CONTRASTS", "note": "负指数幂 a^-p = 1/a^p 连接分式形式"},
-    {"src": "c7_sqsum", "dst": "c23_comp", "rel": "DEPENDS", "note": "完全平方公式几何拼图是配方法根基"},
-    {"src": "c7_sqdiff", "dst": "c22_rat", "rel": "APPLIES", "note": "(√a+√b)(√a-√b)=a-b 用于分母有理化"},
-    {"src": "c7_factor", "dst": "c20_frac", "rel": "DEPENDS", "note": "约分与通分前提是因式分解"},
-    {"src": "c7_factor", "dst": "c23_disc", "rel": "APPLIES", "note": "因式分解法优先解一元二次方程"},
-
-    {"src": "c5_trisum", "dst": "c10_crit", "rel": "DEPENDS", "note": "AAS 由 ASA + 内角和 180° 推出"},
-    {"src": "c4_comp", "dst": "c10_k", "rel": "DEPENDS", "note": "同角的余角相等是 K 字全等核心桥"},
-    {"src": "c10_crit", "dst": "c11_iso", "rel": "DEPENDS", "note": "全等证明等边对等角与三线合一"},
-    {"src": "c10_crit", "dst": "c11_fold", "rel": "DEPENDS", "note": "折叠前后图形全等"},
-    {"src": "c11_perp", "dst": "c11_horse", "rel": "DEPENDS", "note": "中垂线对称点实现化折为直"},
-    {"src": "c4_axiom", "dst": "c11_horse", "rel": "DEPENDS", "note": "两点之间线段最短收尾最值"},
-    {"src": "c11_iso", "dst": "c12_foldeq", "rel": "APPLIES", "note": "折叠隐含等腰与垂直"},
-
-    {"src": "c11_fold", "dst": "c12_foldeq", "rel": "APPLIES", "note": "折叠标出等边后用勾股列方程"},
-    {"src": "c12_pyth", "dst": "c12_surf", "rel": "APPLIES", "note": "平面展开图用勾股求斜边最短路径"},
-    {"src": "c12_pyth", "dst": "c13_real", "rel": "APPLIES", "note": "单位直角三角形构造 √2 无理数长度"},
-    {"src": "c12_pyth", "dst": "c14_dist", "rel": "APPLIES", "note": "平面直角坐标系两点距离公式源于勾股"},
-    {"src": "c12_pyth", "dst": "c16_birds", "rel": "APPLIES"},
-    {"src": "c11_horse", "dst": "c16_horse2", "rel": "APPLIES"},
-    {"src": "c12_pyth", "dst": "c16_typhoon", "rel": "DEPENDS"},
-
-    {"src": "c14_coord", "dst": "c15_kb", "rel": "DEPENDS"},
-    {"src": "c14_dist", "dst": "c27_rng", "rel": "APPLIES", "note": "铅垂高法求二次函数斜三角形面积"},
-    {"src": "c14_locus", "dst": "c26_sim", "rel": "CONTRASTS", "note": "位似变换使动点中点轨迹保持相似"},
-    {"src": "c15_kb", "dst": "c21_mix", "rel": "APPLIES", "note": "直线与双曲线联立交点比较大小"},
-    {"src": "c15_fit", "dst": "c27_abc", "rel": "ANALOGOUS", "note": "待定系数法推广到抛物线三点求解"},
-    {"src": "c20_frac", "dst": "c21_inv", "rel": "DEPENDS", "note": "分母 x≠0 导致反比例双曲线与渐近线"},
-    {"src": "c21_area", "dst": "c21_mix", "rel": "APPLIES"},
-
-    {"src": "c13_root", "dst": "c22_nonneg", "rel": "DEPENDS"},
-    {"src": "c22_rat", "dst": "c23_comp", "rel": "DEPENDS", "note": "求根公式结果需化为最简二次根式"},
-    {"src": "c23_comp", "dst": "c27_abc", "rel": "APPLIES", "note": "配方法把二次函数一般式化为顶点式"},
-    {"src": "c23_disc", "dst": "c27_zero", "rel": "APPLIES", "note": "判别式 Δ 决定抛物线与 x 轴交点个数"},
-    {"src": "c15_trinity", "dst": "c27_zero", "rel": "ANALOGOUS", "note": "一次三合一迁移为二次函数/方程/不等式关联"},
-    {"src": "c23_disc", "dst": "c21_mix", "rel": "APPLIES", "note": "直线与双曲线相切问题用 Δ=0 判别"},
-
-    {"src": "c10_crit", "dst": "c19_para", "rel": "DEPENDS", "note": "对角线互相平分与全等互推"},
-    {"src": "c19_para", "dst": "c19_rect", "rel": "DEPENDS", "note": "加直角/对角线相等演化为矩形"},
-    {"src": "c19_para", "dst": "c19_rhom", "rel": "DEPENDS", "note": "加邻边相等/对角线垂直演化为菱形"},
-    {"src": "c19_rect", "dst": "c19_mid", "rel": "DEPENDS", "note": "对角线垂直矩形判定中点四边形形状"},
-    {"src": "c19_rhom", "dst": "c19_mid", "rel": "DEPENDS"},
-
-    {"src": "c12_pyth", "dst": "c24_chord", "rel": "DEPENDS", "note": "垂径定理核心直角公式 r² = d² + (a/2)²"},
-    {"src": "c11_iso", "dst": "c24_angle", "rel": "DEPENDS", "note": "圆半径相等构造等腰三角形推导圆周角定理"},
-    {"src": "c19_rect", "dst": "c24_angle", "rel": "CONTRASTS", "note": "90°圆周角对直径 与 矩形斜边中线互为逆用"},
-    {"src": "c24_pos", "dst": "c24_tan", "rel": "DEPENDS", "note": "d=r 对应相切关系"},
-    {"src": "c24_pos", "dst": "c16_typhoon", "rel": "APPLIES", "note": "台风圈影响范围即直线与圆相交弦长问题"},
-    {"src": "c24_arc", "dst": "c24_tan", "rel": "CONTRASTS"},
-
-    {"src": "c10_crit", "dst": "c26_sim", "rel": "CONTRASTS", "note": "全等(k=1)对比相似(k≠1)三大判定与面积比 k²"},
-    {"src": "c10_k", "dst": "c26_smod", "rel": "ANALOGOUS", "note": "一线三垂直全等升级为一线三等角相似"},
-    {"src": "c24_angle", "dst": "c26_smod", "rel": "APPLIES", "note": "圆周角同弧等角高频构造 A/X 字相似"},
-
-    {"src": "c19_para", "dst": "c28_rot", "rel": "DEPENDS", "note": "中心对称是旋转 180° 的特例"},
-    {"src": "c14_coord", "dst": "c28_rot", "rel": "APPLIES", "note": "原点中心对称坐标 (-x, -y)"},
-    {"src": "c10_crit", "dst": "c28_hand", "rel": "DEPENDS", "note": "旋转构造全等(手拉手/60°聚拢费马点)"},
-    {"src": "c12_pyth", "dst": "c28_hand", "rel": "APPLIES", "note": "旋转 60° 构造等边+直角三角形求 PA²+PB²=PC²"},
-
-    {"src": "c12_pyth", "dst": "c29_trig", "rel": "DEPENDS", "note": "sin²A + cos²A = 1 源于直角三角形勾股定理"},
-    {"src": "c26_sim", "dst": "c29_trig", "rel": "DEPENDS", "note": "角固定则对边/斜边比值不变源于直角三角形相似"},
-    {"src": "c29_trig", "dst": "c29_solve", "rel": "APPLIES"},
-
-    {"src": "c17_samp", "dst": "c25_stat", "rel": "DEPENDS"},
-    {"src": "c17_chart", "dst": "c30_est", "rel": "APPLIES"},
-    {"src": "c25_var", "dst": "c30_est", "rel": "DEPENDS"},
-    {"src": "c18_freq", "dst": "c30_est", "rel": "DEPENDS", "note": "频率估计概率应用于捉放法估算总体"},
-    {"src": "c18_tree", "dst": "c30_fair", "rel": "APPLIES", "note": "树状图/列表求概率评估游戏是否公平"}
+    {
+      "src": "c0_pattern",
+      "dst": "c2_poly",
+      "rel": "APPLIES",
+      "note": "图形规律抽象为代数通项式"
+    },
+    {
+      "src": "c1_axis",
+      "dst": "c1_abs",
+      "rel": "DEPENDS",
+      "note": "距离解释绝对值"
+    },
+    {
+      "src": "c1_abs",
+      "dst": "c1_absmax",
+      "rel": "APPLIES",
+      "note": "多绝对值和转化为数轴折返"
+    },
+    {
+      "src": "c1_abs",
+      "dst": "c1_abseq",
+      "rel": "APPLIES"
+    },
+    {
+      "src": "c4_axiom",
+      "dst": "c1_absmax",
+      "rel": "DEPENDS",
+      "note": "两点之间线段最短支撑绝对值和最值"
+    },
+    {
+      "src": "c1_axis",
+      "dst": "c9_set",
+      "rel": "DEPENDS",
+      "note": "数轴直观求不等式组公共部分"
+    },
+    {
+      "src": "c1_axis",
+      "dst": "c13_real",
+      "rel": "DEPENDS",
+      "note": "有理数扩充为实数填满数轴"
+    },
+    {
+      "src": "c1_axis",
+      "dst": "c14_coord",
+      "rel": "DEPENDS",
+      "note": "一维数轴正交拓展为二维平面直角坐标系"
+    },
+    {
+      "src": "c1_abs",
+      "dst": "c22_nonneg",
+      "rel": "DEPENDS",
+      "note": "√(a²) = |a| 结合数轴去绝对值"
+    },
+    {
+      "src": "c2_like",
+      "dst": "c3_eq",
+      "rel": "DEPENDS",
+      "note": "合并同类项用于方程移项化简"
+    },
+    {
+      "src": "c2_sub",
+      "dst": "c8_elim",
+      "rel": "APPLIES",
+      "note": "整体思想加速二元一次方程组消元"
+    },
+    {
+      "src": "c3_eq",
+      "dst": "c8_elim",
+      "rel": "DEPENDS",
+      "note": "消元把二元降为一元"
+    },
+    {
+      "src": "c3_eq",
+      "dst": "c9_prop3",
+      "rel": "CONTRASTS",
+      "note": "等式性质对比不等式乘负变号"
+    },
+    {
+      "src": "c3_eq",
+      "dst": "c15_trinity",
+      "rel": "APPLIES",
+      "note": "一元一次方程对应直线与 x 轴交点"
+    },
+    {
+      "src": "c8_inter",
+      "dst": "c15_trinity",
+      "rel": "APPLIES",
+      "note": "两直线交点即二元一次方程组公共解"
+    },
+    {
+      "src": "c9_set",
+      "dst": "c15_trinity",
+      "rel": "APPLIES",
+      "note": "直线上下位置关系解一元一次不等式"
+    },
+    {
+      "src": "c4_mid",
+      "dst": "c11_perp",
+      "rel": "DEPENDS",
+      "note": "中点与垂直组合定义垂直平分线"
+    },
+    {
+      "src": "c4_comp",
+      "dst": "c5_para",
+      "rel": "DEPENDS",
+      "note": "对顶角与互补推导同位/内错/同旁内角"
+    },
+    {
+      "src": "c5_para",
+      "dst": "c5_trisum",
+      "rel": "DEPENDS",
+      "note": "过顶点作平行线证明内角和 180°"
+    },
+    {
+      "src": "c5_para",
+      "dst": "c5_turn",
+      "rel": "APPLIES",
+      "note": "过拐点作平行线拆分角度"
+    },
+    {
+      "src": "c5_para",
+      "dst": "c19_para",
+      "rel": "DEPENDS",
+      "note": "平行线性质与判定支撑平行四边形"
+    },
+    {
+      "src": "c6_pow",
+      "dst": "c7_factor",
+      "rel": "DEPENDS"
+    },
+    {
+      "src": "c6_negpow",
+      "dst": "c20_frac",
+      "rel": "CONTRASTS",
+      "note": "负指数幂 a^-p = 1/a^p 连接分式形式"
+    },
+    {
+      "src": "c7_sqsum",
+      "dst": "c23_comp",
+      "rel": "DEPENDS",
+      "note": "完全平方公式几何拼图是配方法根基"
+    },
+    {
+      "src": "c7_sqdiff",
+      "dst": "c22_rat",
+      "rel": "APPLIES",
+      "note": "(√a+√b)(√a-√b)=a-b 用于分母有理化"
+    },
+    {
+      "src": "c7_factor",
+      "dst": "c20_frac",
+      "rel": "DEPENDS",
+      "note": "约分与通分前提是因式分解"
+    },
+    {
+      "src": "c7_factor",
+      "dst": "c23_disc",
+      "rel": "APPLIES",
+      "note": "因式分解法优先解一元二次方程"
+    },
+    {
+      "src": "c5_trisum",
+      "dst": "c10_crit",
+      "rel": "DEPENDS",
+      "note": "AAS 由 ASA + 内角和 180° 推出"
+    },
+    {
+      "src": "c4_comp",
+      "dst": "c10_k",
+      "rel": "DEPENDS",
+      "note": "同角的余角相等是 K 字全等核心桥"
+    },
+    {
+      "src": "c10_crit",
+      "dst": "c11_iso",
+      "rel": "DEPENDS",
+      "note": "全等证明等边对等角与三线合一"
+    },
+    {
+      "src": "c10_crit",
+      "dst": "c11_fold",
+      "rel": "DEPENDS",
+      "note": "折叠前后图形全等"
+    },
+    {
+      "src": "c11_perp",
+      "dst": "c11_horse",
+      "rel": "DEPENDS",
+      "note": "中垂线对称点实现化折为直"
+    },
+    {
+      "src": "c4_axiom",
+      "dst": "c11_horse",
+      "rel": "DEPENDS",
+      "note": "两点之间线段最短收尾最值"
+    },
+    {
+      "src": "c11_iso",
+      "dst": "c12_foldeq",
+      "rel": "APPLIES",
+      "note": "折叠隐含等腰与垂直"
+    },
+    {
+      "src": "c11_fold",
+      "dst": "c12_foldeq",
+      "rel": "APPLIES",
+      "note": "折叠标出等边后用勾股列方程"
+    },
+    {
+      "src": "c12_pyth",
+      "dst": "c12_surf",
+      "rel": "APPLIES",
+      "note": "平面展开图用勾股求斜边最短路径"
+    },
+    {
+      "src": "c12_pyth",
+      "dst": "c13_real",
+      "rel": "APPLIES",
+      "note": "单位直角三角形构造 √2 无理数长度"
+    },
+    {
+      "src": "c12_pyth",
+      "dst": "c14_dist",
+      "rel": "APPLIES",
+      "note": "平面直角坐标系两点距离公式源于勾股"
+    },
+    {
+      "src": "c12_pyth",
+      "dst": "c16_birds",
+      "rel": "APPLIES"
+    },
+    {
+      "src": "c11_horse",
+      "dst": "c16_horse2",
+      "rel": "APPLIES"
+    },
+    {
+      "src": "c12_pyth",
+      "dst": "c16_typhoon",
+      "rel": "DEPENDS"
+    },
+    {
+      "src": "c14_coord",
+      "dst": "c15_kb",
+      "rel": "DEPENDS"
+    },
+    {
+      "src": "c14_dist",
+      "dst": "c27_rng",
+      "rel": "APPLIES",
+      "note": "铅垂高法求二次函数斜三角形面积"
+    },
+    {
+      "src": "c14_locus",
+      "dst": "c26_sim",
+      "rel": "CONTRASTS",
+      "note": "位似变换使动点中点轨迹保持相似"
+    },
+    {
+      "src": "c15_kb",
+      "dst": "c21_mix",
+      "rel": "APPLIES",
+      "note": "直线与双曲线联立交点比较大小"
+    },
+    {
+      "src": "c15_fit",
+      "dst": "c27_abc",
+      "rel": "ANALOGOUS",
+      "note": "待定系数法推广到抛物线三点求解"
+    },
+    {
+      "src": "c20_frac",
+      "dst": "c21_inv",
+      "rel": "DEPENDS",
+      "note": "分母 x≠0 导致反比例双曲线与渐近线"
+    },
+    {
+      "src": "c21_area",
+      "dst": "c21_mix",
+      "rel": "APPLIES"
+    },
+    {
+      "src": "c13_root",
+      "dst": "c22_nonneg",
+      "rel": "DEPENDS"
+    },
+    {
+      "src": "c22_rat",
+      "dst": "c23_comp",
+      "rel": "DEPENDS",
+      "note": "求根公式结果需化为最简二次根式"
+    },
+    {
+      "src": "c23_comp",
+      "dst": "c27_abc",
+      "rel": "APPLIES",
+      "note": "配方法把二次函数一般式化为顶点式"
+    },
+    {
+      "src": "c23_disc",
+      "dst": "c27_zero",
+      "rel": "APPLIES",
+      "note": "判别式 Δ 决定抛物线与 x 轴交点个数"
+    },
+    {
+      "src": "c15_trinity",
+      "dst": "c27_zero",
+      "rel": "ANALOGOUS",
+      "note": "一次三合一迁移为二次函数/方程/不等式关联"
+    },
+    {
+      "src": "c23_disc",
+      "dst": "c21_mix",
+      "rel": "APPLIES",
+      "note": "直线与双曲线相切问题用 Δ=0 判别"
+    },
+    {
+      "src": "c10_crit",
+      "dst": "c19_para",
+      "rel": "DEPENDS",
+      "note": "对角线互相平分与全等互推"
+    },
+    {
+      "src": "c19_para",
+      "dst": "c19_rect",
+      "rel": "DEPENDS",
+      "note": "加直角/对角线相等演化为矩形"
+    },
+    {
+      "src": "c19_para",
+      "dst": "c19_rhom",
+      "rel": "DEPENDS",
+      "note": "加邻边相等/对角线垂直演化为菱形"
+    },
+    {
+      "src": "c19_rect",
+      "dst": "c19_mid",
+      "rel": "DEPENDS",
+      "note": "对角线垂直矩形判定中点四边形形状"
+    },
+    {
+      "src": "c19_rhom",
+      "dst": "c19_mid",
+      "rel": "DEPENDS"
+    },
+    {
+      "src": "c12_pyth",
+      "dst": "c24_chord",
+      "rel": "DEPENDS",
+      "note": "垂径定理核心直角公式 r² = d² + (a/2)²"
+    },
+    {
+      "src": "c11_iso",
+      "dst": "c24_angle",
+      "rel": "DEPENDS",
+      "note": "圆半径相等构造等腰三角形推导圆周角定理"
+    },
+    {
+      "src": "c19_rect",
+      "dst": "c24_angle",
+      "rel": "CONTRASTS",
+      "note": "90°圆周角对直径 与 矩形斜边中线互为逆用"
+    },
+    {
+      "src": "c24_pos",
+      "dst": "c24_tan",
+      "rel": "DEPENDS",
+      "note": "d=r 对应相切关系"
+    },
+    {
+      "src": "c24_pos",
+      "dst": "c16_typhoon",
+      "rel": "APPLIES",
+      "note": "台风圈影响范围即直线与圆相交弦长问题"
+    },
+    {
+      "src": "c24_arc",
+      "dst": "c24_tan",
+      "rel": "CONTRASTS"
+    },
+    {
+      "src": "c10_crit",
+      "dst": "c26_sim",
+      "rel": "CONTRASTS",
+      "note": "全等(k=1)对比相似(k≠1)三大判定与面积比 k²"
+    },
+    {
+      "src": "c10_k",
+      "dst": "c26_smod",
+      "rel": "ANALOGOUS",
+      "note": "一线三垂直全等升级为一线三等角相似"
+    },
+    {
+      "src": "c24_angle",
+      "dst": "c26_smod",
+      "rel": "APPLIES",
+      "note": "圆周角同弧等角高频构造 A/X 字相似"
+    },
+    {
+      "src": "c19_para",
+      "dst": "c28_rot",
+      "rel": "DEPENDS",
+      "note": "中心对称是旋转 180° 的特例"
+    },
+    {
+      "src": "c14_coord",
+      "dst": "c28_rot",
+      "rel": "APPLIES",
+      "note": "原点中心对称坐标 (-x, -y)"
+    },
+    {
+      "src": "c10_crit",
+      "dst": "c28_hand",
+      "rel": "DEPENDS",
+      "note": "旋转构造全等(手拉手/60°聚拢费马点)"
+    },
+    {
+      "src": "c12_pyth",
+      "dst": "c28_hand",
+      "rel": "APPLIES",
+      "note": "旋转 60° 构造等边+直角三角形求 PA²+PB²=PC²"
+    },
+    {
+      "src": "c12_pyth",
+      "dst": "c29_trig",
+      "rel": "DEPENDS",
+      "note": "sin²A + cos²A = 1 源于直角三角形勾股定理"
+    },
+    {
+      "src": "c26_sim",
+      "dst": "c29_trig",
+      "rel": "DEPENDS",
+      "note": "角固定则对边/斜边比值不变源于直角三角形相似"
+    },
+    {
+      "src": "c29_trig",
+      "dst": "c29_solve",
+      "rel": "APPLIES"
+    },
+    {
+      "src": "c17_samp",
+      "dst": "c25_stat",
+      "rel": "DEPENDS"
+    },
+    {
+      "src": "c17_chart",
+      "dst": "c30_est",
+      "rel": "APPLIES"
+    },
+    {
+      "src": "c25_var",
+      "dst": "c30_est",
+      "rel": "DEPENDS"
+    },
+    {
+      "src": "c18_freq",
+      "dst": "c30_est",
+      "rel": "DEPENDS",
+      "note": "频率估计概率应用于捉放法估算总体"
+    },
+    {
+      "src": "c18_tree",
+      "dst": "c30_fair",
+      "rel": "APPLIES",
+      "note": "树状图/列表求概率评估游戏是否公平"
+    },
+    {
+      "src": "c_geo5_solid",
+      "dst": "c12_surf",
+      "rel": "APPLIES",
+      "note": "正方体/圆柱展开图直接用于勾股最短路径"
+    },
+    {
+      "src": "c5_trisum",
+      "dst": "c_poly6",
+      "rel": "DEPENDS",
+      "note": "多边形拆分为 (n-2) 个三角形推导出内角和"
+    },
+    {
+      "src": "c5_para",
+      "dst": "c_proof12",
+      "rel": "APPLIES",
+      "note": "平行线性质是演绎证明三角形内角和的起点"
+    },
+    {
+      "src": "c_proof12",
+      "dst": "c10_crit",
+      "rel": "DEPENDS",
+      "note": "规范证明逻辑直接支撑全等三角形演绎推理"
+    },
+    {
+      "src": "c19_para",
+      "dst": "c_trap8",
+      "rel": "APPLIES",
+      "note": "梯形平移一腰转化为平行四边形与三角形"
+    },
+    {
+      "src": "c19_mid",
+      "dst": "c_trap8",
+      "rel": "ANALOGOUS",
+      "note": "梯形中位线定理推广自三角形中位线"
+    },
+    {
+      "src": "c25_stat",
+      "dst": "c_box9",
+      "rel": "DEPENDS",
+      "note": "四分位数与箱线图扩展中位数刻画分布区间"
+    },
+    {
+      "src": "c_box9",
+      "dst": "c25_var",
+      "rel": "CONTRASTS",
+      "note": "四分位距 IQR 抗极端值，方差对离群值敏感"
+    },
+    {
+      "src": "c18_freq",
+      "dst": "c_prob9",
+      "rel": "DEPENDS",
+      "note": "从频率估计概率深化到等可能古典概型计算"
+    },
+    {
+      "src": "c_prob9",
+      "dst": "c30_fair",
+      "rel": "APPLIES",
+      "note": "用等可能概率严格检验抽签与游戏公平性"
+    }
   ]
 }

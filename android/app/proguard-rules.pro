@@ -1,0 +1,2 @@
+-keep class com.sourceastra.mathgraph.** { *; }
+-dontwarn com.chaquo.python.**

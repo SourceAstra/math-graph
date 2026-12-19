@@ -1,7 +1,5 @@
-/* ═════════ 大模型接入与拍照生题模块 (参考 mica 架构,纯浏览器零依赖) ═════════ */
+/* ═════════ 大模型配置辅助与业务 Prompt 模块（实际请求统一走 desktop/server.py） ═════════ */
 (function () {
-const POOL_KEY = 'mv2-model-pool';
-
 const PROVIDER_PRESETS = [
   { id: 'bigmodel_openai', name: '智谱 GLM (推荐 · 支持识图)', provider: 'bigmodel_oai', protocol: 'openai', base_url: 'https://open.bigmodel.cn/api/paas/v4', default_model_id: 'glm-4v-flash', fallback_models: ['glm-4v-flash', 'glm-4v-plus', 'glm-4.6v', 'glm-4.5v'] },
   { id: 'qwen', name: '通义千问 DashScope (推荐 · Qwen-VL 识图)', provider: 'qwen', protocol: 'openai', base_url: 'https://dashscope.aliyuncs.com/compatible-mode/v1', default_model_id: 'qwen-vl-max', fallback_models: ['qwen-vl-max', 'qwen-vl-plus', 'qwen2.5-vl-72b-instruct'] },
@@ -41,37 +39,15 @@ function maskKey(k, protocol) {
   return s.length <= 8 ? '••••' : s.slice(0, 4) + '…' + s.slice(-4);
 }
 
-function loadPool() {
-  try {
-    const raw = JSON.parse(localStorage.getItem(POOL_KEY) || 'null');
-    if (raw && Array.isArray(raw.models)) return { active_uid: raw.active_uid || '', models: raw.models };
-  } catch (e) {}
-  return { active_uid: '', models: [] };
-}
-
-function savePool(pool) {
-  const models = Array.isArray(pool.models) ? pool.models : [];
-  const active = getActiveModel({ active_uid: pool.active_uid, models });
-  const next = { active_uid: active ? active.uid : '', models };
-  try { localStorage.setItem(POOL_KEY, JSON.stringify(next)); } catch (e) {}
-  return next;
-}
-
 function getActiveModel(pool) {
-  const p = pool || (window.Store ? Store.getPoolSync() : loadPool());
+  const p = pool || (window.Store ? Store.getPoolSync() : { active_uid: '', models: [] });
   const enabled = (p.models || []).filter(m => m.enabled !== false && m.vision_ok === true);
   return enabled.find(m => m.uid === p.active_uid) || enabled[0] || null;
 }
 
 function getConfiguredModel(pool) {
-  const p = pool || (window.Store ? Store.getPoolSync() : loadPool());
+  const p = pool || (window.Store ? Store.getPoolSync() : { active_uid: '', models: [] });
   return (p.models || []).find(m => m.uid === p.active_uid) || (p.models || [])[0] || null;
-}
-
-function isLikelyVisionModel(id) {
-  const s = String(id || '').toLowerCase();
-  if (!s || /embed|rerank|whisper|tts|speech|audio|cogview|moderation|dall-e|coder|deepseek-chat|deepseek-reasoner/.test(s)) return false;
-  return /(^|[-_/])(vl|4v|vision|omni|llava|minicpm-v)|glm-4(\.\d+)?v|qwen.*vl|gemini|gpt-4o|gpt-4\.1|gpt-5|claude-3|claude-(sonnet|opus|haiku)-4|doubao.*(vision|seed-1\.[68])|sensenova/.test(s);
 }
 
 function findPresetByUrl(baseUrl, explicitId) {
@@ -86,7 +62,7 @@ function findPresetByUrl(baseUrl, explicitId) {
 
 function setSingleModel(pool, conn, modelId, extra) {
   const url = normalizeBaseUrl(conn.base_url), proto = detectProtocol(url, conn.protocol), mid = String(modelId || '').trim();
-  if (!mid) return savePool({ active_uid: '', models: [] });
+  if (!mid) return { active_uid: '', models: [] };
   const prev = getActiveModel(pool) || (pool && pool.models && pool.models[0]) || null;
   const keepPrice = prev && prev.model_id === mid && normalizeBaseUrl(prev.base_url) === url;
   const entry = Object.assign({
@@ -104,279 +80,7 @@ function setSingleModel(pool, conn, modelId, extra) {
     price_in: keepPrice ? prev.price_in : null,
     price_out: keepPrice ? prev.price_out : null,
   }, extra || {});
-  return savePool({ active_uid: entry.uid, models: [entry] });
-}
-
-function pickRecommendedModel(models, preferId) {
-  const list = (models || []).filter(Boolean);
-  if (!list.length) return '';
-  if (preferId && list.includes(preferId) && isLikelyVisionModel(preferId)) return preferId;
-  const visionList = list.filter(isLikelyVisionModel);
-  const badRe = /embed|rerank|whisper|tts|speech|audio|cogview|moderation|dall-e/i;
-  const chatList = list.filter(id => !badRe.test(id));
-  const pool = visionList.length ? visionList : (chatList.length ? chatList : list);
-  const prefs = ['glm-4v-flash', 'glm-4.5v', 'glm-4.6v', 'glm-4v-plus', 'qwen-vl-max', 'qwen-vl-plus', 'qwen2.5-vl', 'gemini-2.5-flash', 'gpt-4o-mini', 'gpt-4o', 'claude-sonnet-4', 'vl', 'vision'];
-  for (const pat of prefs) {
-    const hit = pool.find(id => id.toLowerCase().includes(pat));
-    if (hit) return hit;
-  }
-  return (preferId && list.includes(preferId)) ? preferId : pool[0];
-}
-
-function importModels(pool, conn, ids) {
-  const mid = (ids || []).map(x => String(x || '').trim()).find(Boolean) || '';
-  const next = mid ? setSingleModel(pool, conn, mid) : pool;
-  return { pool: next, firstUid: next.active_uid || '' };
-}
-
-function parseUrl(raw) {
-  try { const u = new URL(normalizeBaseUrl(raw)); return (u.protocol === 'http:' || u.protocol === 'https:') ? u : null; }
-  catch (e) { return null; }
-}
-
-function extractErr(data, status) {
-  if (data && typeof data === 'object') {
-    if (typeof data.error === 'string') return data.error;
-    if (data.error && typeof data.error.message === 'string') return data.error.message;
-    if (typeof data.message === 'string') return data.message;
-    if (typeof data.msg === 'string') return data.msg;
-  }
-  return status ? 'HTTP ' + status : '请求失败';
-}
-
-function fetchErrorMsg(err, url) {
-  if (err && err.name === 'AbortError') return '已取消请求';
-  const msg = String(err && err.message || err || '');
-  if (/failed to fetch|networkerror|load failed/i.test(msg)) {
-    return '无法直连 ' + url + '（可能是网络不通或浏览器跨域 CORS 限制；可改用支持浏览器直连的网关如 OpenRouter/Gemini/本地 Ollama）';
-  }
-  return msg || '请求失败';
-}
-
-async function fetchJson(url, opts, timeoutSec, extSignal) {
-  const ctrl = new AbortController(), ms = Math.max(5, timeoutSec || 30) * 1000;
-  const timer = setTimeout(() => ctrl.abort(), ms);
-  const onAbort = () => ctrl.abort();
-  if (extSignal) { if (extSignal.aborted) ctrl.abort(); else extSignal.addEventListener('abort', onAbort, { once: true }); }
-  const t0 = performance.now();
-  try {
-    const resp = await fetch(url, Object.assign({}, opts, { signal: ctrl.signal }));
-    const text = await resp.text();
-    let data = null; try { data = JSON.parse(text); } catch (e) {}
-    const elapsed = Math.round(performance.now() - t0);
-    const L = window.AppLog;
-    if (L) L.push(resp.ok ? 'info' : 'err', 'HTTP',
-      resp.status + ' ' + elapsed + 'ms ' + Math.round(text.length / 102.4) / 10 + 'KB ' + url,
-      resp.ok ? '' : text.slice(0, 800));
-    return { ok: resp.ok, status: resp.status, data, text, elapsed };
-  } catch (err) {
-    const L = window.AppLog;
-    if (L && !(err && err.name === 'AbortError')) L.push('err', '网络', fetchErrorMsg(err, url), String((err && err.stack) || err));
-    throw err;
-  } finally {
-    clearTimeout(timer);
-    if (extSignal) extSignal.removeEventListener('abort', onAbort);
-  }
-}
-
-async function discoverModels({ base_url, protocol, api_key, keyword, discover_url, discover_protocol, fallback_models, signal }) {
-  const url = normalizeBaseUrl(base_url), parsed = parseUrl(url);
-  if (!parsed) return { ok: false, models: [], error: '请填写合法的 HTTP(S) 服务地址 (Base URL)' };
-  const proto = detectProtocol(url, protocol);
-  if (proto !== 'ollama' && !String(api_key || '').trim()) return { ok: false, models: [], protocol: proto, error: '请先输入 API Key' };
-
-  const preset = findPresetByUrl(url);
-  const dUrl = normalizeBaseUrl(discover_url || (preset && preset.discover_url) || '');
-  const dProto = discover_protocol || (preset && preset.discover_protocol) || '';
-  const fb = Array.isArray(fallback_models) && fallback_models.length ? fallback_models : ((preset && preset.fallback_models) || []);
-  const targets = [];
-  if (dUrl) targets.push({ url: dUrl, proto: detectProtocol(dUrl, dProto) });
-  targets.push({ url, proto });
-
-  const kw = String(keyword || '').trim().toLowerCase();
-  let lastErr = '', authErr = '';
-  for (const t of targets) {
-    const tp = parseUrl(t.url); if (!tp) continue;
-    const hasPath = Boolean(tp.pathname.replace(/\//g, ''));
-    const paths = t.proto === 'ollama' ? ['/api/tags', '/v1/models', '/models']
-      : (t.url.endsWith('/v1') || t.url.endsWith('/v4')) ? ['/models'] : !hasPath ? ['/v1/models', '/models'] : ['/models', '/v1/models'];
-    const headers = {};
-    if (api_key) {
-      if (t.proto === 'anthropic') { headers['x-api-key'] = api_key; headers['anthropic-version'] = '2023-06-01'; headers['anthropic-dangerous-direct-browser-access'] = 'true'; }
-      else headers['Authorization'] = 'Bearer ' + api_key;
-    }
-    for (const suffix of paths) {
-      try {
-        const r = await fetchJson(t.url + suffix, { method: 'GET', headers }, 12, signal);
-        if (!r.ok) {
-          lastErr = 'HTTP ' + r.status + '：' + extractErr(r.data, r.status);
-          if (r.status === 401 || r.status === 403) { authErr = 'API Key 鉴权失败（' + lastErr + '）'; break; }
-          continue;
-        }
-        const d = r.data || {}, rawList = Array.isArray(d.data) ? d.data : Array.isArray(d.models) ? d.models : null;
-        if (!rawList) continue;
-        const allIds = [], ids = [];
-        rawList.forEach(item => {
-          const id = typeof item === 'string' ? item : (item && (item.id || item.name || item.model));
-          if (id && allIds.indexOf(id) < 0) {
-            allIds.push(id);
-            if (!kw || id.toLowerCase().includes(kw)) ids.push(id);
-          }
-        });
-        if (ids.length) {
-          const L = window.AppLog; if (L) L.push('ok', '模型探测', t.url + suffix + ' → ' + ids.length + ' 个模型');
-          return { ok: true, models: ids, protocol: proto, source: 'remote' };
-        }
-        if (allIds.length && kw) return { ok: false, models: [], protocol: proto, error: '远端返回了 ' + allIds.length + ' 个模型，但没有匹配「' + kw + '」的项' };
-      } catch (err) {
-        if (err && err.name === 'AbortError') return { ok: false, models: [], error: '已取消探测' };
-        lastErr = fetchErrorMsg(err, t.url);
-      }
-    }
-    if (authErr) break;
-  }
-  if (authErr) return { ok: false, models: [], protocol: proto, error: authErr };
-  if (fb.length) {
-    const filtered = fb.filter(id => !kw || id.toLowerCase().includes(kw));
-    const list = filtered.length ? filtered : fb;
-    return { ok: true, models: list, protocol: proto, source: 'preset_fallback', note: '该接口未提供在线列表，已加载官方常用模型（如 Key 有效即可直接使用）' };
-  }
-  return { ok: false, models: [], protocol: proto, error: lastErr || '端点未返回模型列表，请检查服务地址或 API Key' };
-}
-
-function buildParts(content, proto) {
-  if (typeof content === 'string') return content;
-  if (!Array.isArray(content)) return String(content || '');
-  const hasImg = content.some(p => p.type === 'image_data' && p.dataUrl);
-  if (!hasImg && proto !== 'anthropic') return content.map(p => p.text || '').join('\n');
-  return content.map(p => {
-    if (p.type !== 'image_data') return { type: 'text', text: p.text || '' };
-    if (proto === 'anthropic') {
-      const m = String(p.dataUrl).match(/^data:([^;]+);base64,(.*)$/);
-      return { type: 'image', source: { type: 'base64', media_type: m ? m[1] : 'image/jpeg', data: m ? m[2] : '' } };
-    }
-    return { type: 'image_url', image_url: { url: p.dataUrl } };
-  });
-}
-
-async function chat({ model, system, messages, max_tokens, timeout_seconds, usage_app, signal }) {
-  const url = normalizeBaseUrl(model.base_url), parsed = parseUrl(url);
-  if (!parsed) throw new Error('服务地址无效');
-  if (!model.model_id) throw new Error('未填写模型 ID');
-  const proto = detectProtocol(url, model.protocol);
-  if (proto !== 'ollama' && !model.api_key) throw new Error('未配置 API Key');
-  if (usage_app !== 'connection_test' && window.Store && Store.checkLocalBudget) {
-    const chk = Store.checkLocalBudget();
-    if (!chk.allowed) throw new Error(chk.reason || '已触发每日预算上限');
-  }
-
-  const headers = { 'Content-Type': 'application/json' };
-  const maxTok = max_tokens || model.max_output_tokens || 4096;
-  const payload = { model: model.model_id };
-  let endpoint;
-
-  if (proto === 'anthropic') {
-    endpoint = url.endsWith('/messages') ? url : (url.endsWith('/v1') ? url + '/messages' : url + '/v1/messages');
-    headers['x-api-key'] = model.api_key; headers['anthropic-version'] = '2023-06-01'; headers['anthropic-dangerous-direct-browser-access'] = 'true';
-    payload.max_tokens = maxTok;
-    if (system) payload.system = system;
-    payload.messages = messages.map(m => ({ role: m.role, content: buildParts(m.content, 'anthropic') }));
-  } else {
-    const hasPath = Boolean(parsed.pathname.replace(/\//g, ''));
-    endpoint = url.endsWith('/chat/completions') ? url
-      : ((proto === 'ollama' && !url.endsWith('/v1') && !url.includes('/v1/')) || !hasPath)
-        ? url + '/v1/chat/completions' : url + '/chat/completions';
-    if (model.api_key) headers['Authorization'] = 'Bearer ' + model.api_key;
-    payload[parsed.hostname === 'api.openai.com' ? 'max_completion_tokens' : 'max_tokens'] = maxTok;
-    payload.messages = (system ? [{ role: 'system', content: system }] : [])
-      .concat(messages.map(m => ({ role: m.role, content: buildParts(m.content, proto) })));
-  }
-
-  const L = window.AppLog, timeout = timeout_seconds || model.timeout_seconds || 90;
-  if (L) L.push('info', 'LLM请求', (model.label || model.model_id) + ' → ' + endpoint + '（超时 ' + timeout + 's，Key ' + maskKey(model.api_key, proto) + '）');
-
-  let res;
-  try { res = await fetchJson(endpoint, { method: 'POST', headers, body: JSON.stringify(payload) }, timeout, signal); }
-  catch (err) { throw new Error(fetchErrorMsg(err, endpoint)); }
-
-  if (!res.ok) {
-    const brief = extractErr(res.data, res.status);
-    const hint = res.status === 401 || res.status === 403 ? '（鉴权失败：API Key 无效或无权限）'
-      : res.status === 404 ? '（路径不存在：检查 Base URL 是否多写或少写了 /v1）'
-      : res.status === 429 ? '（触发速率限制或额度不足）'
-      : res.status >= 500 ? '（服务端错误，稍后重试）' : '';
-    const bodyHint = !res.data && res.text ? '\n响应体摘录：' + res.text.slice(0, 300) : '';
-    throw new Error('HTTP ' + res.status + '：' + brief + hint + bodyHint);
-  }
-  const d = res.data || {}, u = d.usage || {};
-  const inTok = u.input_tokens || u.prompt_tokens || 0, outTok = u.output_tokens || u.completion_tokens || 0;
-  let text = '';
-  if (proto === 'anthropic') {
-    text = Array.isArray(d.content) ? d.content.filter(b => b && b.type === 'text').map(b => b.text).join('').trim() : '';
-    if (!text) throw new Error('模型未返回文本内容');
-  } else {
-    const msg = d.choices && d.choices[0] && d.choices[0].message;
-    text = msg && typeof msg.content === 'string' ? msg.content.trim() : '';
-    if (!text) {
-      if (msg && msg.reasoning_content) throw new Error('模型仅返回了思考过程(content 为空)，请增大输出上限或换用非推理模型');
-      throw new Error('模型未返回文本内容');
-    }
-  }
-  if (window.Store && Store.recordLocalUsage) Store.recordLocalUsage({ model, app: usage_app || 'tutor', input_tokens: inTok, output_tokens: outTok });
-  if (L) L.push('ok', 'LLM响应', (model.label || model.model_id) + ' ' + (res.elapsed || '?') + 'ms，tokens ' + inTok + '入/' + outTok + '出');
-  return text;
-}
-
-const VISION_PROBE_CODE = '753';
-
-function makeVisionProbeDataUrl(code = VISION_PROBE_CODE) {
-  const segMap = { '0': 'abcdef', '1': 'bc', '2': 'abged', '3': 'abgcd', '4': 'fgbc', '5': 'afgcd', '6': 'afgecd', '7': 'abc', '8': 'abcdefg', '9': 'abfgcd' };
-  const cv = document.createElement('canvas'); cv.width = 280; cv.height = 110;
-  const ctx = cv.getContext('2d');
-  ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, cv.width, cv.height);
-  ctx.strokeStyle = '#d2d2d2'; ctx.lineWidth = 2; ctx.strokeRect(4, 4, cv.width - 9, cv.height - 9);
-  ctx.strokeStyle = '#0f0f0f'; ctx.lineWidth = 8; ctx.lineCap = 'round';
-  const ox = 42, oy = 20, dw = 44, dh = 70, gap = 32, mid = oy + dh / 2;
-  [...code].forEach((ch, idx) => {
-    const x0 = ox + idx * (dw + gap), x1 = x0 + dw, y0 = oy, y1 = oy + dh;
-    const segs = { a: [x0, y0, x1, y0], b: [x1, y0, x1, mid], c: [x1, mid, x1, y1], d: [x0, y1, x1, y1], e: [x0, mid, x0, y1], f: [x0, y0, x0, mid], g: [x0, mid, x1, mid] };
-    [...(segMap[ch] || '')].forEach(s => { const [ax, ay, bx, by] = segs[s]; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke(); });
-  });
-  return cv.toDataURL('image/jpeg', 0.92);
-}
-
-async function testModel(entry, signal) {
-  const t0 = performance.now(), proto = detectProtocol(entry.base_url, entry.protocol);
-  try {
-    const probeUrl = makeVisionProbeDataUrl(VISION_PROBE_CODE);
-    const reply = await chat({
-      model: entry,
-      system: '你是视觉识图检测助手，请如实读取用户上传图片中的数字。',
-      messages: [{ role: 'user', content: [
-        { type: 'image_data', dataUrl: probeUrl },
-        { type: 'text', text: '请识别图中白色背景上黑色粗体画出的三位数字是什么？如果支持看图，请直接在回答里包含这三个数字；如果无法读取图片，请仅回复 NO_IMAGE。' },
-      ] }],
-      max_tokens: 128,
-      timeout_seconds: 30,
-      usage_app: 'connection_test',
-      signal,
-    });
-    const latency = Math.round(performance.now() - t0), digits = reply.replace(/\D+/g, '');
-    const L = window.AppLog;
-    if (!digits.includes(VISION_PROBE_CODE)) {
-      const msg = '该模型不支持识图或未真实读取图片（期待识别出 ' + VISION_PROBE_CODE + '，实际回复：' + reply.slice(0, 60) + '）。拍照与试卷拆解仅可使用支持视觉识图的模型。';
-      if (L) L.push('err', '识图检测', (entry.label || entry.model_id) + ' 未通过：' + msg);
-      return { ok: false, vision_ok: false, latency_ms: latency, error: msg, protocol: proto };
-    }
-    if (L) L.push('ok', '识图检测', (entry.label || entry.model_id) + ' 通过 ' + latency + 'ms：识别出 ' + VISION_PROBE_CODE);
-    return { ok: true, vision_ok: true, latency_ms: latency, reply_preview: '识图验证通过（识别出 ' + VISION_PROBE_CODE + '）· 模型回复：' + reply.slice(0, 80), protocol: proto };
-  } catch (err) {
-    const rawMsg = String(err && err.message || err);
-    const msg = /image|vision|multimodal|unsupported|content/i.test(rawMsg)
-      ? '该模型不支持图片输入（' + rawMsg + '）。请选择支持识图的模型（如 glm-4v-flash / qwen-vl-max / gemini-2.5-flash / gpt-4o）' : rawMsg;
-    const L = window.AppLog; if (L) L.push('err', '识图检测', (entry.label || entry.model_id) + ' 失败：' + msg);
-    return { ok: false, vision_ok: false, latency_ms: Math.round(performance.now() - t0), error: msg, protocol: proto };
-  }
+  return { active_uid: entry.uid, models: [entry] };
 }
 
 function extractJson(text) {
@@ -392,8 +96,6 @@ function extractJson(text) {
   return objA >= 0 && b > objA ? s.slice(objA, b + 1) : s;
 }
 
-const sendChat = args => (window.Store ? Store.chat(args) : chat(args));
-
 async function generateScene({ model, promptText, imageDataUrl, imageRef, systemPrompt, curriculumIndex, onStage, signal }) {
   if (!model) throw new Error('尚未配置可用模型，请先在「⚙ 设置」接入并启用一个模型');
   if (!promptText && !imageDataUrl && !imageRef) throw new Error('请上传题目图片或输入题目文字');
@@ -407,7 +109,7 @@ async function generateScene({ model, promptText, imageDataUrl, imageRef, system
   let lastErr = '';
   for (let attempt = 1; attempt <= 3; attempt++) {
     onStage && onStage(attempt === 1 ? '正在调用 ' + (model.label || model.model_id) + ' 生成场景…' : '校验未通过，正在自动修复（第 ' + (attempt - 1) + ' 次）…');
-    const raw = await sendChat({ model, system: systemPrompt, messages: msgs, usage_app: 'scene_gen', signal });
+    const raw = await Store.chat({ model, system: systemPrompt, messages: msgs, usage_app: 'scene_gen', signal });
     const jsonStr = extractJson(raw);
     let scene;
     try { scene = JSON.parse(jsonStr); }
@@ -445,7 +147,7 @@ async function extractPaperQuestions({ model, paperId, pageNo, pageText, curricu
     (pageText ? '\n\n参考提取文本（排版可能有错位，请以图片为准）：\n' + pageText.slice(0, 3000) : '') +
     '\n\n章节目录：\n' + curriculumIndex +
     (conceptIndex ? '\n\n知识点目录（id | ch | name）：\n' + conceptIndex : '');
-  const raw = await sendChat({
+  const raw = await Store.chat({
     model, system: sys, usage_app: 'paper_extract', signal,
     messages: [{ role: 'user', content: [{ type: 'image_ref', paper_id: paperId, page_no: pageNo }, { type: 'text', text: userText }] }],
   });
@@ -519,7 +221,7 @@ async function diagnoseBatchQuestions({ model, questions, conceptIndex, pitfalls
       (pitfallsText ? '\n\n【相关小节高频易错点参考】\n' + pitfallsText.slice(0, 2500) : ''),
   });
 
-  const raw = await sendChat({ model, system: sys, usage_app: 'diagnose', max_tokens: 4096, signal, messages: [{ role: 'user', content: userParts }] });
+  const raw = await Store.chat({ model, system: sys, usage_app: 'diagnose', max_tokens: 16384, signal, messages: [{ role: 'user', content: userParts }] });
   const parsed = JSON.parse(extractJson(raw));
   const validCids = new Set(((window.KG_BASE && window.KG_BASE.concepts) || []).map(c => c.id));
   const cleanCid = v => { const s = String(v || '').trim(); return validCids.has(s) ? s : ''; };
@@ -539,6 +241,147 @@ async function diagnoseBatchQuestions({ model, questions, conceptIndex, pitfalls
       root_prereq_id: cleanCid(it.root_prereq_id),
       remedy: String(it.remedy || ''),
     })).filter(it => it.id),
+  };
+}
+
+
+async function recognizeSingleQuestion({ model, promptText, imageDataUrl, curriculumIndex, conceptIndex, signal }) {
+  if (!model) throw new Error('尚未配置可用模型，请先在「⚙ 设置」接入并启用一个识图模型');
+  if (!promptText && !imageDataUrl) throw new Error('请拍照/上传题目图片，或输入题目文字');
+  const sys = '你是苏科版初中数学阅卷与知识点归类助手。请识别用户上传的单道数学题（含手写/红笔作答痕迹），严格输出 JSON 对象：\n' +
+    '{\n' +
+    '  "title": "14字以内简短题名",\n' +
+    '  "stem": "完整题干文字（保留关键数字与条件）",\n' +
+    '  "student_attempt": "若图中有学生作答/错步，简明转写；否则空串",\n' +
+    '  "primary_ch": 最核心归属章节整数序号,\n' +
+    '  "related_chs": [交叉关联章节整数序号],\n' +
+    '  "concept_ids": ["匹配知识点ID，必须出自白名单"],\n' +
+    '  "tags": ["2~4个考点标签"],\n' +
+    '  "error_hint": "一句话指出本题核心坑点或卡壳突破口",\n' +
+    '  "answer": "简明规范解答要点",\n' +
+    '  "need_demo": true或false\n' +
+    '}\n只输出 JSON，不要解释。';
+  const parts = [];
+  if (imageDataUrl) parts.push({ type: 'image_data', dataUrl: imageDataUrl });
+  parts.push({
+    type: 'text',
+    text: (promptText ? '补充题目文字：\n' + promptText + '\n\n' : '请识别图片中的数学题。\n\n') +
+      '章节目录：\n' + curriculumIndex +
+      (conceptIndex ? '\n\n知识点白名单（id | ch | name）：\n' + conceptIndex : ''),
+  });
+  const raw = await Store.chat({ model, system: sys, usage_app: 'paper_extract', max_tokens: 8192, signal, messages: [{ role: 'user', content: parts }] });
+  const x = JSON.parse(extractJson(raw));
+  const validCids = new Set(((window.KG_BASE && window.KG_BASE.concepts) || []).map(c => c.id));
+  return {
+    title: String(x.title || '拍照错题'),
+    stem: String(x.stem || promptText || ''),
+    student_attempt: String(x.student_attempt || ''),
+    primary_ch: Number.isInteger(x.primary_ch) ? x.primary_ch : null,
+    related_chs: Array.isArray(x.related_chs) ? x.related_chs.filter(Number.isInteger) : [],
+    concept_ids: Array.isArray(x.concept_ids) ? x.concept_ids.map(String).filter(id => !validCids.size || validCids.has(id)) : [],
+    tags: Array.isArray(x.tags) ? x.tags.map(String) : [],
+    error_hint: String(x.error_hint || ''),
+    answer: String(x.answer || ''),
+    need_demo: x.need_demo === true,
+  };
+}
+
+async function analyzeCrossPapers({ model, papersDigest, weakSummary, grade, regionContext, curriculumIndex, conceptIndex, signal }) {
+  if (!model) throw new Error('尚未配置可用模型，请先在「⚙ 设置」启用一个模型');
+  const sys = '你是苏科版初中数学资深命题研究专家。请联合分析用户提供的多份跨月/多校真题试卷（如9月、10月、12月月考、期中、期末卷），结合学生当前薄弱错题，研判后续期中/期末高频必考点与压轴套路。\n' +
+    '严格输出 JSON 对象：\n' +
+    '{\n' +
+    '  "overview": "120字以内跨月命题演进趋势与核心特征",\n' +
+    '  "must_test_modules": [{"title": "高频必考板块名", "ch": 章节整数序号, "concept_ids": ["白名单ID"], "freq_note": "如 9月/10月/12月连续出现", "reason": "为何期中期末必考及常见设问方式"}],\n' +
+    '  "finale_patterns": [{"name": "压轴/综合题型名", "chapters": [涉及章节整数], "description": "典型综合考法", "tip": "核心破题抓手"}],\n' +
+    '  "blind_spots": [{"ch": 章节整数序号, "title": "易被补考的章节/考点", "reason": "为何前期月考未充分覆盖而期末易考"}],\n' +
+    '  "priority_plan": ["第1优先级复习建议", "第2优先级复习建议", "第3优先级复习建议"]\n' +
+    '}\n只输出 JSON，不要代码围栏或额外解释。';
+  const userText = '【分析年级】' + (grade || '全部年级') +
+    '\n\n【选中的多份真题试卷摘录】\n' + papersDigest +
+    (weakSummary ? '\n\n【学生当前未攻克错题与薄弱点】\n' + weakSummary : '') +
+    '\n\n【苏科版章节目录】\n' + curriculumIndex +
+    '\n\n【知识点白名单（id | ch | name）】\n' + conceptIndex;
+  const raw = await Store.chat({ model, system: sys, usage_app: 'exam_trends', max_tokens: 16384, signal, messages: [{ role: 'user', content: userText }] });
+  const p = JSON.parse(extractJson(raw));
+  const validCids = new Set(((window.KG_BASE && window.KG_BASE.concepts) || []).map(c => c.id));
+  const cleanCids = arr => (Array.isArray(arr) ? arr.map(String).filter(id => !validCids.size || validCids.has(id)) : []);
+  return {
+    ts: new Date().toISOString(),
+    model_name: model.label || model.model_id,
+    grade: grade || '全部',
+    overview: String(p.overview || ''),
+    must_test_modules: (Array.isArray(p.must_test_modules) ? p.must_test_modules : []).map(x => ({
+      title: String(x.title || ''), ch: Number.isInteger(x.ch) ? x.ch : null,
+      concept_ids: cleanCids(x.concept_ids), freq_note: String(x.freq_note || ''), reason: String(x.reason || ''),
+    })),
+    finale_patterns: (Array.isArray(p.finale_patterns) ? p.finale_patterns : []).map(x => ({
+      name: String(x.name || ''), chapters: Array.isArray(x.chapters) ? x.chapters.filter(Number.isInteger) : [],
+      description: String(x.description || ''), tip: String(x.tip || ''),
+    })),
+    blind_spots: (Array.isArray(p.blind_spots) ? p.blind_spots : []).map(x => ({
+      ch: Number.isInteger(x.ch) ? x.ch : null, title: String(x.title || ''), reason: String(x.reason || ''),
+    })),
+    priority_plan: Array.isArray(p.priority_plan) ? p.priority_plan.map(String) : [],
+  };
+}
+
+async function predictExamPaper({ model, papersDigest, weakSummary, grade, targetExam, mode, counts, curriculumIndex, conceptIndex, signal }) {
+  if (!model) throw new Error('尚未配置可用模型，请先在「⚙ 设置」启用一个模型');
+  const modeDesc = mode === 'targeted'
+    ? '薄弱点针对性押题特训（重点针对真题高频且学生易错的薄弱知识点，命制同母题变式题）'
+    : '高仿真期中/期末预测模拟卷（按往年多月真题的高频考点与压轴综合套路均衡命制）';
+  const cChoice = +(counts && counts.choice || 3), cBlank = +(counts && counts.blank || 3), cSolve = +(counts && counts.solve || 3);
+  const sys = '你是苏科版初中数学命题专家。请根据用户提供的往年多月真题考情与学生薄弱点，命制一套高质量预测题。严格遵守苏科版对应年级教学范围，绝不超纲，所有数值与几何条件必须自洽、有确定解。\n' +
+    '严格输出 JSON 对象：\n' +
+    '{\n' +
+    '  "title": "预测卷标题",\n' +
+    '  "basis_summary": "80字以内命题依据说明",\n' +
+    '  "questions": [\n' +
+    '    {\n' +
+    '      "q_no": "1",\n' +
+    '      "type": "选择|填空|解答",\n' +
+    '      "title": "12字以内简短考点题名",\n' +
+    '      "stem": "完整规范题干（选择题包含A/B/C/D选项）",\n' +
+    '      "primary_ch": 章节整数序号,\n' +
+    '      "concept_ids": ["白名单ID"],\n' +
+    '      "predict_basis": "预测依据（对应哪份月考高频点或学生哪类薄弱点）",\n' +
+    '      "difficulty": "基础|中档|压轴",\n' +
+    '      "answer": "完整规范解答与最终答案",\n' +
+    '      "pitfall": "一句易错提醒"\n' +
+    '    }\n' +
+    '  ]\n' +
+    '}\n只输出 JSON，不要代码围栏或额外解释。';
+  const userText = '【目标考试】' + (grade || '') + ' ' + (targetExam || '期末预测') +
+    '\n【出卷模式】' + modeDesc +
+    '\n【题量要求】选择题 ' + cChoice + ' 道、填空题 ' + cBlank + ' 道、解答/压轴题 ' + cSolve + ' 道（共 ' + (cChoice + cBlank + cSolve) + ' 题）。' +
+    '\n\n【参考往年真题摘录】\n' + papersDigest +
+    (weakSummary ? '\n\n【学生错题薄弱点（请重点覆盖或变式考察）】\n' + weakSummary : '') +
+    '\n\n【苏科版章节目录】\n' + curriculumIndex +
+    '\n\n【知识点白名单（id | ch | name）】\n' + conceptIndex;
+  const raw = await Store.chat({ model, system: sys, usage_app: 'exam_predict', max_tokens: 16384, signal, messages: [{ role: 'user', content: userText }] });
+  const p = JSON.parse(extractJson(raw));
+  const validCids = new Set(((window.KG_BASE && window.KG_BASE.concepts) || []).map(c => c.id));
+  return {
+    ts: new Date().toISOString(),
+    model_name: model.label || model.model_id,
+    grade: grade || '',
+    target_exam: targetExam || '预测卷',
+    mode,
+    title: String(p.title || ((grade || '') + (targetExam || '真题预测卷'))),
+    basis_summary: String(p.basis_summary || ''),
+    questions: (Array.isArray(p.questions) ? p.questions : []).map((q, idx) => ({
+      q_no: String(q.q_no || (idx + 1)),
+      type: String(q.type || '解答'),
+      title: String(q.title || ('预测第' + (idx + 1) + '题')),
+      stem: String(q.stem || ''),
+      primary_ch: Number.isInteger(q.primary_ch) ? q.primary_ch : null,
+      concept_ids: Array.isArray(q.concept_ids) ? q.concept_ids.map(String).filter(id => !validCids.size || validCids.has(id)) : [],
+      predict_basis: String(q.predict_basis || ''),
+      difficulty: String(q.difficulty || '中档'),
+      answer: String(q.answer || ''),
+      pitfall: String(q.pitfall || ''),
+    })),
   };
 }
 
@@ -562,9 +405,34 @@ function compressImage(file, maxSide = 1280) {
   });
 }
 
+
+async function classifyQuestionsBatch({ model, questions, curriculumIndex, conceptIndex, signal }) {
+  if (!model) throw new Error('尚未配置可用模型，请先在「⚙ 设置」接入并启用一个模型');
+  const list = (questions || []).slice(0, 40);
+  if (!list.length) return [];
+  const sys = [
+    '你是资深苏科版初中数学教研员。请根据题干文字，将每道题精准归类到给定章节目录中的 primary_ch（主章节序号，整数）及可选 related_chs（关联章节序号数组）、concept_ids（知识点白名单ID数组，至多2个）。',
+    '只输出严格 JSON 数组，不要代码围栏或额外解释，格式：',
+    '[{"idx":0,"primary_ch":3,"related_chs":[],"concept_ids":["c8a-03-01"]}]',
+  ].join('\n');
+  const lines = list.map((q, i) => '[' + i + '] ' + String(q.stem || q.text || q.title || '').replace(/\s+/g, ' ').slice(0, 180)).join('\n');
+  const userText = '【待归类题目（共 ' + list.length + ' 题）】\n' + lines +
+    '\n\n【苏科版章节目录（序号 | 年级 | 章节名）】\n' + curriculumIndex +
+    (conceptIndex ? '\n\n【知识点白名单（id | ch | name）】\n' + conceptIndex : '');
+  const raw = await Store.chat({ model, system: sys, usage_app: 'chapter_classify', max_tokens: 8192, signal, messages: [{ role: 'user', content: userText }] });
+  const arr = JSON.parse(extractJson(raw));
+  const validCids = new Set(((window.KG_BASE && window.KG_BASE.concepts) || []).map(c => c.id));
+  return (Array.isArray(arr) ? arr : []).map(it => ({
+    idx: Number(it.idx),
+    primary_ch: Number.isInteger(it.primary_ch) ? it.primary_ch : null,
+    related_chs: Array.isArray(it.related_chs) ? it.related_chs.filter(Number.isInteger) : [],
+    concept_ids: Array.isArray(it.concept_ids) ? it.concept_ids.map(String).filter(id => !validCids.size || validCids.has(id)).slice(0, 3) : [],
+  }));
+}
+
 window.LLM = {
-  PROVIDER_PRESETS, normalizeBaseUrl, detectProtocol, maskKey, findPresetByUrl, isLikelyVisionModel,
-  loadPool, savePool, getActiveModel, getConfiguredModel, setSingleModel, pickRecommendedModel, importModels,
-  discoverModels, chat, testModel, generateScene, extractPaperQuestions, diagnoseBatchQuestions, compressImage,
+  PROVIDER_PRESETS, normalizeBaseUrl, detectProtocol, maskKey, findPresetByUrl,
+  getActiveModel, getConfiguredModel, setSingleModel,
+  generateScene, recognizeSingleQuestion, classifyQuestionsBatch, extractPaperQuestions, diagnoseBatchQuestions, analyzeCrossPapers, predictExamPaper, compressImage,
 };
 })();

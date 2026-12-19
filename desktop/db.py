@@ -19,50 +19,11 @@ from typing import Any, Iterator
 _CJK_RUN = re.compile(r"[\u4e00-\u9fff]+")
 _ALNUM_RUN = re.compile(r"[a-z0-9_]+")
 
-# 内置参考单价 (¥ / 1M Token): (pattern, input_per_1m, output_per_1m)
-_REF_PRICES: tuple[tuple[str, float, float], ...] = (
-    ("deepseek-chat", 2.0, 8.0),
-    ("deepseek-reasoner", 4.0, 16.0),
-    ("qwen-vl-max", 3.0, 9.0),
-    ("qwen-vl-plus", 1.5, 4.5),
-    ("qwen-max", 2.4, 9.6),
-    ("qwen-plus", 0.8, 2.0),
-    ("qwen-turbo", 0.3, 0.6),
-    ("qwen-flash", 0.15, 0.6),
-    ("glm-4-flash", 0.0, 0.0),
-    ("glm-4v-flash", 0.0, 0.0),
-    ("glm-4v-plus", 10.0, 10.0),
-    ("glm-4v", 10.0, 10.0),
-    ("glm-4.5-air", 0.8, 2.0),
-    ("glm-4.5-flash", 0.0, 0.0),
-    ("glm-4.5", 2.0, 8.0),
-    ("glm-4.6", 3.0, 12.0),
-    ("glm-4.7", 4.0, 16.0),
-    ("glm-4", 5.0, 5.0),
-    ("kimi-k2", 4.0, 16.0),
-    ("moonshot-v1", 2.0, 10.0),
-    ("minimax", 1.0, 4.0),
-    ("doubao", 0.8, 2.0),
-    ("gemini-2.5-flash", 1.1, 4.4),
-    ("gemini-2.5-pro", 9.0, 72.0),
-    ("gpt-4o-mini", 1.1, 4.4),
-    ("gpt-4o", 18.0, 72.0),
-    ("claude-3-7-sonnet", 21.8, 108.8),
-    ("claude-3-5-sonnet", 21.8, 108.8),
-    ("claude-sonnet-4", 21.8, 108.8),
-    ("sensenova-6.8-flash-lite", 0.0, 0.0),
-)
-
-
 def resolve_pricing(model_id: str, protocol: str, custom_in: float | None = None, custom_out: float | None = None) -> dict[str, Any]:
     if custom_in is not None and custom_out is not None:
         return {"input": float(custom_in), "output": float(custom_out), "source": "custom"}
     if (protocol or "").lower() == "ollama":
         return {"input": 0.0, "output": 0.0, "source": "local_free"}
-    mid = (model_id or "").lower()
-    for pat, pin, pout in _REF_PRICES:
-        if pat in mid:
-            return {"input": pin, "output": pout, "source": "builtin"}
     return {"input": None, "output": None, "source": "unpriced"}
 
 
@@ -139,11 +100,29 @@ class AtlasDB:
                     title TEXT NOT NULL,
                     exam_type TEXT NOT NULL DEFAULT '',
                     grade TEXT NOT NULL DEFAULT '',
+                    province TEXT NOT NULL DEFAULT '',
+                    city TEXT NOT NULL DEFAULT '',
+                    district TEXT NOT NULL DEFAULT '',
+                    school TEXT NOT NULL DEFAULT '',
+                    academic_year TEXT NOT NULL DEFAULT '',
                     file_type TEXT NOT NULL,
                     file_name TEXT NOT NULL,
                     file_path TEXT NOT NULL,
+                    content_hash TEXT NOT NULL DEFAULT '',
                     page_count INTEGER NOT NULL DEFAULT 0,
                     created_at TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS student_profiles (
+                    id TEXT PRIMARY KEY,
+                    name TEXT NOT NULL DEFAULT '默认学生',
+                    province TEXT NOT NULL DEFAULT '',
+                    city TEXT NOT NULL DEFAULT '',
+                    district TEXT NOT NULL DEFAULT '',
+                    school TEXT NOT NULL DEFAULT '',
+                    grade TEXT NOT NULL DEFAULT '八年级',
+                    textbook_version TEXT NOT NULL DEFAULT '苏科版',
+                    is_active INTEGER NOT NULL DEFAULT 1,
+                    updated_at TEXT NOT NULL
                 );
                 CREATE TABLE IF NOT EXISTS paper_pages (
                     id TEXT PRIMARY KEY,
@@ -247,6 +226,8 @@ class AtlasDB:
             if "vision_ok" not in cols:
                 db.execute("ALTER TABLE model_configs ADD COLUMN vision_ok INTEGER NOT NULL DEFAULT 0")
             qcols = {r["name"] for r in db.execute("PRAGMA table_info(questions)").fetchall()}
+            if "ch_source" not in qcols:
+                db.execute("ALTER TABLE questions ADD COLUMN ch_source TEXT NOT NULL DEFAULT ''")
             if "concept_ids_json" not in qcols:
                 db.execute("ALTER TABLE questions ADD COLUMN concept_ids_json TEXT NOT NULL DEFAULT '[]'")
             if "mark_status" not in qcols:
@@ -259,8 +240,66 @@ class AtlasDB:
                 db.execute("ALTER TABLE questions ADD COLUMN crop_path TEXT NOT NULL DEFAULT ''")
             if "crop_box_json" not in qcols:
                 db.execute("ALTER TABLE questions ADD COLUMN crop_box_json TEXT NOT NULL DEFAULT '[]'")
+            if "diagram_box_json" not in qcols:
+                db.execute("ALTER TABLE questions ADD COLUMN diagram_box_json TEXT NOT NULL DEFAULT '[]'")
+            pcols = {r["name"] for r in db.execute("PRAGMA table_info(papers)").fetchall()}
+            for col in ("province", "city", "district", "school", "academic_year", "content_hash"):
+                if col not in pcols:
+                    db.execute(f"ALTER TABLE papers ADD COLUMN {col} TEXT NOT NULL DEFAULT ''")
+            db.execute("CREATE INDEX IF NOT EXISTS idx_papers_region ON papers(province, city, district, grade, exam_type)")
+            db.execute("CREATE INDEX IF NOT EXISTS idx_papers_hash ON papers(content_hash)")
+            # Backfill content_hash once for legacy papers on disk
+            for row in db.execute("SELECT id, file_path FROM papers WHERE content_hash = '' AND file_path != ''").fetchall():
+                fp = Path(row["file_path"])
+                if fp.is_file():
+                    try:
+                        h = hashlib.sha256(fp.read_bytes()).hexdigest()
+                        db.execute("UPDATE papers SET content_hash = ? WHERE id = ?", (h, row["id"]))
+                    except OSError:
+                        pass
+            if not db.execute("SELECT 1 FROM student_profiles LIMIT 1").fetchone():
+                db.execute(
+                    """INSERT INTO student_profiles(id, name, province, city, district, school, grade, textbook_version, is_active, updated_at)
+                       VALUES ('default', '默认学生', '', '', '', '', '八年级', '苏科版', 1, ?)""",
+                    (_now(),),
+                )
 
     # ── 试卷与原卷页面 ───────────────────────────────────────────────
+    # ── 学生身份与考区档案 ───────────────────────────────────────────
+    def get_active_profile(self) -> dict[str, Any]:
+        with self.connect() as db:
+            row = db.execute("SELECT * FROM student_profiles WHERE is_active = 1 ORDER BY updated_at DESC LIMIT 1").fetchone()
+            if not row:
+                row = db.execute("SELECT * FROM student_profiles ORDER BY updated_at DESC LIMIT 1").fetchone()
+            if row:
+                return dict(row)
+        return {"id": "default", "name": "默认学生", "province": "", "city": "", "district": "", "school": "", "grade": "八年级", "textbook_version": "苏科版", "is_active": 1}
+
+    def save_profile(self, data: dict[str, Any]) -> dict[str, Any]:
+        pid = str(data.get("id") or "default").strip() or "default"
+        now = _now()
+        cur = self.get_active_profile()
+        vals = {
+            "name": str(data.get("name") if data.get("name") is not None else cur.get("name", "默认学生")).strip() or "默认学生",
+            "province": str(data.get("province") if data.get("province") is not None else cur.get("province", "")).strip(),
+            "city": str(data.get("city") if data.get("city") is not None else cur.get("city", "")).strip(),
+            "district": str(data.get("district") if data.get("district") is not None else cur.get("district", "")).strip(),
+            "school": str(data.get("school") if data.get("school") is not None else cur.get("school", "")).strip(),
+            "grade": str(data.get("grade") if data.get("grade") is not None else cur.get("grade", "八年级")).strip() or "八年级",
+            "textbook_version": str(data.get("textbook_version") if data.get("textbook_version") is not None else cur.get("textbook_version", "苏科版")).strip() or "苏科版",
+        }
+        with self.connect() as db:
+            db.execute(
+                """INSERT INTO student_profiles(id, name, province, city, district, school, grade, textbook_version, is_active, updated_at)
+                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, 1, ?)
+                   ON CONFLICT(id) DO UPDATE SET
+                       name=excluded.name, province=excluded.province, city=excluded.city,
+                       district=excluded.district, school=excluded.school, grade=excluded.grade,
+                       textbook_version=excluded.textbook_version, is_active=1, updated_at=excluded.updated_at""",
+                (pid, vals["name"], vals["province"], vals["city"], vals["district"], vals["school"], vals["grade"], vals["textbook_version"], now),
+            )
+        return self.get_active_profile()
+
     def save_paper(
         self,
         *,
@@ -272,15 +311,21 @@ class AtlasDB:
         file_name: str,
         file_path: str,
         pages: list[dict[str, Any]],
+        province: str = "",
+        city: str = "",
+        district: str = "",
+        school: str = "",
+        academic_year: str = "",
+        content_hash: str = "",
     ) -> dict[str, Any]:
         now = _now()
         with self.connect() as db:
             db.execute(
-                """INSERT INTO papers(id, title, exam_type, grade, file_type, file_name, file_path, page_count, created_at)
-                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)""",
-                (paper_id, title, exam_type, grade, file_type, file_name, file_path, len(pages), now),
+                """INSERT INTO papers(id, title, exam_type, grade, province, city, district, school, academic_year, file_type, file_name, file_path, content_hash, page_count, created_at)
+                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                (paper_id, title, exam_type, grade, province, city, district, school, academic_year, file_type, file_name, file_path, content_hash, len(pages), now),
             )
-            title_tok = tokenize_fts(f"{title} {exam_type} {grade}")
+            title_tok = tokenize_fts(f"{title} {exam_type} {grade} {province} {city} {district} {school} {academic_year}")
             for pg in pages:
                 pno = int(pg["page_no"])
                 txt = str(pg.get("text") or "")
@@ -293,6 +338,33 @@ class AtlasDB:
                     (paper_id, pno, title_tok, tokenize_fts(txt)),
                 )
         return self.get_paper(paper_id) or {}
+
+
+    def find_duplicate_paper(
+        self,
+        *,
+        content_hash: str = "",
+        title: str = "",
+        grade: str = "",
+        exam_type: str = "",
+    ) -> dict[str, Any] | None:
+        with self.connect() as db:
+            if content_hash:
+                row = db.execute(
+                    "SELECT * FROM papers WHERE content_hash = ? ORDER BY created_at ASC LIMIT 1",
+                    (content_hash,),
+                ).fetchone()
+                if row:
+                    return dict(row)
+            norm_title = re.sub(r"\s+", "", title or "").lower()
+            if norm_title:
+                for row in db.execute(
+                    "SELECT * FROM papers WHERE grade = ? AND exam_type = ? ORDER BY created_at ASC",
+                    (grade or "", exam_type or ""),
+                ).fetchall():
+                    if re.sub(r"\s+", "", row["title"] or "").lower() == norm_title:
+                        return dict(row)
+        return None
 
     def list_papers(self) -> list[dict[str, Any]]:
         with self.connect() as db:
@@ -341,6 +413,43 @@ class AtlasDB:
             p = Path(row["file_path"])
             return (p, row["file_name"]) if p.is_file() else None
 
+    def update_paper(
+        self,
+        paper_id: str,
+        *,
+        title: str | None = None,
+        exam_type: str | None = None,
+        grade: str | None = None,
+        province: str | None = None,
+        city: str | None = None,
+        district: str | None = None,
+        school: str | None = None,
+        academic_year: str | None = None,
+    ) -> dict[str, Any] | None:
+        with self.connect() as db:
+            row = db.execute(
+                "SELECT title, exam_type, grade, province, city, district, school, academic_year FROM papers WHERE id = ?",
+                (paper_id,),
+            ).fetchone()
+            if not row:
+                return None
+            nt = title.strip() if isinstance(title, str) and title.strip() else row["title"]
+            ne = exam_type.strip() if isinstance(exam_type, str) else row["exam_type"]
+            ng = grade.strip() if isinstance(grade, str) else row["grade"]
+            np_ = province.strip() if isinstance(province, str) else row["province"]
+            nc = city.strip() if isinstance(city, str) else row["city"]
+            nd = district.strip() if isinstance(district, str) else row["district"]
+            ns = school.strip() if isinstance(school, str) else row["school"]
+            ny = academic_year.strip() if isinstance(academic_year, str) else row["academic_year"]
+            db.execute(
+                """UPDATE papers SET title = ?, exam_type = ?, grade = ?, province = ?, city = ?, district = ?, school = ?, academic_year = ?
+                   WHERE id = ?""",
+                (nt, ne, ng, np_, nc, nd, ns, ny, paper_id),
+            )
+            title_tok = tokenize_fts(f"{nt} {ne} {ng} {np_} {nc} {nd} {ns} {ny}")
+            db.execute("UPDATE pages_fts SET title_tok = ? WHERE paper_id = ?", (title_tok, paper_id))
+        return self.get_paper(paper_id)
+
     def delete_paper(self, paper_id: str) -> bool:
         with self.connect() as db:
             row = db.execute("SELECT id FROM papers WHERE id = ?", (paper_id,)).fetchone()
@@ -371,6 +480,7 @@ class AtlasDB:
             "exam": row["exam"],
             "text": row["stem"],
             "primary_ch": row["primary_ch"],
+            "ch_source": (row["ch_source"] or "") if "ch_source" in row.keys() else "",
             "related_chs": json.loads(row["related_chs_json"] or "[]"),
             "concept_ids": json.loads(row["concept_ids_json"] or "[]") if "concept_ids_json" in row.keys() else [],
             "tags": json.loads(row["tags_json"] or "[]"),
@@ -384,6 +494,7 @@ class AtlasDB:
             "student_attempt": row["student_attempt"] if "student_attempt" in row.keys() else "",
             "diagnosis": json.loads(row["diagnosis_json"] or "{}") if "diagnosis_json" in row.keys() else {},
             "crop_box": json.loads(row["crop_box_json"] or "[]") if "crop_box_json" in row.keys() else [],
+            "diagram_box": json.loads(row["diagram_box_json"] or "[]") if "diagram_box_json" in row.keys() else [],
             "image_url": f"/api/questions/{row['id']}/image" if has_img else "",
             "ts": row["updated_at"],
         }
@@ -430,6 +541,8 @@ class AtlasDB:
         img_data = str(q.get("image_data") or "").strip()
         raw_box = q.get("crop_box")
         box: list[float] = [float(v) for v in raw_box[:4]] if isinstance(raw_box, list) and len(raw_box) >= 4 else []
+        raw_dbox = q.get("diagram_box")
+        dbox: list[float] = [float(v) for v in raw_dbox[:4]] if isinstance(raw_dbox, list) and len(raw_dbox) >= 4 else []
         dst = self.crops_dir / f"{qid}.jpg"
         if img_data.startswith("data:") and ";base64," in img_data:
             try:
@@ -441,17 +554,28 @@ class AtlasDB:
                 pass
         pid = str(q.get("paper_id") or "")
         pno = int(q.get("page_no") or 0)
-        if box and pid and pno > 0:
+        if (box or dbox) and pid and pno > 0:
             src_img = self.get_page_image_path(pid, pno)
             if src_img and src_img.is_file():
                 try:
-                    with Image.open(src_img) as im:
-                        w, h = im.size
-                        x0 = max(0, min(w - 2, int(round(box[0] * w))))
-                        y0 = max(0, min(h - 2, int(round(box[1] * h))))
-                        x1 = max(x0 + 2, min(w, int(round(box[2] * w))))
-                        y1 = max(y0 + 2, min(h, int(round(box[3] * h))))
-                        im.crop((x0, y0, x1, y1)).convert("RGB").save(dst, format="JPEG", quality=92, optimize=True)
+                    from paper_ingest import crop_page_image_bytes
+                    parts = []
+                    if box:
+                        parts.append(Image.open(_io.BytesIO(crop_page_image_bytes(src_img, box))).convert("RGB"))
+                    if dbox:
+                        parts.append(Image.open(_io.BytesIO(crop_page_image_bytes(src_img, dbox))).convert("RGB"))
+                    if len(parts) == 1:
+                        parts[0].save(dst, format="JPEG", quality=92, optimize=True)
+                    elif len(parts) >= 2:
+                        mw = max(p.width for p in parts)
+                        pad = 12
+                        th = sum(p.height for p in parts) + pad * (len(parts) - 1)
+                        canvas = Image.new("RGB", (mw, th), (255, 255, 255))
+                        cy = 0
+                        for p in parts:
+                            canvas.paste(p, ((mw - p.width) // 2, cy))
+                            cy += p.height + pad
+                        canvas.save(dst, format="JPEG", quality=92, optimize=True)
                     return str(dst), box
                 except Exception:
                     pass
@@ -468,6 +592,7 @@ class AtlasDB:
         cids = q.get("concept_ids") or []
         pch = q.get("primary_ch")
         pch_val = int(pch) if pch is not None and str(pch) != "" else None
+        ch_source = str(q.get("ch_source") or "").strip()
         mark_status = str(q.get("mark_status") or "wrong")
         attempt = str(q.get("student_attempt") or "")
         diag = q.get("diagnosis") or {}
@@ -483,32 +608,32 @@ class AtlasDB:
         with self.connect() as db:
             db.execute(
                 """INSERT INTO questions(
-                       id, paper_id, page_no, q_no, title, exam, stem, primary_ch,
+                       id, paper_id, page_no, q_no, title, exam, stem, primary_ch, ch_source,
                        related_chs_json, concept_ids_json, tags_json, scene_json, problem, answer, socratic_json,
-                       mastery, wrong_count, mark_status, student_attempt, diagnosis_json, crop_path, crop_box_json, updated_at
-                   ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                       mastery, wrong_count, mark_status, student_attempt, diagnosis_json, crop_path, crop_box_json, diagram_box_json, updated_at
+                   ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                    ON CONFLICT(id) DO UPDATE SET
                        paper_id=excluded.paper_id, page_no=excluded.page_no, q_no=excluded.q_no,
                        title=excluded.title, exam=excluded.exam, stem=excluded.stem,
-                       primary_ch=excluded.primary_ch, related_chs_json=excluded.related_chs_json,
+                       primary_ch=excluded.primary_ch, ch_source=CASE WHEN excluded.ch_source != '' THEN excluded.ch_source ELSE questions.ch_source END, related_chs_json=excluded.related_chs_json,
                        concept_ids_json=excluded.concept_ids_json,
                        tags_json=excluded.tags_json, scene_json=excluded.scene_json,
                        problem=excluded.problem, answer=excluded.answer,
                        socratic_json=excluded.socratic_json, mastery=excluded.mastery,
                        mark_status=excluded.mark_status, student_attempt=excluded.student_attempt,
                        diagnosis_json=excluded.diagnosis_json,
-                       crop_path=excluded.crop_path, crop_box_json=excluded.crop_box_json,
+                       crop_path=excluded.crop_path, crop_box_json=excluded.crop_box_json, diagram_box_json=excluded.diagram_box_json,
                        updated_at=excluded.updated_at""",
                 (
                     qid, str(q.get("paper_id") or ""), int(q.get("page_no") or 0), str(q.get("q_no") or ""),
-                    title, str(q.get("exam") or ""), stem, pch_val,
+                    title, str(q.get("exam") or ""), stem, pch_val, ch_source,
                     json.dumps(rel, ensure_ascii=False), json.dumps(cids, ensure_ascii=False),
                     json.dumps(tags, ensure_ascii=False),
                     json.dumps(q.get("scene") or {}, ensure_ascii=False),
                     str(q.get("problem") or ""), str(q.get("answer") or ""),
                     json.dumps(q.get("socratic") or [], ensure_ascii=False),
                     mastery, wrong_cnt, mark_status, attempt, json.dumps(diag, ensure_ascii=False),
-                    crop_path, json.dumps(crop_box), now,
+                    crop_path, json.dumps(crop_box), json.dumps(q.get("diagram_box") or []), now,
                 ),
             )
             db.execute("DELETE FROM questions_fts WHERE q_id = ?", (qid,))
@@ -528,12 +653,25 @@ class AtlasDB:
             p = Path(row["crop_path"])
             return p if p.is_file() else None
 
-    def list_questions(self, *, paper_id: str | None = None, ch: int | None = None, mastery: str | None = None) -> list[dict[str, Any]]:
+    def list_questions(
+        self,
+        *,
+        paper_id: str | None = None,
+        paper_ids: list[str] | None = None,
+        ch: int | None = None,
+        mastery: str | None = None,
+    ) -> list[dict[str, Any]]:
         clauses: list[str] = ["1=1"]
         params: list[Any] = []
         if paper_id is not None:
             clauses.append("paper_id = ?")
             params.append(paper_id)
+        if paper_ids is not None:
+            if not paper_ids:
+                return []
+            ph = ",".join("?" for _ in paper_ids)
+            clauses.append(f"paper_id IN ({ph})")
+            params.extend(paper_ids)
         if mastery in ("todo", "ok"):
             clauses.append("mastery = ?")
             params.append(mastery)

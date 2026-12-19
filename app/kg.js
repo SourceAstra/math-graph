@@ -19,7 +19,6 @@ const STRAND_CFG = {
 };
 const SEMESTERS = ['七年级上册', '七年级下册', '八年级上册', '八年级下册', '九年级上册', '九年级下册'];
 
-const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const shortName = name => {
   let s = String(name || '').replace(/^第\d+章\s*/, '');
   if (s.includes('——')) s = s.split('——').pop();

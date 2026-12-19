@@ -1,0 +1,201 @@
+import java.util.Properties
+
+apply plugin: "com.android.application"
+
+def enableStandalone = (providers.gradleProperty("withPython").orNull == "true") ||
+    gradle.startParameter.taskNames.any { it.toLowerCase().contains("standalone") }
+
+if (enableStandalone) {
+    apply plugin: "com.chaquo.python"
+}
+
+def repoRoot = rootProject.projectDir.parentFile
+def serverPy = new File(repoRoot, "desktop/server.py")
+def detectedVersion = "0.2.0"
+if (serverPy.isFile()) {
+    def m = (serverPy.getText("UTF-8") =~ /["']version["']\s*:\s*["']([^"']+)["']/)
+    if (m.find()) {
+        detectedVersion = m.group(1)
+    }
+}
+def appVersionName = providers.gradleProperty("appVersion").orNull ?: detectedVersion
+def verParts = appVersionName.tokenize(".").collect {
+    try { Integer.parseInt(it.replaceAll(/[^0-9].*$/, "")) } catch (Exception ignored) { 0 }
+}
+def computedVersionCode = ((verParts[0] ?: 0) * 10000) + ((verParts[1] ?: 0) * 100) + (verParts[2] ?: 0)
+if (computedVersionCode <= 0) computedVersionCode = 1
+
+def keystorePropsFile = new File(rootProject.projectDir, "keystore.properties")
+def keystoreProps = new Properties()
+if (keystorePropsFile.isFile()) {
+    keystorePropsFile.withInputStream { keystoreProps.load(it) }
+}
+
+android {
+    namespace "com.sourceastra.mathgraph"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.sourceastra.mathgraph"
+        minSdk 24
+        targetSdk 35
+        versionCode computedVersionCode
+        versionName appVersionName
+        if (enableStandalone) {
+            ndk {
+                abiFilters "arm64-v8a", "x86_64"
+            }
+        }
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    signingConfigs {
+        release {
+            if (keystoreProps.getProperty("storeFile")) {
+                storeFile rootProject.file(keystoreProps.getProperty("storeFile"))
+                storePassword keystoreProps.getProperty("storePassword")
+                keyAlias keystoreProps.getProperty("keyAlias")
+                keyPassword keystoreProps.getProperty("keyPassword")
+            } else {
+                initWith signingConfigs.debug
+            }
+        }
+    }
+
+    flavorDimensions "mode"
+    productFlavors {
+        client {
+            dimension "mode"
+            applicationIdSuffix ".client"
+            resValue "string", "app_name", "math-graph 客户端"
+            buildConfigField "boolean", "IS_STANDALONE", "false"
+        }
+        standalone {
+            dimension "mode"
+            applicationIdSuffix ".local"
+            resValue "string", "app_name", "math-graph"
+            buildConfigField "boolean", "IS_STANDALONE", "true"
+            if (enableStandalone) {
+                ndk {
+                    abiFilters "arm64-v8a", "x86_64"
+                }
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            minifyEnabled false
+        }
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+            proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    if (enableStandalone) {
+        sourceSets {
+            standalone {
+                assets.srcDirs += layout.buildDirectory.dir("generated/mathgraph-assets")
+            }
+        }
+    }
+}
+
+if (enableStandalone) {
+    def genPyDir = layout.buildDirectory.dir("generated/mathgraph-python")
+    def genAssetsDir = layout.buildDirectory.dir("generated/mathgraph-assets/app")
+
+    def syncPythonPayload = tasks.register("syncPythonPayload") {
+        inputs.files(
+            new File(repoRoot, "desktop/server.py"),
+            new File(repoRoot, "desktop/db.py"),
+            new File(repoRoot, "desktop/paper_ingest.py"),
+            new File(repoRoot, "app/index.html"),
+            new File(repoRoot, "app/chapters_base.json"),
+            new File(repoRoot, "app/kg_base.json")
+        )
+        outputs.dirs(genPyDir, genAssetsDir)
+        doLast {
+            def pyTarget = genPyDir.get().asFile
+            def assetTarget = genAssetsDir.get().asFile
+            pyTarget.mkdirs()
+            assetTarget.mkdirs()
+            copy {
+                from(new File(repoRoot, "desktop")) {
+                    include "server.py", "db.py", "paper_ingest.py"
+                }
+                into pyTarget
+            }
+            copy {
+                from(new File(repoRoot, "app")) {
+                    include "index.html", "chapters_base.json", "kg_base.json"
+                }
+                into assetTarget
+            }
+        }
+    }
+
+    def hostPython = providers.gradleProperty("buildPython").orNull ?:
+        (System.getenv("MATH_GRAPH_PYTHON") ?:
+        (["python3.12", "python3", "python"].find { cand ->
+            try {
+                def p = new ProcessBuilder(cand, "-c", "import sys; raise SystemExit(0 if sys.version_info >= (3, 10) else 1)")
+                p.redirectErrorStream(true)
+                return p.start().waitFor() == 0
+            } catch (Exception ignored) {
+                return false
+            }
+        } ?: "python3"))
+
+    chaquopy {
+        defaultConfig {
+            version "3.12"
+            buildPython hostPython
+            pip {
+                install "starlette"
+                install "uvicorn"
+                install "python-multipart"
+                install "httpx"
+                install "pillow"
+                install "python-docx"
+                install "pypdf"
+            }
+        }
+        sourceSets {
+            standalone {
+                srcDir "src/standalone/python"
+                srcDir layout.buildDirectory.dir("generated/mathgraph-python")
+            }
+        }
+    }
+
+    tasks.named("preBuild").configure {
+        dependsOn(syncPythonPayload)
+    }
+    tasks.matching { it.name.toLowerCase().contains("python") && it.name != "syncPythonPayload" }.configureEach {
+        dependsOn(syncPythonPayload)
+    }
+}
+
+dependencies {
+    implementation "androidx.appcompat:appcompat:1.7.0"
+    implementation "androidx.core:core:1.15.0"
+    constraints {
+        implementation("org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.22") {
+            because "kotlin-stdlib-jdk7 已并入 kotlin-stdlib,对齐旧传递依赖避免重复类"
+        }
+        implementation("org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22") {
+            because "kotlin-stdlib-jdk8 已并入 kotlin-stdlib,对齐旧传递依赖避免重复类"
+        }
+    }
+}

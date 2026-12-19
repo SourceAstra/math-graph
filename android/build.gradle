@@ -1,0 +1,22 @@
+buildscript {
+    def enableStandalone = (providers.gradleProperty("withPython").orNull == "true") ||
+        gradle.startParameter.taskNames.any { it.toLowerCase().contains("standalone") }
+
+    repositories {
+        google()
+        mavenCentral()
+        if (enableStandalone) {
+            maven { url "https://chaquo.com/maven" }
+        }
+    }
+    dependencies {
+        classpath "com.android.tools.build:gradle:8.7.2"
+        if (enableStandalone) {
+            classpath "com.chaquo.python:gradle:17.0.0"
+        }
+    }
+}
+
+tasks.register("clean", Delete) {
+    delete rootProject.layout.buildDirectory
+}

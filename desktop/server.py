@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import base64
 import io
+import hashlib
 import json
 import os
 import platform
@@ -37,7 +38,10 @@ from paper_ingest import (
     export_paper_pages,
     export_questions_docx,
     ingest_paper_bytes,
+    ingest_paper_images,
+    peek_paper_header_text,
     ocr_page_or_box,
+    ocr_single_image_bytes,
     parse_page_range,
 )
 
@@ -125,16 +129,16 @@ def _load_seed_kg() -> None:
 _load_seed_kg()
 APP_INFO = {
     "app": "初中数学 · 知识图谱与试卷伴读",
-    "version": "0.2.0",
+    "version": "0.1.0",
     "date": "2026-12-18",
     "license": "MIT",
     "repo": "https://github.com/SourceAstra/math-graph",
     "release_notes": [
         {"title": "v0.2.0 (2026-12-18)", "items": [
             "新增 SQLite WAL + FTS5 本地知识库与 PDF/DOCX 原卷双栏伴读",
-            "全部 31 章 50 个原生交互演示 100% 覆盖并重构知识精讲卡片",
-            "全站题目接入统一「💬 问大模型」防超纲 AI 助教抽屉",
-            "新增大模型 Token 费用统计、每日预算熔断与关于/检查更新页",
+            "全量对齐 2024–2026 最新苏科版 32 章 93 小节 55 个原生交互演示",
+            "全站题目接入统一「💬 问AI」防超纲 AI 助教抽屉",
+            "新增 AI 费用统计、每日预算熔断与关于/检查更新页",
         ]},
     ],
 }
@@ -224,7 +228,8 @@ async def _invoke_llm(model: dict[str, Any], system: str, messages: list[dict[st
         raise ValueError("未配置 API Key")
 
     headers = {"Content-Type": "application/json"}
-    max_tok = int(max_tokens or model.get("max_output_tokens") or 4096)
+    cfg_tok = int(model.get("max_output_tokens") or 16384)
+    max_tok = int(max_tokens) if usage_app == "connection_test" and max_tokens else max(int(max_tokens or 0), cfg_tok)
     payload: dict[str, Any] = {"model": model_id}
 
     if proto == "anthropic":
@@ -320,25 +325,95 @@ async def papers_collection(request: Request) -> JSONResponse:
     return JSONResponse({"papers": await run_in_threadpool(DB.list_papers)})
 
 
-async def upload_paper(request: Request) -> JSONResponse:
+
+async def peek_paper_header(request: Request) -> JSONResponse:
     form = await request.form()
     up = form.get("file")
     if up is None or not hasattr(up, "read"):
-        return JSONResponse({"error": "请上传试卷文件"}, status_code=422)
+        return JSONResponse({"ok": True, "header_text": ""})
+    fname = str(getattr(up, "filename", "") or "paper.jpg")
     raw = await up.read()
-    fname = str(getattr(up, "filename", "") or "paper.pdf")
-    title = str(form.get("title") or Path(fname).stem).strip() or Path(fname).stem
+    try:
+        txt = await run_in_threadpool(peek_paper_header_text, fname, raw)
+        return JSONResponse({"ok": True, "header_text": txt})
+    except Exception:
+        return JSONResponse({"ok": True, "header_text": ""})
+
+
+async def upload_paper(request: Request) -> JSONResponse:
+    form = await request.form()
+    uploads = [u for u in form.getlist("files") if hasattr(u, "read")]
+    if not uploads:
+        up = form.get("file")
+        if up is not None and hasattr(up, "read"):
+            uploads = [up]
+    if not uploads:
+        return JSONResponse({"error": "请上传试卷文件或照片"}, status_code=422)
+    first_fname = str(getattr(uploads[0], "filename", "") or "paper.jpg")
+    title = str(form.get("title") or Path(first_fname).stem).strip() or Path(first_fname).stem
     exam_type = str(form.get("exam_type") or "").strip()
     grade = str(form.get("grade") or "").strip()
+    province = str(form.get("province") or "").strip()
+    city = str(form.get("city") or "").strip()
+    district = str(form.get("district") or "").strip()
+    school = str(form.get("school") or "").strip()
+    academic_year = str(form.get("academic_year") or "").strip()
+    missing = []
+    if not exam_type:
+        missing.append("考试类型")
+    if not province:
+        missing.append("省份")
+    if not city:
+        missing.append("城市")
+    if not district:
+        missing.append("区县")
+    if missing:
+        return JSONResponse({"error": "请先补全必填项：" + "、".join(missing)}, status_code=422)
+    force = str(form.get("force") or "").strip() == "1"
     pid = new_id("p_")
     try:
-        ftype, raw_path, pages = await run_in_threadpool(
-            ingest_paper_bytes, paper_id=pid, file_name=fname, data=raw, papers_dir=DB.papers_dir
-        )
+        if len(uploads) > 1:
+            imgs: list[tuple[str, bytes]] = []
+            hasher = hashlib.sha256()
+            for idx, u in enumerate(uploads, 1):
+                b = await u.read()
+                hasher.update(b)
+                imgs.append((str(getattr(u, "filename", "") or f"page_{idx}.jpg"), b))
+            content_hash = hasher.hexdigest()
+            if not force:
+                dup = await run_in_threadpool(
+                    DB.find_duplicate_paper, content_hash=content_hash, title=title, grade=grade, exam_type=exam_type
+                )
+                if dup:
+                    return JSONResponse(
+                        {"error": f"试卷「{dup['title']}」已在试卷库中，无需重复上传", "duplicate": True, "existing_paper": dup},
+                        status_code=409,
+                    )
+            fname = f"{title}({len(imgs)}页拍照).jpg"
+            ftype, raw_path, pages = await run_in_threadpool(
+                ingest_paper_images, paper_id=pid, images=imgs, papers_dir=DB.papers_dir
+            )
+        else:
+            raw = await uploads[0].read()
+            content_hash = hashlib.sha256(raw).hexdigest()
+            if not force:
+                dup = await run_in_threadpool(
+                    DB.find_duplicate_paper, content_hash=content_hash, title=title, grade=grade, exam_type=exam_type
+                )
+                if dup:
+                    return JSONResponse(
+                        {"error": f"试卷「{dup['title']}」已在试卷库中，无需重复上传", "duplicate": True, "existing_paper": dup},
+                        status_code=409,
+                    )
+            fname = first_fname
+            ftype, raw_path, pages = await run_in_threadpool(
+                ingest_paper_bytes, paper_id=pid, file_name=fname, data=raw, papers_dir=DB.papers_dir
+            )
         rec = await run_in_threadpool(
             DB.save_paper,
             paper_id=pid, title=title, exam_type=exam_type, grade=grade,
-            file_type=ftype, file_name=fname, file_path=str(raw_path), pages=pages,
+            province=province, city=city, district=district, school=school, academic_year=academic_year,
+            file_type=ftype, file_name=fname, file_path=str(raw_path), content_hash=content_hash, pages=pages,
         )
         return JSONResponse({"ok": True, "paper": rec})
     except Exception as exc:
@@ -350,6 +425,21 @@ async def paper_detail(request: Request) -> JSONResponse:
     if request.method == "DELETE":
         ok = await run_in_threadpool(DB.delete_paper, pid)
         return JSONResponse({"ok": ok}, status_code=200 if ok else 404)
+    if request.method == "PATCH":
+        body = await request.json()
+        p = await run_in_threadpool(
+            DB.update_paper,
+            pid,
+            title=body.get("title"),
+            exam_type=body.get("exam_type"),
+            grade=body.get("grade"),
+            province=body.get("province"),
+            city=body.get("city"),
+            district=body.get("district"),
+            school=body.get("school"),
+            academic_year=body.get("academic_year"),
+        )
+        return JSONResponse({"ok": True, "paper": p} if p else {"error": "试卷不存在"}, status_code=200 if p else 404)
     p = await run_in_threadpool(DB.get_paper, pid)
     return JSONResponse(p or {"error": "试卷不存在"}, status_code=200 if p else 404)
 
@@ -382,6 +472,22 @@ def _chapter_map() -> dict[int, str]:
         return out
     except Exception:
         return {}
+
+
+async def ocr_image_endpoint(request: Request) -> JSONResponse:
+    """免大模型本地单题拍照识别 (优先 Pix2Text 含公式, 未安装自动回退 RapidOCR)."""
+    body = await request.json()
+    img_data = str((body or {}).get("image_data") or "").strip()
+    if not img_data:
+        return JSONResponse({"error": "请提供题目图片"}, status_code=400)
+    raw_b = _decode_data_url(img_data)
+    if not raw_b:
+        return JSONResponse({"error": "图片数据无效"}, status_code=400)
+    try:
+        res = await run_in_threadpool(ocr_single_image_bytes, raw_b)
+    except Exception as e:
+        return JSONResponse({"error": f"本地识字失败：{e}"}, status_code=500)
+    return JSONResponse(res)
 
 
 async def paper_page_ocr(request: Request) -> JSONResponse:
@@ -472,7 +578,9 @@ async def questions_export_docx_endpoint(request: Request) -> Response:
     if mastery not in ("todo", "ok"):
         mastery = None
     include_answers = qp.get("include_answers", "1") not in ("0", "false", "no")
-    items = await run_in_threadpool(DB.list_questions, ch=ch, mastery=mastery)
+    raw_pids = (qp.get("paper_ids") or "").strip()
+    paper_ids = [x.strip() for x in raw_pids.split(",") if x.strip()] if raw_pids else None
+    items = await run_in_threadpool(DB.list_questions, paper_ids=paper_ids, ch=ch, mastery=mastery)
     if qp.get("repeat") == "1":
         items = [x for x in items if (x.get("wrong_count") or 0) >= 2]
     ch_map = await run_in_threadpool(_chapter_map)
@@ -485,7 +593,8 @@ async def questions_export_docx_endpoint(request: Request) -> Response:
             include_answers=include_answers,
         )
         tag = "解析版" if include_answers else "刷题版"
-        fname = quote(f"初中数学错题本_{tag}_{len(items)}题.docx")
+        prefix = (qp.get("label") or "").strip() or "初中数学错题本"
+        fname = quote(f"{prefix}_{tag}_{len(items)}题.docx")
         return Response(
             out_bytes,
             media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
@@ -615,6 +724,15 @@ async def auth_logout(_: Request) -> JSONResponse:
     resp = JSONResponse({"ok": True})
     resp.delete_cookie(_SESSION_COOKIE, path="/")
     return resp
+
+
+async def profile_settings_endpoint(request: Request) -> JSONResponse:
+    if request.method == "PUT":
+        body = await request.json()
+        prof = await run_in_threadpool(DB.save_profile, body or {})
+        return JSONResponse({"ok": True, "profile": prof})
+    prof = await run_in_threadpool(DB.get_active_profile)
+    return JSONResponse({"profile": prof})
 
 
 async def auth_settings_endpoint(request: Request) -> JSONResponse:
@@ -807,44 +925,14 @@ async def models_discover(request: Request) -> JSONResponse:
 
 
 _VISION_PROBE_CODE = "753"
-
-
-def _vision_probe_image_data_url(code: str = _VISION_PROBE_CODE) -> str:
-    """用 7 段粗笔划生成白底黑字高清测试图，零系统字体依赖."""
-    from PIL import Image, ImageDraw
-
-    seg_map = {
-        "0": "abcdef", "1": "bc", "2": "abged", "3": "abgcd", "4": "fgbc",
-        "5": "afgcd", "6": "afgecd", "7": "abc", "8": "abcdefg", "9": "abfgcd",
-    }
-    w, h = 280, 110
-    img = Image.new("RGB", (w, h), (255, 255, 255))
-    draw = ImageDraw.Draw(img)
-    draw.rectangle((4, 4, w - 5, h - 5), outline=(210, 210, 210), width=2)
-    ox, oy, dw, dh, gap = 42, 20, 44, 70, 32
-    mid = oy + dh // 2
-    for idx, ch in enumerate(code):
-        x0 = ox + idx * (dw + gap)
-        x1 = x0 + dw
-        y0, y1 = oy, oy + dh
-        segs = {
-            "a": (x0, y0, x1, y0), "b": (x1, y0, x1, mid), "c": (x1, mid, x1, y1),
-            "d": (x0, y1, x1, y1), "e": (x0, mid, x0, y1), "f": (x0, y0, x0, mid),
-            "g": (x0, mid, x1, mid),
-        }
-        for s in seg_map.get(ch, ""):
-            draw.line(segs[s], fill=(15, 15, 15), width=8)
-    buf = io.BytesIO()
-    img.save(buf, format="JPEG", quality=92)
-    b64 = base64.b64encode(buf.getvalue()).decode("ascii")
-    return f"data:image/jpeg;base64,{b64}"
+_VISION_PROBE_DATA_URL = "data:image/jpeg;base64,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"
 
 
 async def models_test(request: Request) -> JSONResponse:
     body = await request.json()
     t0 = time.monotonic()
     proto = _detect_protocol(str(body.get("base_url") or ""), str(body.get("protocol") or ""))
-    probe_url = _vision_probe_image_data_url(_VISION_PROBE_CODE)
+    probe_url = _VISION_PROBE_DATA_URL
     try:
         reply = await _invoke_llm(
             body,
@@ -922,25 +1010,6 @@ async def about_endpoint(_: Request) -> JSONResponse:
     })
 
 
-async def updates_check(_: Request) -> JSONResponse:
-    api_url = "https://api.github.com/repos/SourceAstra/math-graph/releases/latest"
-    try:
-        async with _build_async_client(5.0, target_url=api_url) as client:
-            resp = await client.get(api_url, headers={"Accept": "application/vnd.github+json"})
-        if resp.status_code == 404:
-            return JSONResponse({"state": "ok", "current": APP_INFO["version"], "latest": APP_INFO["version"], "has_update": False, "note": "当前仓库暂未发布正式 Release"})
-        if resp.status_code >= 400:
-            return JSONResponse({"state": "unavailable", "reason": f"GitHub 返回 HTTP {resp.status_code}"})
-        d = resp.json()
-        latest = str(d.get("tag_name") or "").lstrip("v") or APP_INFO["version"]
-        cur_t = tuple(int(x) for x in APP_INFO["version"].split(".") if x.isdigit())
-        lat_t = tuple(int(x) for x in latest.split(".") if x.isdigit())
-        return JSONResponse({
-            "state": "ok", "current": APP_INFO["version"], "latest": latest,
-            "has_update": lat_t > cur_t, "url": d.get("html_url") or APP_INFO["repo"],
-        })
-    except Exception as exc:
-        return JSONResponse({"state": "unavailable", "reason": f"无法连接更新源: {exc}"})
 
 
 async def kg_graph_endpoint(_: Request) -> JSONResponse:
@@ -975,9 +1044,9 @@ app = Starlette(routes=[
     Route("/api/auth/status", auth_status),
     Route("/api/auth/login", auth_login, methods=["POST"]),
     Route("/api/auth/logout", auth_logout, methods=["POST"]),
+    Route("/api/settings/profile", profile_settings_endpoint, methods=["GET", "PUT"]),
     Route("/api/settings/auth", auth_settings_endpoint, methods=["GET", "PUT"]),
     Route("/api/about", about_endpoint),
-    Route("/api/updates/check", updates_check),
     Route("/api/kg", kg_graph_endpoint),
     Route("/api/kg/edge", kg_edge_create, methods=["POST"]),
     Route("/api/kg/edge/{eid}", kg_edge_delete, methods=["DELETE"]),
@@ -985,10 +1054,12 @@ app = Starlette(routes=[
     Route("/api/usage", usage_endpoint),
     Route("/api/settings/budgets", budgets_endpoint, methods=["GET", "PUT"]),
     Route("/api/papers", papers_collection),
+    Route("/api/papers/peek", peek_paper_header, methods=["POST"]),
     Route("/api/papers/upload", upload_paper, methods=["POST"]),
-    Route("/api/papers/{pid}", paper_detail, methods=["GET", "DELETE"]),
+    Route("/api/papers/{pid}", paper_detail, methods=["GET", "PATCH", "DELETE"]),
     Route("/api/papers/{pid}/pages/{page_no:int}/image", paper_page_image),
     Route("/api/papers/{pid}/pages/{page_no:int}/ocr", paper_page_ocr, methods=["POST"]),
+    Route("/api/ocr/image", ocr_image_endpoint, methods=["POST"]),
     Route("/api/papers/{pid}/pages/{page_no:int}/crop", paper_page_crop),
     Route("/api/papers/{pid}/export", paper_export_endpoint),
     Route("/api/papers/{pid}/raw", paper_raw_file),

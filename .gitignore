@@ -18,3 +18,15 @@ logs/
 
 # 根目录临时截图
 /2026-*.png
+
+# Android 构建产物与本机配置
+android/local.properties
+android/.gradle/
+android/app/build/
+android/build/
+android/keystore.properties
+android/*.jks
+android/*.keystore
+
+# 构建产物缓存(dist)
+dist/

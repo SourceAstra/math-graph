@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.MathGraph" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="colorPrimary">#2D6A4F</item>
+        <item name="colorPrimaryDark">#1B4332</item>
+        <item name="colorAccent">#B45309</item>
+        <item name="android:statusBarColor">#1B4332</item>
+    </style>
+</resources>

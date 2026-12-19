@@ -407,5 +407,74 @@ window.SCENES = {
     { t: 'text', at: ['8.1', 'M.y+.3'], s: '平均数 {M.y:2}', a: 'right', c: 'teal', b: 1 }, { t: 'text', at: ['8.1', 'MD.y-.35'], s: '中位数 {MD.y:2}', a: 'right', c: 'ochre', b: 1 }],
   read: [{ l: '平均数 x̄', v: '{M.y:2}' }, { l: '中位数', v: '{MD.y:2}', ok: '1' }, { l: '极差(max−min)', v: '{max(y1,y2,y3,y4,y5)-min(y1,y2,y3,y4,y5):2}' },
     { l: '方差 s²', v: '{((y1-M.y)^2+(y2-M.y)^2+(y3-M.y)^2+(y4-M.y)^2+(y5-M.y)^2)/5:2}' }, { l: '标准差 s', v: '{sqrt(((y1-M.y)^2+(y2-M.y)^2+(y3-M.y)^2+(y4-M.y)^2+(y5-M.y)^2)/5):2}' }] },
+
+/* 七上·第5章 走进几何世界：点动成线与矩形旋转成圆柱 */
+'s7a-ch5': { view: [-5, 9, -3.5, 6.5], aspect: .64, axes: 0,
+  params: [{ k: 'r', label: '底面半径 r', min: 1, max: 3, step: .2, v: 2 }, { k: 'h', label: '圆柱高 h', min: 1.5, max: 4.5, step: .2, v: 3 }],
+  pts: [{ id: 'O', at: 'pt(-2,0)', c: 'teal', l: 'O' }, { id: 'A', at: 'pt(-2+r,0)', c: 'ochre', l: 'A' },
+    { id: 'B', at: 'pt(-2+r,h)', c: 'ochre', l: 'B' }, { id: 'C', at: 'pt(-2,h)', c: 'teal', l: 'C' }],
+  draw: [{ t: 'poly', p: ['O', 'A', 'B', 'C'], f: 'tealF', c: 'teal', w: 2.5 },
+    { t: 'poly', p: ['pt(-2-r,0)', 'O', 'C', 'pt(-2-r,h)'], f: 'blueF', c: 'blue', d: 1, w: 1.6 },
+    { t: 'seg', a: ['-2', '-1.2'], b: ['-2', 'h+1.2'], c: 'ochre', d: 1, w: 2 },
+    { t: 'poly', p: ['pt(2.4,0)', 'pt(2.4+min(6.2,1.6*r),0)', 'pt(2.4+min(6.2,1.6*r),h)', 'pt(2.4,h)'], f: 'ochreF', c: 'ochre', w: 2.2 },
+    { t: 'text', at: ['-2', 'h+1.5'], s: '绕轴 OC 旋转成圆柱', a: 'center', c: 'teal', b: 1, size: 13 },
+    { t: 'text', at: ['5.2', 'h+.7'], s: '侧面展开矩形 (2πr × h)', a: 'center', c: 'ochre', b: 1, size: 13 }],
+  read: [{ l: '底面周长 2πr', v: '{2*pi*r:2}' }, { l: '侧面积 2πrh', v: '{2*pi*r*h:2}', ok: '1' }, { l: '体积 πr²h', v: '{pi*r*r*h:2}' }] },
+
+/* 七下·第12章 定义 命题 证明：平行线辅助线证明三角形内角和 180° */
+'s7b-ch12': { view: [-5, 5, -2.5, 4.5], aspect: .66, axes: 0,
+  pts: [{ id: 'B', free: [-3.2, -1.2], bounds: [-4.4, -0.8, -2, 0.5], step: .2, c: 'teal' },
+    { id: 'C', free: [3.2, -1.2], bounds: [0.8, 4.4, -2, 0.5], step: .2, c: 'blue' },
+    { id: 'A', free: [-0.4, 2.6], bounds: [-3.5, 3.5, 1.2, 3.8], step: .2, c: 'ochre' },
+    { id: 'D', at: 'pt(A.x-2.6,A.y)', c: 'soft', l: 'D' }, { id: 'E', at: 'pt(A.x+2.6,A.y)', c: 'soft', l: 'E' }],
+  draw: [{ t: 'poly', p: ['A', 'B', 'C'], f: 'tealF', c: 'teal', w: 2.5 },
+    { t: 'line', a: 'D', b: 'E', c: 'ochre', d: 1, w: 2.2 },
+    { t: 'text', at: ['0', '4.05'], s: '过 A 作 DE ∥ BC：∠DAB=∠B，∠EAC=∠C（内错角相等）', a: 'center', c: 'ochre', b: 1, size: 13 }],
+  read: [{ l: '∠A', v: '{angle(A,B,C):1}°' }, { l: '∠B (=∠DAB)', v: '{angle(B,A,C):1}°' }, { l: '∠C (=∠EAC)', v: '{angle(C,A,B):1}°' },
+    { l: '三内角之和', v: '{angle(A,B,C)+angle(B,A,C)+angle(C,A,B):1}°', ok: '1' }] },
+
+/* 八下·8.4 梯形：梯形中位线与平移腰转化模型 */
+'s8b-ch8-trap': { view: [-5, 6, -2, 5.5], aspect: .66, axes: 0,
+  params: [{ k: 'a', label: '上底 AD', min: 1.5, max: 5, step: .2, v: 3 }, { k: 'b', label: '下底 BC', min: 4, max: 9, step: .2, v: 7 }, { k: 'h', label: '高 h', min: 1.5, max: 4, step: .2, v: 3 }],
+  pts: [{ id: 'B', at: 'pt(-3.5,0)', c: 'teal' }, { id: 'C', at: 'pt(-3.5+b,0)', c: 'teal' },
+    { id: 'A', at: 'pt(-2.2,h)', c: 'teal' }, { id: 'D', at: 'pt(-2.2+a,h)', c: 'ochre' },
+    { id: 'E', at: 'mid(A,B)', c: 'blue', l: 'E' }, { id: 'F', at: 'mid(C,D)', c: 'blue', l: 'F' },
+    { id: 'G', at: 'pt(-3.5+a,0)', c: 'ochre', l: 'G' }],
+  draw: [{ t: 'poly', p: ['A', 'B', 'C', 'D'], f: 'tealF', c: 'teal', w: 2.5 },
+    { t: 'seg', a: 'E', b: 'F', c: 'blue', w: 3 },
+    { t: 'seg', a: 'D', b: 'G', c: 'ochre', d: 1, w: 2.2 },
+    { t: 'text', at: ['0.5', '4.8'], s: '中位线 EF = ½(AD+BC) ；平移腰 DG ∥ AB ⇒ GC = BC − AD', a: 'center', c: 'blue', b: 1, size: 12.5 }],
+  read: [{ l: '上底 a / 下底 b', v: '{a:1} / {b:1}' }, { l: '中位线 EF', v: '{dist(E,F):2}', ok: '1' }, { l: '½(a+b)', v: '{(a+b)/2:2}', ok: '1' }, { l: '平移底差 GC', v: '{b-a:2}' }, { l: '梯形面积 EF·h', v: '{dist(E,F)*h:2}' }] },
+
+/* 八下·第9章 因式分解：面积拼图 x²+(p+q)x+pq = (x+p)(x+q) */
+'s8b-ch9-fac': { view: [-1, 10, -1, 8.5], aspect: .74, axes: 0,
+  params: [{ k: 'x', label: '正方形边长 x', min: 2, max: 4.5, step: .2, v: 3.4 }, { k: 'p', label: '横向增宽 p', min: 1, max: 3.5, step: .5, v: 2 }, { k: 'q', label: '纵向增高 q', min: 1, max: 3, step: .5, v: 1.5 }],
+  pts: [{ id: 'O', at: 'pt(0,0)', c: 'soft', l: '' }],
+  draw: [{ t: 'poly', p: ['pt(0,0)', 'pt(x,0)', 'pt(x,x)', 'pt(0,x)'], f: 'tealF', c: 'teal', w: 2.4 },
+    { t: 'poly', p: ['pt(x,0)', 'pt(x+p,0)', 'pt(x+p,x)', 'pt(x,x)'], f: 'blueF', c: 'blue', w: 2 },
+    { t: 'poly', p: ['pt(0,x)', 'pt(x,x)', 'pt(x,x+q)', 'pt(0,x+q)'], f: 'blueF', c: 'blue', w: 2 },
+    { t: 'poly', p: ['pt(x,x)', 'pt(x+p,x)', 'pt(x+p,x+q)', 'pt(x,x+q)'], f: 'ochreF', c: 'ochre', w: 2.2 },
+    { t: 'text', at: ['x/2', 'x/2'], s: 'x²', a: 'center', c: 'teal', b: 1, size: 16 },
+    { t: 'text', at: ['x+p/2', 'x/2'], s: '{p:1}x', a: 'center', c: 'blue', b: 1, size: 14 },
+    { t: 'text', at: ['x/2', 'x+q/2'], s: '{q:1}x', a: 'center', c: 'blue', b: 1, size: 14 },
+    { t: 'text', at: ['x+p/2', 'x+q/2'], s: '{p*q:1}', a: 'center', c: 'ochre', b: 1, size: 14 },
+    { t: 'text', at: ['4.5', '7.8'], s: 'x² + {p+q:1}x + {p*q:1} = (x + {p:1})(x + {q:1})', a: 'center', c: 'teal', b: 1, size: 14 }],
+  read: [{ l: '一次项系数 p+q', v: '{p+q:1}' }, { l: '常数项 pq', v: '{p*q:1}' }, { l: '四块面积和', v: '{x*x+(p+q)*x+p*q:2}' }, { l: '(x+p)(x+q)', v: '{(x+p)*(x+q):2}', ok: '1' }] },
+
+/* 九上·4.3 四分位数和箱线图：拖动极端值对比均值与箱体稳健性 */
+'s9a-ch4-box': { view: [45, 115, -1, 5.5], aspect: .48, axes: 0,
+  params: [{ k: 'mx', label: '最大值(极端值)', min: 88, max: 110, step: 1, v: 94, play: { speed: 6 } }],
+  pts: [{ id: 'Pmin', at: 'pt(60,2)', c: 'soft', l: 'Min' }, { id: 'Pq1', at: 'pt(72,2)', c: 'teal', l: 'Q₁' },
+    { id: 'Pq2', at: 'pt(80,2)', c: 'ochre', l: 'Q₂' }, { id: 'Pq3', at: 'pt(86,2)', c: 'teal', l: 'Q₃' },
+    { id: 'Pmax', at: 'pt(mx,2)', drag: { x: 'mx' }, c: 'blue', l: 'Max' }],
+  draw: [{ t: 'seg', a: ['50', '0.4'], b: ['112', '0.4'], c: 'faint', w: 2 },
+    { t: 'seg', a: ['60', '2'], b: ['72', '2'], c: 'teal', w: 2.5 },
+    { t: 'seg', a: ['86', '2'], b: ['mx', '2'], c: 'blue', w: 2.5 },
+    { t: 'poly', p: ['pt(72,1.1)', 'pt(86,1.1)', 'pt(86,2.9)', 'pt(72,2.9)'], f: 'tealF', c: 'teal', w: 2.6 },
+    { t: 'seg', a: ['80', '1.1'], b: ['80', '2.9'], c: 'ochre', w: 3.4 },
+    { t: 'seg', a: ['(60+70+74+78+80+82+85+87+mx)/9', '0.4'], b: ['(60+70+74+78+80+82+85+87+mx)/9', '4.1'], c: 'blue', d: 1, w: 2.2 },
+    { t: 'text', at: ['80', '4.7'], s: '拖动最大值 Max：观察平均数(蓝虚线)被拉偏，但 Q₁/Q₂/Q₃ 箱体纹丝不动！', a: 'center', c: 'teal', b: 1, size: 12.5 }],
+  read: [{ l: 'Q₁ / Q₂ / Q₃', v: '72 / 80 / 86', ok: '1' }, { l: '四分位距 IQR', v: '14（恒定不变）', ok: '1' }, { l: '平均数 x̄', v: '{(60+70+74+78+80+82+85+87+mx)/9:2}' }, { l: '极差 Max−Min', v: '{mx-60:0}' }] }
+
 };
 registerScenes(SCENES);
