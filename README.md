@@ -129,8 +129,8 @@ flowchart LR
 
 ### ① 拉取代码并创建虚拟环境（推荐，兼容 Windows / WSL / Ubuntu / macOS）
 ```bash
-git clone https://github.com/SourceAstra/math-graph.git
-cd math-graph
+git clone https://github.com/SourceAstra/stem-graph.git
+cd stem-graph
 python3 -m venv .venv
 source .venv/bin/activate        # Windows PowerShell 请运行: .venv\Scripts\Activate.ps1
 ```
@@ -147,7 +147,7 @@ python desktop/server.py --host 0.0.0.0 --port 8765
 ```
 - 电脑本机打开：`http://127.0.0.1:8765/`
 - 手机 / 平板打开：`http://<电脑局域网IP>:8765/`（首次启动控制台会打印初始管理员账号，登录后请先到「👤 学生与考区」填好孩子年级与所在区县！）
-- **Android 免部署**：不想开电脑时，去 [Releases](https://github.com/SourceAstra/math-graph/releases) 下载 **standalone 版 APK**（内嵌 Python 后端，单机即用全功能）；同局域网轻量方案可用 **client 版 APK** 直连家里服务器
+- **Android 免部署**：不想开电脑时，去 [Releases](https://github.com/SourceAstra/stem-graph/releases) 下载 **standalone 版 APK**（内嵌 Python 后端，单机即用全功能）；同局域网轻量方案可用 **client 版 APK** 直连家里服务器
 - **纯离线浏览**：不启服务也能直接双击打开 `app/index.html`，32 章 93 小节 55 个可拖动实验即刻可用。
 
 ---

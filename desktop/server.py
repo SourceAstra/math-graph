@@ -132,13 +132,16 @@ APP_INFO = {
     "version": "0.1.0",
     "date": "2026-12-18",
     "license": "MIT",
-    "repo": "https://github.com/SourceAstra/math-graph",
+    "repo": "https://github.com/SourceAstra/stem-graph",
+    "homepage": "https://math.sourceastra.com",
     "release_notes": [
-        {"title": "v0.2.0 (2026-12-18)", "items": [
-            "新增 SQLite WAL + FTS5 本地知识库与 PDF/DOCX 原卷双栏伴读",
-            "全量对齐 2024–2026 最新苏科版 32 章 93 小节 55 个原生交互演示",
-            "全站题目接入统一「💬 问AI」防超纲 AI 助教抽屉",
-            "新增 AI 费用统计、每日预算熔断与关于/检查更新页",
+        {"title": "v0.1.0 (2026-12-19) · 首个公开版本", "items": [
+            "苏科版 32 章 / 93 小节知识图谱与 55 个可拖动交互演示,完全离线",
+            "试卷双栏伴读:PDF/DOCX/拍照整卷导入,AI 识题识错,六态标记一键收录",
+            "错题本漏洞看板 + 一键大模型根因分析(丢分规律/薄弱点 Top/补救路线)",
+            "跨月考情雷达与真题预测出卷;本地公式 OCR,日常切题 0 大模型费用",
+            "登录保护默认开启:PBKDF2-SHA256 + HttpOnly Cookie + 防爆破锁定",
+            "Android 客户端 / 内嵌 Python 单机版 APK(见 GitHub Releases)",
         ]},
     ],
 }

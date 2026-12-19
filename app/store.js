@@ -226,7 +226,7 @@ async function saveBudgets(cfg) { reqDesktop(); return putJson('/api/settings/bu
 async function getUsage(days = 30) { reqDesktop(); return apiJson('/api/usage?days=' + (+days || 30)); }
 async function getAbout() {
   if (desktop) return apiJson('/api/about');
-  return { app: '初中数学 · 知识图谱与试卷伴读', version: '0.2.0', license: 'MIT', repo: 'https://github.com/SourceAstra/math-graph',
+  return { app: '初中数学 · 知识图谱与试卷伴读', version: '0.1.0', license: 'MIT', repo: 'https://github.com/SourceAstra/math-graph',
     runtime: { python: '纯浏览器离线预览', data_dir: '只读模式（启动 desktop/server.py 解锁完整功能）', fts5: false, docx_office: false } };
 }
 

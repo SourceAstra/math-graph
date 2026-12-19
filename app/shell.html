@@ -297,6 +297,10 @@ body.locked .auth-gate{display:flex;align-items:center;justify-content:center}
 .nav-err{font-size:10.5px;color:var(--danger);font-weight:700;margin-left:4px;flex:0 0 auto}
 .sub-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .sub-head .set-tabs{margin-bottom:0}
+/* 更新弹窗 */
+.upd-modal{position:fixed;inset:0;z-index:130;background:rgba(10,20,26,.45);display:flex;align-items:center;justify-content:center}
+.upd-card{width:min(520px,92vw);background:var(--card);border:1px solid var(--rule);border-radius:14px;box-shadow:0 18px 60px rgba(0,0,0,.25);padding:18px 20px}
+.upd-hd{font-size:15.5px;font-weight:700;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .tool-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px;padding:10px 12px;background:var(--card);border:1px solid var(--rule);border-radius:12px}
 .tool-row .set-in{height:34px}
 .paper-card{position:relative}
@@ -446,6 +450,50 @@ const AppLog = (() => {
   return window.AppLog;
 })();
 AppLog.push('info', '应用', '启动完成 · ' + CHAPTERS.length + ' 章 / ' + CHAPTERS.reduce((n, c) => n + c.demos.length, 0) + ' 个演示');
+
+/* ═════════ 版本更新检查(GitHub Releases)+ 弹窗提醒 ═════════ */
+const APP_VERSION = '0.1.0';
+const Upd = (() => {
+  const K_CHK = 'mv2-upd-check', K_SKIP = 'mv2-upd-skip';
+  const semver = s => String(s || '').replace(/^v/, '').split('.').map(x => parseInt(x, 10) || 0);
+  const newer = (a, b) => { const A = semver(a), B = semver(b); for (let i = 0; i < 3; i++) { if ((A[i] || 0) !== (B[i] || 0)) return (A[i] || 0) > (B[i] || 0); } return false; };
+  async function fetchLatest() {
+    try {
+      const r = await fetch('https://api.github.com/repos/SourceAstra/math-graph/releases/latest', { headers: { Accept: 'application/vnd.github+json' } });
+      if (!r.ok) return null;
+      const d = await r.json();
+      return d && d.tag_name ? { version: String(d.tag_name).replace(/^v/, ''), url: d.html_url || ('https://github.com/SourceAstra/stem-graph/releases/tag/' + d.tag_name), name: d.name || '' } : null;
+    } catch (e) { return null; }
+  }
+  function showModal(latest, current) {
+    document.getElementById('upd-modal') && document.getElementById('upd-modal').remove();
+    const el = document.createElement('div');
+    el.id = 'upd-modal';
+    el.innerHTML = '<div class="upd-card"><div class="upd-hd">🚀 发现新版本 <b>v' + esc(latest.version) + '</b><span class="pill">当前 v' + esc(current) + '</span></div>' +
+      '<div style="margin-top:10px;font-size:13px;color:var(--ink-soft)">新版本包含教材图谱更新、错题分析与交互实验增强,建议尽快升级。</div>' +
+      '<div class="btns" style="justify-content:flex-end;margin-top:14px">' +
+      '<button class="btn ghost sm" id="upd-later">下次再说</button>' +
+      '<button class="btn sm" id="upd-go">前往下载 →</button></div></div>';
+    document.body.appendChild(el);
+    try { localStorage.setItem(K_SKIP, latest.version); } catch (e) {}
+    el.querySelector('#upd-later').onclick = () => el.remove();
+    el.querySelector('#upd-go').onclick = () => { window.open(latest.url, '_blank'); el.remove(); };
+  }
+  async function check(force) {
+    const now = Date.now();
+    let last = 0; try { last = +localStorage.getItem(K_CHK) || 0; } catch (e) {}
+    if (!force && now - last < 12 * 3600 * 1000) return null;
+    try { localStorage.setItem(K_CHK, String(now)); } catch (e) {}
+    const latest = await fetchLatest();
+    if (!latest) return null;
+    let skip = ''; try { skip = localStorage.getItem(K_SKIP) || ''; } catch (e) {}
+    if (newer(latest.version, APP_VERSION) && skip !== latest.version) showModal(latest, APP_VERSION);
+    return latest;
+  }
+  setTimeout(() => { check(false); }, 5000);   // 启动 5 秒后静默检查(12 小时节流,"下次再说"同版本不再提醒)
+  return { check, _debug: { showModal } };
+})();
+window.checkAppUpdate = force => Upd.check(force);
 
 function refreshModelBtn() {
   const m = window.LLM && LLM.getActiveModel();
@@ -1955,20 +2003,33 @@ function showSettings(subTab) {
           (setState.authMsg ? '<div class="okmsg">' + esc(setState.authMsg) + '</div>' : '')) +
         '</div></div>';
     } else if (tab === 'about') {
-      const a = setState.about;
+      const a = setState.about || {};
+      const v = a.version || APP_VERSION;
+      const stat = (small, big) => '<div class="stat-box"><small>' + small + '</small><b style="font-size:14px">' + big + '</b></div>';
       body = '<div class="card"><div class="pane">' +
-        '<div class="set-head"><div><div class="h">关于与运行环境</div><div style="font-size:12.5px;color:var(--ink-soft)">苏科版初中数学知识图谱与动态演示工作台</div></div></div>' +
-        (!a ? '<div class="empty">正在读取应用信息…</div>' :
-          '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px">' +
-          '<span style="font-family:var(--serif);font-size:1.15rem;font-weight:700">' + esc(a.app) + '</span>' +
-          '<span class="pill ok">v' + esc(a.version) + '</span>' + (a.date ? '<span class="pill">' + esc(a.date) + '</span>' : '') + '<span class="pill">' + esc(a.license) + '</span>' +
-          (a.repo ? '<a class="link" href="' + esc(a.repo) + '" target="_blank" rel="noreferrer">GitHub 仓库 →</a>' : '') + '</div>' +
-          '<div class="h" style="margin-top:16px">运行时诊断</div>' +
-          '<div class="set-grid">' +
-          '<div class="stat-box"><small>运行模式</small><b style="font-size:14px">桌面 SQLite 本地服务</b></div>' +
-          '<div class="stat-box"><small>全文检索引擎 (FTS5)</small><b style="font-size:14px">' + (a.runtime && a.runtime.fts5 ? '已就绪' : '未启用') + '</b></div>' +
-          '<div class="stat-box"><small>DOCX 转换支持</small><b style="font-size:14px">' + (a.runtime && a.runtime.docx_office ? '已就绪' : '未检测到 LibreOffice') + '</b></div>' +
-          '<div class="stat-box"><small>数据目录</small><b style="font-size:13px;word-break:break-all">' + esc((a.runtime && a.runtime.data_dir) || '') + '</b></div></div>') +
+        '<div class="set-head"><div><div class="h">关于 stem-graph</div><div style="font-size:12.5px;color:var(--ink-soft)">私有部署 · 数据不出家门 · MIT 开源</div></div>' +
+        '<button class="btn sm" id="ab-chk">↻ 检查更新</button></div>' +
+        '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px">' +
+        '<span style="font-family:var(--serif);font-size:1.15rem;font-weight:700">math-graph</span>' +
+        '<span class="pill ok">v' + esc(v) + '</span>' + (a.date ? '<span class="pill">' + esc(a.date) + '</span>' : '') + '<span class="pill">' + esc(a.license || 'MIT') + '</span>' +
+        (a.repo ? '<a class="link" href="' + esc(a.repo) + '" target="_blank" rel="noreferrer">GitHub 仓库 →</a>' : '') +
+        '<a class="link" href="https://math.sourceastra.com" target="_blank" rel="noreferrer">在线版 →</a>' +
+        '<a class="link" href="https://github.com/SourceAstra/stem-graph/issues" target="_blank" rel="noreferrer">反馈 Issue →</a></div>' +
+        '<div style="margin-top:14px;padding:13px 16px;border-radius:12px;background:var(--teal-tint);border-left:3px solid var(--teal);font-size:14px;line-height:1.9">' +
+        '<b>装在家里电脑上的数理化真题教研室</b>(当前开放初中数学苏科版 32 章 · 93 小节 · 55 个可拖动交互实验,V2 规划初中物理、化学与北师/人教多版本):' +
+        '手机拍卷 → 本地 0 元公式 OCR → 知识图谱错题溯源 → 本区跨月真题分析与预测 → 原图一键导出打印。<b>私有部署,数据不出门。</b> ' +
+        '<span class="pill warn">V2 规划:物理 · 化学 · 多教材版本</span></div>' +
+        '<div class="h" style="margin-top:16px">🔒 隐私与数据红线</div>' +
+        '<div style="font-size:13.5px;color:var(--ink-soft);line-height:1.8">试卷、错题与学情记录全部保存在<b>本机 SQLite(atlas.db)</b>;API Key 只存本机浏览器或本地库;登录保护默认开启(PBKDF2-SHA256 加盐口令 + HttpOnly Cookie + 防爆破锁定)。数据物理不出家门。</div>' +
+        '<div class="h" style="margin-top:16px">更新日志</div>' +
+        (a.release_notes || []).map(rn => '<div style="margin-top:8px"><b>' + esc(rn.title) + '</b><ul style="padding-left:1.3em;margin:4px 0;font-size:13px;color:var(--ink-soft)">' +
+          (rn.items || []).map(it => '<li>' + esc(it) + '</li>').join('') + '</ul></div>').join('') +
+        '<div class="h" style="margin-top:16px">运行时诊断</div>' +
+        '<div class="set-grid">' +
+        stat('运行模式', Store.isDesktop() ? '桌面 SQLite 本地服务' : '单文件离线预览 (localStorage)') +
+        stat('全文检索引擎 (FTS5)', a.runtime && a.runtime.fts5 ? '已就绪' : '未启用') +
+        stat('DOCX 转换支持', a.runtime && a.runtime.docx_office ? '已就绪' : '未检测到 LibreOffice') +
+        stat('数据目录', (a.runtime && a.runtime.data_dir) || '') + '</div>' +
         '</div></div>';
     }
 
@@ -1994,6 +2055,14 @@ function showSettings(subTab) {
     $('#sn-model').onclick = () => { if (section !== 'model') location.hash = '#settings'; };
     $('#sn-auth').onclick = () => { setState.authCfg = null; location.hash = '#settings-auth'; };
     $('#sn-about').onclick = () => { location.hash = '#settings-about'; };
+    document.addEventListener('click', async e => {
+      if (e.target.id !== 'ab-chk') return;
+      const b = e.target; b.disabled = true; b.textContent = '检查中…';
+      const r = await window.checkAppUpdate(true);
+      if (r && r.has_update) { b.textContent = '↻ 检查更新'; }
+      else if (r && r.ok) { b.textContent = '✓ 已是最新 v' + (r.current || APP_VERSION); setTimeout(() => { b.textContent = '↻ 检查更新'; }, 2500); }
+      else { b.textContent = '检查失败(网络)'; setTimeout(() => { b.textContent = '↻ 检查更新'; }, 2500); }
+    });
     if (section === 'model') {
       $('#st-model').onclick = () => { location.hash = '#settings'; };
       $('#st-usage').onclick = () => { setState.usage = null; location.hash = '#settings-usage'; };
